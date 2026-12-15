@@ -101,15 +101,7 @@
           <span id="btn-sim-label">จำลองการส่งผ่านข้อมูล</span>
         </button>
 
-        <!-- 2. Manage Network Addresses -->
-        <button type="button" onclick="openUrlManager()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap">
-          <svg class="w-3.5 h-3.5 text-slate-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
-          </svg>
-          <span id="btn-url-label" class="hidden sm:inline">จัดการที่อยู่เครือข่าย</span>
-        </button>
-
-        <!-- 3. Bilingual Segmented Toggle -->
+        <!-- 2. Bilingual Segmented Toggle -->
         <div class="inline-flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200 shrink-0" role="group" aria-label="Language Toggle">
           <button type="button" id="lang-th" onclick="setLanguage('th')" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-950 shadow-2xs transition-all cursor-pointer">
             ไทย
@@ -141,7 +133,7 @@
         </span>
         <span class="inline-flex items-center gap-1.5 text-amber-300 font-medium whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span id="legend-pending">รอกำหนดที่อยู่เครือข่าย (2 ระบบ)</span>
+          <span id="legend-pending">อยู่ระหว่างการพัฒนา (2 ระบบ)</span>
         </span>
         <span class="hidden md:inline-flex items-center gap-1.5 text-slate-300 whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-slate-400"></span>
@@ -361,16 +353,10 @@
     </div>
   </div>
 
-  <!-- STATUS NOTIFICATION TOAST -->
-  <div id="toast-box" class="fixed bottom-4 right-4 z-50 hidden items-center gap-2 px-3.5 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-xl border border-slate-700">
-    <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-    <span id="toast-msg">บันทึกการเปลี่ยนแปลงเรียบร้อยแล้ว</span>
-  </div>
-
   <!-- APPLICATION DATA & INTERACTIVE CONTROLLER -->
   <script>
-    // Default live & pending URLs (Only SMC and AeroFlow Studio are pending)
-    const DEFAULT_APP_URLS = {
+    // Official deployment URLs for ArchCraft Studio Ecosystem
+    const APP_URLS = {
       abc: 'https://aumtumn17-hash.github.io/ABC/',
       hsc: 'https://aumtumn17-hash.github.io/HSC/',
       smc: '',
@@ -379,20 +365,9 @@
       aeroflow: ''
     };
 
-    const STORAGE_KEY = 'archcraft_ecosystem_urls_v3';
-    let currentUrls = { ...DEFAULT_APP_URLS };
     let currentLang = 'th';
     let activeModalStageIdx = 0;
     let activeWalkthroughIdx = 0;
-
-    // Load saved URLs from localStorage if available
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        const parsed = JSON.parse(saved);
-        currentUrls = { ...DEFAULT_APP_URLS, ...parsed };
-      }
-    } catch (e) {}
 
     // Bespoke 1.5px Thin-Line Architectural Stage Vector Diagrams
     const STAGE_SVG_ICONS = {
@@ -487,16 +462,15 @@
         th: {
           hdrSubtitle: 'สายธารกระบวนการออกแบบสถาปัตยกรรม 7 ขั้นตอน',
           btnSimLabel: 'จำลองการส่งผ่านข้อมูล',
-          btnUrlLabel: 'จัดการที่อยู่เครือข่าย',
           legendTitle: 'แผนผังกระบวนการออกแบบสถาปัตยกรรมครบวงจร (ขั้นที่ 01 – 07)',
           legendLive: (n) => `พร้อมใช้งาน (${n} ระบบ)`,
-          legendPending: (n) => `รอกำหนดที่อยู่เครือข่าย (${n} ระบบ)`,
+          legendPending: (n) => `อยู่ระหว่างการพัฒนา (${n} ระบบ)`,
           legendStudio: 'ขั้นตอนสังเคราะห์ทางวิชาชีพ',
           stagePrefix: 'ขั้นที่',
           liveBadge: 'พร้อมใช้งาน',
-          pendingBadge: 'รอกำหนดที่อยู่เครือข่าย',
+          pendingBadge: 'อยู่ระหว่างการพัฒนา',
           launchBtn: 'เปิดใช้งานระบบ ↗',
-          assignUrlBtn: '+ ระบุที่อยู่เครือข่าย',
+          pendingStatusLabel: 'อยู่ระหว่างการพัฒนา',
           synthesisTitle: 'ขั้นตอนสังเคราะห์ทางวิชาชีพ',
           handoffTrigger: 'ดูปัจจัยนำเข้า → ผลลัพธ์',
           smPrev: 'ขั้นก่อนหน้า',
@@ -511,29 +485,20 @@
           wtLblIn: 'ข้อมูลนำเข้าจากขั้นก่อนหน้า',
           wtLblProc: 'การประมวลผลในกรณีศึกษา',
           wtLblOut: 'ผลลัพธ์ที่ส่งต่อไปขั้นถัดไป',
-          umTitle: 'จัดการที่อยู่เครือข่ายของระบบโปรแกรมประยุกต์',
-          umDesc: 'ระบุที่อยู่เครือข่ายสำหรับ SMC : SiteMatch Craft และ AeroFlow Studio เมื่อบันทึกแล้วปุ่มในแผนผังจะเปลี่ยนเป็นสถานะพร้อมใช้งานทันที',
-          umReset: 'คืนค่าเริ่มต้น',
-          umCopy: 'คัดลอกชุดคำสั่งตั้งค่า',
-          umSave: 'บันทึกการเปลี่ยนแปลง',
-          toastSaved: 'บันทึกที่อยู่เครือข่ายเรียบร้อยแล้ว',
-          toastReset: 'คืนค่าที่อยู่เครือข่ายเริ่มต้นเรียบร้อยแล้ว',
-          toastCopied: 'คัดลอกชุดคำสั่ง DEFAULT_APP_URLS เรียบร้อยแล้ว',
           footerHtml: 'พัฒนาและวิจัยโดย <strong class="font-semibold text-slate-900">อาจารย์ณัชชา โลหะพิริยกุล</strong> และ <strong class="font-semibold text-slate-900">อาจารย์พรชัย โลหะพิริยกุล</strong> • สาขาวิชาสถาปัตยกรรมศาสตร์ คณะวิศวกรรมศาสตร์และสถาปัตยกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ'
         },
         en: {
           hdrSubtitle: '7-Stage Architectural Design Process & Digital Ecosystem',
           btnSimLabel: 'Data Flow Walkthrough',
-          btnUrlLabel: 'Manage Endpoints',
           legendTitle: 'Complete Architectural Design Process Map (Stages 01 – 07)',
           legendLive: (n) => `Live Applications (${n})`,
-          legendPending: (n) => `Pending Network URL (${n})`,
+          legendPending: (n) => `In Development (${n})`,
           legendStudio: 'Professional Studio Synthesis',
           stagePrefix: 'STAGE',
           liveBadge: 'Live App',
-          pendingBadge: 'Pending URL',
+          pendingBadge: 'In Development',
           launchBtn: 'Launch App ↗',
-          assignUrlBtn: '+ Assign URL',
+          pendingStatusLabel: 'In Development',
           synthesisTitle: 'Professional Synthesis Stage',
           handoffTrigger: 'Inspect Inputs → Outputs',
           smPrev: 'Previous',
@@ -548,14 +513,6 @@
           wtLblIn: 'Inputs from Preceding Stage',
           wtLblProc: 'Case Study Analytical Execution',
           wtLblOut: 'Outputs Passed to Next Stage',
-          umTitle: 'Manage Application Network Endpoints',
-          umDesc: 'Assign live deployment URLs for SMC : SiteMatch Craft and AeroFlow Studio. Saving updates the workflow map immediately.',
-          umReset: 'Reset Defaults',
-          umCopy: 'Copy Config Snippet',
-          umSave: 'Save Changes',
-          toastSaved: 'Network endpoints saved successfully.',
-          toastReset: 'Default network endpoints restored.',
-          toastCopied: 'Copied DEFAULT_APP_URLS configuration snippet.',
           footerHtml: 'Developed & Researched by <strong class="font-semibold text-slate-900">Asst. Prof. Natcha Lohapiriyakul</strong> & <strong class="font-semibold text-slate-900">Pornchai Lohapiriyakul</strong> • Department of Architecture, Faculty of Engineering and Architecture, RMUTSB'
         }
       },
@@ -943,7 +900,7 @@
     };
 
     function isToolLive(appId) {
-      return Boolean((currentUrls[appId] || '').trim());
+      return Boolean((APP_URLS[appId] || '').trim());
     }
 
     function countLiveTools() {
@@ -986,7 +943,7 @@
               ${stage.appIds.map(appId => {
                 const app = ECOSYSTEM_DATA.apps[appId];
                 const live = isToolLive(appId);
-                const url = (currentUrls[appId] || '').trim();
+                const url = (APP_URLS[appId] || '').trim();
 
                 return `
                   <div class="rounded-xl ${live ? 'bg-emerald-50/80 border border-emerald-500/80' : 'bg-amber-50/80 border border-amber-300'} p-2 transition-colors">
@@ -1015,9 +972,10 @@
                         <span>${ui.launchBtn}</span>
                       </a>
                     ` : `
-                      <button type="button" onclick="event.stopPropagation(); openUrlManager('${app.id}')" class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap">
-                        <span>${ui.assignUrlBtn}</span>
-                      </button>
+                      <div class="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/80 text-amber-900 border border-amber-300/90 text-[11px] font-medium select-none whitespace-nowrap">
+                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                        <span>${ui.pendingStatusLabel}</span>
+                      </div>
                     `}
                   </div>
                 `;
@@ -1163,7 +1121,7 @@
         toolsContainer.innerHTML = stage.appIds.map(appId => {
           const app = ECOSYSTEM_DATA.apps[appId];
           const live = isToolLive(appId);
-          const url = (currentUrls[appId] || '').trim();
+          const url = (APP_URLS[appId] || '').trim();
 
           return `
             <div class="p-3.5 rounded-xl border ${live ? 'border-emerald-400 bg-emerald-50/70' : 'border-amber-300 bg-amber-50/70'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -1182,9 +1140,10 @@
                     <span>${ui.launchBtn}</span>
                   </a>
                 ` : `
-                  <button type="button" onclick="closeStageModal(); openUrlManager('${app.id}')" class="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-lg bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-semibold cursor-pointer whitespace-nowrap">
-                    <span>${ui.assignUrlBtn}</span>
-                  </button>
+                  <span class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/80 text-amber-900 border border-amber-300 text-xs font-medium select-none whitespace-nowrap">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                    <span>${ui.pendingStatusLabel}</span>
+                  </span>
                 `}
               </div>
             </div>
@@ -1257,7 +1216,7 @@
         actionSlot.innerHTML = `<div class="flex flex-wrap items-center gap-1.5">` + stage.appIds.map(appId => {
           const app = ECOSYSTEM_DATA.apps[appId];
           const live = isToolLive(appId);
-          const url = (currentUrls[appId] || '').trim();
+          const url = (APP_URLS[appId] || '').trim();
           if (live) {
             return `
               <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors whitespace-nowrap">
@@ -1266,9 +1225,10 @@
             `;
           }
           return `
-            <button type="button" onclick="closeWalkthroughModal(); openUrlManager('${app.id}')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-semibold cursor-pointer whitespace-nowrap">
-              <span>${app.shortCode}: ${ui.pendingBadge}</span>
-            </button>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-100 text-amber-950 border border-amber-300 text-xs font-medium select-none whitespace-nowrap">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+              <span>${app.shortCode}: ${ui.pendingStatusLabel}</span>
+            </span>
           `;
         }).join('') + `</div>`;
       } else {
@@ -1280,112 +1240,6 @@
       }
     }
 
-    // =========================================================================
-    // MODAL 3: NETWORK ADDRESS MANAGER
-    // =========================================================================
-    function openUrlManager(focusAppId = null) {
-      const ui = ECOSYSTEM_DATA.ui[currentLang];
-      document.getElementById('um-title').textContent = ui.umTitle;
-      document.getElementById('um-desc').textContent = ui.umDesc;
-      document.getElementById('um-btn-reset').textContent = ui.umReset;
-      document.getElementById('um-btn-copy').textContent = ui.umCopy;
-      document.getElementById('um-btn-save').textContent = ui.umSave;
-
-      const list = document.getElementById('um-inputs-list');
-      list.innerHTML = Object.values(ECOSYSTEM_DATA.apps).map(app => {
-        const val = currentUrls[app.id] || '';
-        const live = val.trim().length > 0;
-        return `
-          <div class="p-3 rounded-xl border ${live ? 'border-slate-200 bg-slate-50/70' : 'border-amber-300 bg-amber-50/60'}">
-            <div class="flex items-center justify-between gap-2 mb-1">
-              <label for="url-field-${app.id}" class="font-sans font-bold text-xs text-slate-900">
-                ${ui.stagePrefix} ${app.stageNum} • ${app.fullName[currentLang]}
-              </label>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${live ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-200 text-amber-950'}">
-                ${live ? ui.liveBadge : ui.pendingBadge}
-              </span>
-            </div>
-            <input
-              id="url-field-${app.id}"
-              type="url"
-              value="${val}"
-              placeholder="https://aumtumn17-hash.github.io/..."
-              class="w-full px-3 py-1.5 rounded-lg bg-white border border-slate-300 focus:border-slate-950 focus:outline-none font-mono text-xs text-slate-900"
-            />
-          </div>
-        `;
-      }).join('');
-
-      const modal = document.getElementById('url-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-
-      if (focusAppId) {
-        setTimeout(() => {
-          const targetInput = document.getElementById(`url-field-${focusAppId}`);
-          if (targetInput) targetInput.focus();
-        }, 60);
-      }
-    }
-
-    function closeUrlManager() {
-      const modal = document.getElementById('url-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function saveUrlConfig() {
-      Object.keys(ECOSYSTEM_DATA.apps).forEach(appId => {
-        const el = document.getElementById(`url-field-${appId}`);
-        if (el) currentUrls[appId] = el.value.trim();
-      });
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(currentUrls));
-      } catch (e) {}
-      closeUrlManager();
-      renderInterface();
-      triggerToast(ECOSYSTEM_DATA.ui[currentLang].toastSaved);
-    }
-
-    function resetUrlConfig() {
-      currentUrls = { ...DEFAULT_APP_URLS };
-      try {
-        localStorage.removeItem(STORAGE_KEY);
-      } catch (e) {}
-      openUrlManager();
-      renderInterface();
-      triggerToast(ECOSYSTEM_DATA.ui[currentLang].toastReset);
-    }
-
-    function copyUrlConfigSnippet() {
-      const snapshot = {};
-      Object.keys(ECOSYSTEM_DATA.apps).forEach(appId => {
-        const el = document.getElementById(`url-field-${appId}`);
-        snapshot[appId] = el ? el.value.trim() : (currentUrls[appId] || '');
-      });
-
-      const snippet = `const DEFAULT_APP_URLS = ${JSON.stringify(snapshot, null, 2)};`;
-      const temp = document.createElement('textarea');
-      temp.value = snippet;
-      document.body.appendChild(temp);
-      temp.select();
-      document.execCommand('copy');
-      document.body.removeChild(temp);
-
-      triggerToast(ECOSYSTEM_DATA.ui[currentLang].toastCopied);
-    }
-
-    function triggerToast(message) {
-      const box = document.getElementById('toast-box');
-      document.getElementById('toast-msg').textContent = message;
-      box.classList.remove('hidden');
-      box.classList.add('flex');
-      setTimeout(() => {
-        box.classList.add('hidden');
-        box.classList.remove('flex');
-      }, 3000);
-    }
-
     // Backdrop & Escape Key Listeners
     document.getElementById('stage-modal').addEventListener('click', (e) => {
       if (e.target.id === 'stage-modal') closeStageModal();
@@ -1393,14 +1247,10 @@
     document.getElementById('walkthrough-modal').addEventListener('click', (e) => {
       if (e.target.id === 'walkthrough-modal') closeWalkthroughModal();
     });
-    document.getElementById('url-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'url-modal') closeUrlManager();
-    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeStageModal();
         closeWalkthroughModal();
-        closeUrlManager();
       }
     });
 
@@ -1412,7 +1262,6 @@
 
       document.getElementById('hdr-subtitle').textContent = ui.hdrSubtitle;
       document.getElementById('btn-sim-label').textContent = ui.btnSimLabel;
-      document.getElementById('btn-url-label').textContent = ui.btnUrlLabel;
       document.getElementById('legend-title').textContent = ui.legendTitle;
       document.getElementById('legend-live').textContent = ui.legendLive(liveTotal);
       document.getElementById('legend-pending').textContent = ui.legendPending(pendingTotal);
