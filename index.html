@@ -128,7 +128,7 @@
       <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-[11px] shrink-0">
         <span class="inline-flex items-center gap-1.5 text-emerald-300 font-semibold whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="legend-live">พร้อมใช้งานจริง (05 ระบบ)</span>
+          <span id="legend-live">พร้อมใช้งานจริง (06 ระบบ)</span>
         </span>
         <span class="inline-flex items-center gap-1.5 text-amber-300 font-medium whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-amber-400"></span>
@@ -302,12 +302,13 @@
 
   <!-- APPLICATION DATA & INTERACTIVE CONTROLLER -->
   <script>
-    // Official Deployment Endpoints (5 Live Systems, 1 In Development)
+    // Official Deployment Endpoints (6 Live Systems, 1 In Development)
     const APP_URLS = {
       abc: 'https://aumtumn17-hash.github.io/ABC/',
       hsc: 'https://aumtumn17-hash.github.io/HSC/',
       smc: 'https://aumtumn17-hash.github.io/SMC/',
       sitepulse: 'https://aumtumn17-hash.github.io/Sitepluse-Nonthaburi/',
+      ssc: 'https://aumtumn17-hash.github.io/SSC/',
       sunshade: 'https://aumtumn17-hash.github.io/sun-shadecraft-studio/',
       aeroflow: ''
     };
@@ -411,7 +412,7 @@
           hdrSubtitle: 'สายธารกระบวนการออกแบบสถาปัตยกรรม 7 ขั้นตอน',
           btnSimLabel: 'จำลองการส่งผ่านข้อมูล',
           legendTitle: 'แผนผังกระบวนการออกแบบสถาปัตยกรรมครบวงจร (ขั้นที่ 01 – 07)',
-          legendLive: 'พร้อมใช้งานจริง (05 ระบบ)',
+          legendLive: 'พร้อมใช้งานจริง (06 ระบบ)',
           legendPending: 'อยู่ระหว่างการพัฒนา (01 ระบบ)',
           legendStudio: 'ขั้นตอนสังเคราะห์ทางวิชาชีพ',
           stagePrefix: 'ขั้นที่',
@@ -439,13 +440,13 @@
           hdrSubtitle: '7-Stage Architectural Design Process Ecosystem',
           btnSimLabel: 'Data Flow Simulation',
           legendTitle: 'Complete Architectural Design Process Map (Stages 01 – 07)',
-          legendLive: 'Live & Active (05 Systems)',
-          legendPending: 'In Development (01 System)',
-          legendStudio: 'Professional Synthesis Stage',
+          legendLive: 'Live Systems (06)',
+          legendPending: 'In Development (01)',
+          legendStudio: 'Professional Synthesis Stages (Stages 06 & 07)',
           stagePrefix: 'STAGE',
           liveBadge: 'Active',
           pendingBadge: 'In Development',
-          launchBtn: 'Launch System ↗',
+          launchBtn: 'Launch App ↗',
           pendingStatusLabel: 'In Development',
           synthesisTitle: 'Professional Synthesis',
           handoffTrigger: 'Inspect IN → OUT',
@@ -515,6 +516,19 @@
           role: {
             th: 'วิเคราะห์สัณฐานเมือง โครงข่ายคมนาคมขนส่งมวลชน รัศมีการเดินเท้า และการใช้ประโยชน์ที่ดินโดยรอบที่ตั้งโครงการ',
             en: 'Analyzes urban morphology, mass transit networks, pedestrian catchment radii, and surrounding land-use context.'
+          }
+        },
+        ssc: {
+          id: 'ssc',
+          stageNum: '04',
+          shortCode: 'SSC',
+          fullName: {
+            th: 'SSC : Spatial Synthesis Craft',
+            en: 'SSC : Spatial Synthesis Craft'
+          },
+          role: {
+            th: 'การสังเคราะห์ผังแบ่งเขตพื้นที่ใช้สอย การจัดวางผังบริเวณ ระบบสัญจร และหุ่นจำลองรูปทรงมวลอาคารสามมิติภายใต้ข้อกำหนดผังเมืองและกฎหมายควบคุมอาคาร',
+            en: 'Synthesis of spatial zoning layouts, site massing, circulation systems, and 3D volumetric form studies under urban zoning and building control regulations.'
           }
         },
         sunshade: {
@@ -676,40 +690,36 @@
             en: 'Conceptual & Schematic Design'
           },
           scope: {
-            th: 'สังเคราะห์องค์ความรู้จากขั้นที่ 01–03 สู่แนวความคิดหลัก การจัดวางผังแบ่งเขตพื้นที่ใช้สอย และหุ่นจำลองรูปทรงมวลอาคาร',
-            en: 'Synthesizes Stages 01–03 into architectural concepts, functional site zoning, circulation systems, and 3D massing.'
+            th: 'สังเคราะห์องค์ความรู้จากขั้นที่ 01–03 สู่ผังแบ่งเขตพื้นที่ใช้สอย การจัดวางผังบริเวณ ระบบสัญจร และหุ่นจำลองรูปทรงมวลอาคารสามมิติ',
+            en: 'Synthesizes Stages 01–03 into spatial zoning layouts, site massing, circulation systems, and 3D volumetric form studies.'
           },
-          appIds: [],
-          synthesisDeliverable: {
-            th: 'แนวความคิดหลัก ผังบริเวณ ผังพื้นเบื้องต้น และหุ่นจำลองรูปทรงมวลอาคาร',
-            en: 'Core design concept, schematic site plan, preliminary floor plans, and 3D building massing.'
-          },
+          appIds: ['ssc'],
           handoff: {
             in: {
-              th: 'รายการความต้องการพื้นที่จากขั้นที่ 01 ขอบเขตกฎหมายจากขั้นที่ 02 และแผนที่วิเคราะห์บริบทเมืองจากขั้นที่ 03',
-              en: 'Program brief from Stage 01, legal envelope from Stage 02, and urban site analysis from Stage 03.'
+              th: 'บัญชีพื้นที่รวมและผังความสัมพันธ์พื้นที่จากขั้นที่ 01 ศักยภาพที่ดินจากขั้นที่ 02 และข้อจำกัดบริบทเมืองจากขั้นที่ 03',
+              en: 'Gross area schedule and functional adjacency diagrams from Stage 01, site potential from Stage 02, and urban context constraints from Stage 03.'
             },
             proc: {
-              th: 'สังเคราะห์แนวความคิดทางสถาปัตยกรรม จัดวางผังแบ่งเขตพื้นที่ใช้สอย เส้นทางสัญจร และขึ้นรูปทรงมวลอาคารสามมิติ',
-              en: 'Synthesizes design concept, functional zoning, horizontal/vertical circulation, and 3D architectural massing.'
+              th: 'สังเคราะห์ผังแบ่งเขตพื้นที่ใช้สอย การจัดวางผังบริเวณ ระบบสัญจร และหุ่นจำลองรูปทรงมวลอาคารสามมิติภายใต้ข้อกำหนดผังเมืองและกฎหมายควบคุมอาคารด้วย SSC',
+              en: 'Synthesizes spatial zoning layouts, site massing, circulation systems, and 3D volumetric form studies under zoning and building codes via SSC.'
             },
             out: {
-              th: 'แบบร่างขั้นต้นพร้อมหุ่นจำลองรูปทรงมวลอาคารและสัดส่วนช่องเปิดเบื้องต้น',
-              en: 'Schematic design package including 3D building massing geometry and preliminary fenestration ratios.'
+              th: 'ผังแบ่งเขตพื้นที่ใช้สอย ผังบริเวณเบื้องต้น ระบบสัญจร และหุ่นจำลองรูปทรงมวลอาคารสามมิติ (ส่งต่อไปทดสอบในขั้นที่ 05)',
+              en: 'Spatial zoning layouts, schematic site plan, circulation systems, and 3D volumetric massing model (forwarded to Stage 05 for simulation).'
             }
           },
           walkthrough: {
             in: {
-              th: 'บัญชีพื้นที่ 3,120 ตร.ม. ผสานผังกำหนดทิศทางเข้าถึงและทิศทางลมจาก SitePulse',
-              en: '3,120 sq.m. spatial program combined with SitePulse access and prevailing wind vectors.'
+              th: 'บัญชีพื้นที่รวม 3,120 ตร.ม. และผังความสัมพันธ์พื้นที่จากขั้นที่ 01 ศักยภาพที่ดินแปลง B จากขั้นที่ 02 และข้อจำกัดบริบทเมืองจากขั้นที่ 03',
+              en: '3,120 sq.m. gross area schedule from Stage 01, Parcel B potential from Stage 02, and urban context directives from Stage 03.'
             },
             proc: {
-              th: 'ออกแบบมวลอาคารรูปตัว L สูง 4 ชั้น โอบล้อมลานกลางเปิดรับลมทิศใต้ และยกใต้ถุนเชื่อมทางเดินเท้าจากรถไฟฟ้า',
-              en: 'Forms a 4-story L-shaped massing framing a south-facing wind courtyard with an elevated pedestrian undercroft.'
+              th: 'SSC สังเคราะห์ผังแบ่งเขตพื้นที่ใช้สอย จัดวางมวลอาคารรูปตัว L สูง 4 ชั้น โอบล้อมลานกลางรับลมใต้ และกำหนดระบบสัญจรเชื่อมทางเดินเท้าจากรถไฟฟ้า',
+              en: 'SSC synthesizes functional zoning, configures a 4-story L-shaped massing framing a south wind courtyard, and defines transit-linked circulation.'
             },
             out: {
-              th: 'หุ่นจำลองรูปทรงมวลอาคาร 4 ชั้น พร้อมสัดส่วนช่องเปิดด้านทิศตะวันตกและทิศใต้ ส่งต่อสู่ขั้นที่ 05 เพื่อทดสอบสมรรถนะ',
-              en: '4-story 3D massing model with west/south facade glazing parameters passed to Stage 05 for simulation.'
+              th: 'ผังแบ่งเขตพื้นที่ใช้สอย ผังบริเวณเบื้องต้น ระบบสัญจร และหุ่นจำลองรูปทรงมวลอาคารสามมิติ ส่งต่อไปทดสอบสมรรถนะในขั้นที่ 05',
+              en: 'Spatial zoning layout, schematic site plan, circulation diagram, and 3D volumetric massing model passed to Stage 05 for environmental testing.'
             }
           }
         },
