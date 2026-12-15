@@ -2,13 +2,13 @@
 <html lang="th" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ArchCraft Studio Ecosystem | สายธารกระบวนการออกแบบสถาปัตยกรรม 7 ขั้นตอน</title>
 
   <!-- Contemporary Geometric Typography: Prompt + Space Grotesk + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Prompt:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -18,12 +18,12 @@
         extend: {
           fontFamily: {
             sans: ['"Prompt"', '"Space Grotesk"', 'sans-serif'],
-            display: ['"Prompt"', '"Space Grotesk"', 'sans-serif'],
+            display: ['"Space Grotesk"', '"Prompt"', 'sans-serif'],
             mono: ['"JetBrains Mono"', 'monospace'],
           },
           boxShadow: {
-            'draft': '0 1px 2px 0 rgba(15, 23, 42, 0.04)',
-            'draft-hover': '0 12px 24px -8px rgba(15, 23, 42, 0.12)',
+            'draft': '0 1px 3px 0 rgba(15, 23, 42, 0.05)',
+            'draft-hover': '0 14px 28px -10px rgba(15, 23, 42, 0.14)',
           }
         }
       }
@@ -31,6 +31,12 @@
   </script>
 
   <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+    }
+
     body, button, input, select, textarea {
       font-family: 'Prompt', 'Space Grotesk', sans-serif;
     }
@@ -39,23 +45,15 @@
       background-color: #F8FAFC;
       color: #0F172A;
       background-image:
-        linear-gradient(to right, rgba(15, 23, 42, 0.03) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(15, 23, 42, 0.03) 1px, transparent 1px);
-      background-size: 32px 32px;
+        linear-gradient(to right, rgba(15, 23, 42, 0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15, 23, 42, 0.035) 1px, transparent 1px);
+      background-size: 28px 28px;
       letter-spacing: -0.005em;
     }
 
-    /* Strict 100vh single-screen fit on landscape tablets & desktops (>= 900px) */
-    @media (min-width: 900px) {
-      html, body {
-        height: 100vh;
-        overflow: hidden;
-      }
-    }
-
     @keyframes stageFocusPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.28); }
-      50% { box-shadow: 0 0 0 5px rgba(16, 185, 129, 0.04); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.32); }
+      50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.05); }
     }
 
     .stage-active-ring {
@@ -63,55 +61,60 @@
       border-color: #0F172A !important;
     }
 
-    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
   </style>
 </head>
-<body class="antialiased selection:bg-slate-900 selection:text-white flex flex-col min-h-screen">
+<body class="antialiased selection:bg-slate-900 selection:text-white min-h-dvh flex flex-col overflow-x-hidden overflow-y-auto">
 
-  <!-- COMPACT TOP HEADER BAR (h-12) -->
-  <header class="shrink-0 h-12 bg-white/95 backdrop-blur-md border-b border-slate-200 z-30">
-    <div class="max-w-[1680px] mx-auto px-3 sm:px-4 h-full flex items-center justify-between gap-2">
+  <!-- TOP NAVIGATION BAR (Natural flow with safe padding so mobile/tablet browser chrome never clips it) -->
+  <header class="w-full shrink-0 bg-white/95 backdrop-blur-md border-b border-slate-200 z-30 pt-[env(safe-area-inset-top)]">
+    <div class="max-w-[1720px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
       <!-- Architectural Brand Mark -->
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-lg bg-slate-950 text-white border border-slate-800 flex items-center justify-center font-mono font-bold text-xs tracking-tighter shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-slate-950 text-white border border-slate-800 flex items-center justify-center font-display font-bold text-sm tracking-tight shrink-0 shadow-2xs">
           AC<span class="text-emerald-400">.</span>
         </div>
-        <div class="min-w-0 flex items-baseline gap-2.5">
-          <h1 class="font-display font-bold text-sm sm:text-base text-slate-950 tracking-tight truncate">
-            ArchCraft Studio Ecosystem
-          </h1>
-          <span id="hdr-subtitle" class="text-[11px] font-medium text-slate-500 hidden lg:inline truncate">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-display font-bold text-base sm:text-lg text-slate-950 tracking-tight leading-tight">
+              ArchCraft Studio Ecosystem
+            </h1>
+            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 font-mono text-[10px] font-semibold text-slate-600">
+              7-STAGE DESIGN SYSTEM
+            </span>
+          </div>
+          <p id="hdr-subtitle" class="text-[11px] sm:text-xs font-medium text-slate-600 leading-snug truncate">
             สายธารกระบวนการออกแบบสถาปัตยกรรม 7 ขั้นตอน
-          </span>
+          </p>
         </div>
       </div>
 
-      <!-- Compact Action Controls -->
-      <div class="flex items-center gap-1.5 shrink-0">
-        <!-- 1. Data Handoff Simulation Trigger -->
-        <button onclick="openSimulationModal(0)" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap">
+      <!-- Action Controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- 1. Data Handoff Walkthrough Trigger -->
+        <button type="button" onclick="openWalkthroughModal(0)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shadow-2xs">
           <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>
           </svg>
-          <span id="btn-sim-label" class="hidden sm:inline">จำลองการส่งผ่านข้อมูล</span>
+          <span id="btn-sim-label">จำลองการส่งผ่านข้อมูล</span>
         </button>
 
         <!-- 2. Manage Network Addresses -->
-        <button onclick="openUrlManager()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap">
+        <button type="button" onclick="openUrlManager()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 text-slate-800 border border-slate-300 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap">
           <svg class="w-3.5 h-3.5 text-slate-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m13.35-.622l1.757-1.757a4.5 4.5 0 00-6.364-6.364l-4.5 4.5a4.5 4.5 0 001.242 7.244"/>
           </svg>
-          <span id="btn-url-label" class="hidden md:inline">จัดการที่อยู่เครือข่าย</span>
+          <span id="btn-url-label" class="hidden sm:inline">จัดการที่อยู่เครือข่าย</span>
         </button>
 
         <!-- 3. Bilingual Segmented Toggle -->
         <div class="inline-flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200 shrink-0" role="group" aria-label="Language Toggle">
-          <button id="lang-th" onclick="setLanguage('th')" class="px-2 py-1 rounded-md text-[11px] font-semibold bg-white text-slate-950 shadow-2xs transition-all cursor-pointer">
+          <button type="button" id="lang-th" onclick="setLanguage('th')" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-950 shadow-2xs transition-all cursor-pointer">
             ไทย
           </button>
-          <button id="lang-en" onclick="setLanguage('en')" class="px-2 py-1 rounded-md text-[11px] font-semibold text-slate-500 hover:text-slate-950 transition-all cursor-pointer">
+          <button type="button" id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-950 transition-all cursor-pointer">
             EN
           </button>
         </div>
@@ -119,28 +122,28 @@
     </div>
   </header>
 
-  <!-- COMPACT LEGEND SUB-BAR (h-7, dark slate-900) -->
-  <div class="shrink-0 min-h-[28px] bg-slate-900 text-white border-b border-slate-800">
-    <div class="max-w-[1680px] mx-auto px-3 sm:px-4 py-1 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+  <!-- LEGEND SUB-BAR -->
+  <div class="w-full shrink-0 bg-slate-900 text-white border-b border-slate-800">
+    <div class="max-w-[1720px] mx-auto px-3 sm:px-5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
       <div class="flex items-center gap-2 min-w-0">
-        <span class="px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono text-[10px] font-bold shrink-0">
+        <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono text-[10px] font-bold shrink-0">
           STAGE 01 → 07
         </span>
         <span id="legend-title" class="font-medium text-slate-100 truncate">
-          แผนผังกระบวนการออกแบบครบวงจร (ขั้น 01 → 07)
+          แผนผังกระบวนการออกแบบสถาปัตยกรรมครบวงจร (ขั้นที่ 01 – 07)
         </span>
       </div>
 
-      <div class="flex items-center gap-3.5 text-[11px] shrink-0">
+      <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-[11px] shrink-0">
         <span class="inline-flex items-center gap-1.5 text-emerald-300 font-semibold whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="legend-live">เปิดใช้งานได้ทันที (4 ระบบ)</span>
+          <span id="legend-live">พร้อมใช้งาน (4 ระบบ)</span>
         </span>
         <span class="inline-flex items-center gap-1.5 text-amber-300 font-medium whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span id="legend-pending">รอกำหนดที่อยู่เครือข่าย (2 ระบบ)</span>
         </span>
-        <span class="hidden sm:inline-flex items-center gap-1.5 text-slate-300 whitespace-nowrap">
+        <span class="hidden md:inline-flex items-center gap-1.5 text-slate-300 whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-slate-400"></span>
           <span id="legend-studio">ขั้นตอนสังเคราะห์ทางวิชาชีพ</span>
         </span>
@@ -148,73 +151,83 @@
     </div>
   </div>
 
-  <!-- MAIN 7-COLUMN SINGLE-VIEWPORT WORKFLOW MATRIX -->
-  <main class="flex-1 min-h-0 max-w-[1680px] w-full mx-auto p-2.5 flex flex-col">
-    <div id="workflow-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 min-[900px]:grid-cols-7 gap-2 flex-1 min-h-0 items-stretch">
+  <!-- MAIN 7-STAGE WORKFLOW MATRIX -->
+  <main class="flex-1 w-full max-w-[1720px] mx-auto px-3 sm:px-5 py-3 flex flex-col">
+    <div id="workflow-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5 flex-1 min-h-[calc(100dvh-135px)] items-stretch">
       <!-- Rendered dynamically via JavaScript -->
     </div>
   </main>
 
-  <!-- COMPACT ACADEMIC FOOTER BAR (h-7) -->
-  <footer class="shrink-0 min-h-[28px] bg-white border-t border-slate-200 text-slate-600">
-    <div class="max-w-[1680px] mx-auto px-3 sm:px-4 py-1 flex items-center justify-between gap-2 text-[10px] sm:text-[11px]">
-      <p id="footer-text" class="truncate text-slate-600">
+  <!-- ACADEMIC FOOTER BAR -->
+  <footer class="w-full shrink-0 bg-white border-t border-slate-200 text-slate-600 pb-[env(safe-area-inset-bottom)]">
+    <div class="max-w-[1720px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+      <p id="footer-text" class="text-slate-600 leading-snug">
         พัฒนาและวิจัยโดย <strong class="font-semibold text-slate-900">อาจารย์ณัชชา โลหะพิริยกุล</strong> และ <strong class="font-semibold text-slate-900">อาจารย์พรชัย โลหะพิริยกุล</strong> • สาขาวิชาสถาปัตยกรรมศาสตร์ คณะวิศวกรรมศาสตร์และสถาปัตยกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ
       </p>
-      <span class="hidden xl:inline font-mono text-[10px] text-slate-400 shrink-0">
+      <span class="font-mono text-[10px] text-slate-400 shrink-0">
         ARCHCRAFT STUDIO ECOSYSTEM • RMUTSB
       </span>
     </div>
   </footer>
 
-  <!-- MODAL 1: STAGE INSPECTION & DATA HANDOFF (IN -> ANALYSIS -> OUT) -->
-  <div id="stage-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-xs" role="dialog" aria-modal="true">
-    <div class="bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-      <!-- Modal Top Header -->
-      <div class="px-5 py-3.5 bg-slate-950 text-white flex flex-wrap items-center justify-between gap-2">
+  <!-- MODAL 1: STAGE & TOOL DETAIL INSPECTOR (INPUTS -> PROCESS -> OUTPUTS) -->
+  <div id="stage-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/60 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div class="bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
+      <!-- Modal Header -->
+      <div class="px-4 sm:px-6 py-3.5 bg-slate-950 text-white flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
-          <span id="sm-stage-badge" class="px-2 py-0.5 rounded bg-emerald-400 text-slate-950 font-mono text-xs font-bold shrink-0">
+          <span id="sm-stage-badge" class="px-2.5 py-0.5 rounded-md bg-emerald-400 text-slate-950 font-mono text-xs font-bold shrink-0">
             ขั้นที่ 01
           </span>
-          <h2 id="sm-stage-title" class="font-display font-bold text-sm sm:text-base text-white truncate">
+          <h2 id="sm-stage-title" class="font-sans font-bold text-sm sm:text-base text-white truncate">
             การกำหนดรายการความต้องการทางสถาปัตยกรรม
           </h2>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
-          <button onclick="navigateStageModal(-1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium cursor-pointer">
+          <button type="button" onclick="navigateStageModal(-1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium cursor-pointer">
             ← <span id="sm-prev-lbl">ขั้นก่อนหน้า</span>
           </button>
-          <button onclick="navigateStageModal(1)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer">
+          <button type="button" onclick="navigateStageModal(1)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer">
             <span id="sm-next-lbl">ขั้นถัดไป</span> →
           </button>
-          <button onclick="closeStageModal()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white text-xs cursor-pointer ml-1" aria-label="Close">
+          <button type="button" onclick="closeStageModal()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs cursor-pointer ml-1" aria-label="Close">
             ✕
           </button>
         </div>
       </div>
 
       <!-- Quick 7-Stage Stepper -->
-      <div id="sm-stepper" class="px-5 py-2 bg-slate-100 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto">
+      <div id="sm-stepper" class="px-4 sm:px-6 py-2 bg-slate-100 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto">
         <!-- Populated via JS -->
       </div>
 
       <!-- Modal Body -->
-      <div class="p-5 overflow-y-auto space-y-4">
-        <p id="sm-stage-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
+        <div class="flex items-start gap-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div id="sm-diagram-box" class="w-24 h-16 shrink-0 rounded-lg bg-white border border-slate-200 p-1.5 flex items-center justify-center">
+            <!-- SVG Diagram injected here -->
+          </div>
+          <div class="min-w-0">
+            <div id="sm-academic-subtitle" class="font-mono text-[11px] font-semibold text-emerald-700 uppercase tracking-wide mb-0.5">
+              ARCHITECTURAL PROGRAMMING
+            </div>
+            <p id="sm-stage-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+          </div>
+        </div>
 
-        <!-- 3-Column Input -> Analysis -> Output Matrix -->
+        <!-- 3-Column Input -> Process -> Output Matrix -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
             <div id="sm-lbl-in" class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-              01. ข้อมูลนำเข้า (INPUTS)
+              01. ปัจจัยนำเข้า (INPUTS)
             </div>
             <p id="sm-val-in" class="text-xs text-slate-800 leading-relaxed"></p>
           </div>
 
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
             <div id="sm-lbl-proc" class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-700 mb-1.5">
-              02. กระบวนการวิเคราะห์ (ANALYSIS)
+              02. กระบวนการวิเคราะห์ (PROCESS)
             </div>
             <p id="sm-val-proc" class="text-xs text-slate-800 leading-relaxed"></p>
           </div>
@@ -227,7 +240,7 @@
           </div>
         </div>
 
-        <!-- Associated Digital Systems or Academic Synthesis Deliverable -->
+        <!-- Associated Digital Systems or Professional Synthesis Deliverable -->
         <div>
           <div id="sm-tools-heading" class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-2">
             ระบบโปรแกรมประยุกต์บนเครือข่ายและผลผลิตประจำขั้นตอน
@@ -240,22 +253,90 @@
     </div>
   </div>
 
-  <!-- MODAL 2: NETWORK ADDRESS CONFIGURATION MANAGER -->
-  <div id="url-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/55 backdrop-blur-xs" role="dialog" aria-modal="true">
-    <div class="bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+  <!-- MODAL 2: INTERACTIVE CASE STUDY WALKTHROUGH (NONTHABURI YOUTH CREATIVE CENTER) -->
+  <div id="walkthrough-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/60 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div class="bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
+      <div class="px-4 sm:px-6 py-3.5 bg-slate-950 text-white flex flex-wrap items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono text-[10px] font-bold">
+              CASE STUDY SIMULATION
+            </span>
+            <span id="wt-step-indicator" class="font-mono text-xs text-slate-300">01 / 07</span>
+          </div>
+          <h2 id="wt-title" class="font-sans font-bold text-sm sm:text-base text-white mt-0.5 truncate">
+            กรณีศึกษาการส่งผ่านข้อมูลเชิงระบบ: ศูนย์เรียนรู้และสร้างสรรค์เยาวชน จังหวัดนนทบุรี
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="navigateWalkthrough(-1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium cursor-pointer">
+            ← <span id="wt-prev-lbl">ขั้นก่อนหน้า</span>
+          </button>
+          <button type="button" onclick="navigateWalkthrough(1)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer">
+            <span id="wt-next-lbl">ขั้นถัดไป</span> →
+          </button>
+          <button type="button" onclick="closeWalkthroughModal()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs cursor-pointer ml-1" aria-label="Close">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Walkthrough Stepper Bar -->
+      <div id="wt-stepper" class="px-4 sm:px-6 py-2 bg-slate-100 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto">
+        <!-- Populated via JS -->
+      </div>
+
+      <!-- Walkthrough Body -->
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
+        <div class="flex items-center justify-between gap-3 flex-wrap">
+          <div>
+            <span id="wt-stage-code" class="font-mono text-xs font-bold text-emerald-700">STAGE 01 • AX-01</span>
+            <h3 id="wt-stage-name" class="font-sans font-bold text-base sm:text-lg text-slate-950"></h3>
+          </div>
+          <div id="wt-action-slot"></div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div id="wt-lbl-in" class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+              ข้อมูลนำเข้าจากขั้นก่อนหน้า
+            </div>
+            <p id="wt-val-in" class="text-xs text-slate-800 leading-relaxed"></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200">
+            <div id="wt-lbl-proc" class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-800 mb-1.5">
+              การประมวลผลในกรณีศึกษา
+            </div>
+            <p id="wt-val-proc" class="text-xs text-slate-900 leading-relaxed"></p>
+          </div>
+          <div class="p-3.5 rounded-xl bg-slate-900 text-white border border-slate-800">
+            <div id="wt-lbl-out" class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 mb-1.5">
+              ผลลัพธ์ที่ส่งต่อไปขั้นถัดไป
+            </div>
+            <p id="wt-val-out" class="text-xs text-slate-100 leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: NETWORK ADDRESS MANAGER -->
+  <div id="url-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/60 backdrop-blur-xs" role="dialog" aria-modal="true">
+    <div class="bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
       <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-3">
         <div>
           <span class="inline-block px-2 py-0.5 rounded bg-slate-900 text-white font-mono text-[10px] font-bold mb-1">
             NETWORK ENDPOINT CONFIGURATION
           </span>
-          <h2 id="um-title" class="font-display font-bold text-base sm:text-lg text-slate-950">
+          <h2 id="um-title" class="font-sans font-bold text-base sm:text-lg text-slate-950">
             จัดการที่อยู่เครือข่ายของระบบโปรแกรมประยุกต์
           </h2>
           <p id="um-desc" class="text-xs text-slate-600 mt-0.5 leading-relaxed">
             ระบุที่อยู่เครือข่ายสำหรับ SMC : SiteMatch Craft และ AeroFlow Studio เมื่อบันทึกแล้วปุ่มในแผนผังจะเปลี่ยนเป็นสถานะพร้อมใช้งานทันที
           </p>
         </div>
-        <button onclick="closeUrlManager()" class="p-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 text-xs cursor-pointer">
+        <button type="button" onclick="closeUrlManager()" class="p-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 text-xs cursor-pointer">
           ✕
         </button>
       </div>
@@ -266,14 +347,14 @@
 
       <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
-          <button onclick="resetUrlConfig()" id="um-btn-reset" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-medium cursor-pointer">
+          <button type="button" onclick="resetUrlConfig()" id="um-btn-reset" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-medium cursor-pointer">
             คืนค่าเริ่มต้น
           </button>
-          <button onclick="copyUrlConfigSnippet()" id="um-btn-copy" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-medium cursor-pointer">
+          <button type="button" onclick="copyUrlConfigSnippet()" id="um-btn-copy" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-medium cursor-pointer">
             คัดลอกชุดคำสั่งตั้งค่า
           </button>
         </div>
-        <button onclick="saveUrlConfig()" id="um-btn-save" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs cursor-pointer">
+        <button type="button" onclick="saveUrlConfig()" id="um-btn-save" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs cursor-pointer">
           บันทึกการเปลี่ยนแปลง
         </button>
       </div>
@@ -288,9 +369,7 @@
 
   <!-- APPLICATION DATA & INTERACTIVE CONTROLLER -->
   <script>
-    // =========================================================================
-    // DEFAULT NETWORK ADDRESSES (6 ARCHITECTURAL DIGITAL SYSTEMS)
-    // =========================================================================
+    // Default live & pending URLs (Only SMC and AeroFlow Studio are pending)
     const DEFAULT_APP_URLS = {
       abc: 'https://aumtumn17-hash.github.io/ABC/',
       hsc: 'https://aumtumn17-hash.github.io/HSC/',
@@ -302,86 +381,184 @@
 
     const STORAGE_KEY = 'archcraft_ecosystem_urls_v3';
     let currentUrls = { ...DEFAULT_APP_URLS };
+    let currentLang = 'th';
+    let activeModalStageIdx = 0;
+    let activeWalkthroughIdx = 0;
 
+    // Load saved URLs from localStorage if available
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        currentUrls = { ...DEFAULT_APP_URLS, ...JSON.parse(stored) };
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        currentUrls = { ...DEFAULT_APP_URLS, ...parsed };
       }
     } catch (e) {}
 
-    let currentLang = 'th';
-    let activeModalStageIdx = 0;
+    // Bespoke 1.5px Thin-Line Architectural Stage Vector Diagrams
+    const STAGE_SVG_ICONS = {
+      '01': `
+        <svg class="w-full h-full max-h-[76px]" viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="34" cy="26" r="15" class="text-slate-800" />
+          <circle cx="64" cy="24" r="11.5" class="text-emerald-600" />
+          <circle cx="49" cy="51" r="13" class="text-slate-700" />
+          <line x1="47" y1="25" x2="52" y2="25" class="text-slate-400" />
+          <line x1="40" y1="39" x2="44" y2="42" class="text-slate-400" />
+          <line x1="58" y1="34" x2="54" y2="39" class="text-slate-400" />
+          <circle cx="94" cy="21" r="4" class="text-emerald-600" />
+          <path d="M87 31h14M94 29v17M94 46l-4.5 16M94 46l4.5 16" class="text-slate-900" />
+          <line x1="83" y1="16" x2="83" y2="62" stroke-dasharray="2.5 2.5" class="text-slate-300" />
+        </svg>
+      `,
+      '02': `
+        <svg class="w-full h-full max-h-[76px]" viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="60,25 98,42 60,59 22,42" class="text-slate-800" />
+          <line x1="41" y1="33.5" x2="79" y2="50.5" class="text-slate-300" />
+          <line x1="79" y1="33.5" x2="41" y2="50.5" class="text-slate-300" />
+          <polygon points="60,33.5 79,42 60,50.5 41,42" class="text-amber-500" fill="rgba(245, 158, 11, 0.1)" />
+          <path d="M60 40c-5.5-7-8.5-11.5-8.5-16.5a8.5 8.5 0 1 1 17 0c0 5-3 9.5-8.5 16.5z" class="text-slate-950" fill="#ffffff" />
+          <circle cx="60" cy="23.5" r="2.5" class="text-emerald-600" />
+          <path d="M102 14v12M99 17l3-3 3 3" class="text-slate-400" />
+        </svg>
+      `,
+      '03': `
+        <svg class="w-full h-full max-h-[76px]" viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="14" y1="47" x2="106" y2="29" class="text-slate-300" />
+          <line x1="38" y1="10" x2="72" y2="66" class="text-slate-300" />
+          <line x1="20" y1="24" x2="100" y2="54" stroke-dasharray="3 2.5" class="text-emerald-500" />
+          <circle cx="58" cy="38" r="27" stroke-dasharray="3 3" class="text-slate-400" />
+          <circle cx="58" cy="38" r="15.5" class="text-emerald-600" />
+          <rect x="52.5" y="32.5" width="11" height="11" rx="1.5" class="text-slate-950" fill="#ffffff" />
+          <circle cx="87" cy="33" r="3" class="text-emerald-600" fill="#10b981" />
+        </svg>
+      `,
+      '04': `
+        <svg class="w-full h-full max-h-[76px]" viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M16 49c7-18 18-27 26-14 6 9 12-7 19-14" class="text-emerald-600" />
+          <path d="M47 38h11m-3.5-3.5L58 38l-3.5 3.5" class="text-slate-400" />
+          <polygon points="82,17 102,27 102,49 82,59 62,49 62,27" class="text-slate-950" fill="#ffffff" />
+          <polyline points="62,27 82,37 102,27" class="text-slate-800" />
+          <line x1="82" y1="37" x2="82" y2="59" class="text-slate-800" />
+          <polyline points="71,22 91,32 91,42" class="text-slate-400" />
+        </svg>
+      `,
+      '05': `
+        <svg class="w-full h-full max-h-[76px]" viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 38a38 26 0 0 1 76 0" stroke-dasharray="2.5 2.5" class="text-amber-500" />
+          <circle cx="35" cy="19" r="5" class="text-amber-500" fill="rgba(245, 158, 11, 0.16)" />
+          <line x1="42" y1="25" x2="50" y2="33" class="text-amber-500" />
+          <path d="M46 60V36l15-7 15 7v24H46z" class="text-slate-950" fill="#ffffff" />
+          <line x1="41" y1="36" x2="81" y2="36" class="text-slate-950" />
+          <path d="M16 46h38c4.5 0 6.5-3.5 11-3.5h36" class="text-emerald-600" />
+          <path d="M20 53h36c5.5 0 7.5-3.5 13-3.5h29" class="text-sky-600" />
+        </svg>
+      `,
+      '06': `
+        <svg class="w-full h-full max-h-[76px]" viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M33 20h50v36H33z" class="text-slate-300" />
+          <path d="M42 27h32v7H49v15h-7V27z" class="text-slate-950" fill="rgba(15, 23, 42, 0.06)" />
+          <line x1="37" y1="14" x2="79" y2="14" class="text-emerald-600" />
+          <line x1="42" y1="11" x2="42" y2="17" class="text-emerald-600" />
+          <line x1="74" y1="11" x2="74" y2="17" class="text-emerald-600" />
+          <line x1="40" y1="16" x2="44" y2="12" class="text-slate-950" />
+          <line x1="72" y1="16" x2="76" y2="12" class="text-slate-950" />
+          <circle cx="93" cy="38" r="6.5" class="text-slate-800" />
+          <line x1="84" y1="38" x2="86.5" y2="38" class="text-slate-400" />
+          <path d="M91.2 40.5L93 35.5l1.8 5M91.8 39h2.4" stroke-width="1.2" class="text-slate-900" />
+        </svg>
+      `,
+      '07': `
+        <svg class="w-full h-full max-h-[76px]" viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="24" y1="58" x2="96" y2="58" class="text-slate-400" />
+          <rect x="40" y="25" width="40" height="33" class="text-slate-950" fill="#ffffff" />
+          <line x1="36" y1="25" x2="84" y2="25" class="text-slate-950" />
+          <rect x="47" y="31" width="10" height="9" class="text-slate-500" />
+          <rect x="63" y="31" width="10" height="9" class="text-slate-500" />
+          <rect x="55" y="45" width="10" height="13" class="text-slate-800" />
+          <path d="M30 42a30 27 0 0 1 30-28 30 27 0 0 1 29 21" class="text-emerald-600" />
+          <polyline points="86,32 89,36 92,32" class="text-emerald-600" />
+          <polyline points="27,39 30,43 33,39" class="text-emerald-600" />
+        </svg>
+      `
+    };
 
-    // =========================================================================
-    // BILINGUAL ACADEMIC TERMINOLOGY (ZERO THAI TRANSLITERATIONS)
-    // =========================================================================
+    // Pure Thai & English Academic Architectural Dataset (Zero Thai Transliterations)
     const ECOSYSTEM_DATA = {
       ui: {
         th: {
           hdrSubtitle: 'สายธารกระบวนการออกแบบสถาปัตยกรรม 7 ขั้นตอน',
           btnSimLabel: 'จำลองการส่งผ่านข้อมูล',
           btnUrlLabel: 'จัดการที่อยู่เครือข่าย',
-          legendTitle: 'แผนผังกระบวนการออกแบบครบวงจร (ขั้น 01 → 07)',
-          legendLive: (n) => `เปิดใช้งานได้ทันที (${n} ระบบ)`,
+          legendTitle: 'แผนผังกระบวนการออกแบบสถาปัตยกรรมครบวงจร (ขั้นที่ 01 – 07)',
+          legendLive: (n) => `พร้อมใช้งาน (${n} ระบบ)`,
           legendPending: (n) => `รอกำหนดที่อยู่เครือข่าย (${n} ระบบ)`,
           legendStudio: 'ขั้นตอนสังเคราะห์ทางวิชาชีพ',
-          footerHtml: 'พัฒนาและวิจัยโดย <strong class="font-semibold text-slate-900">อาจารย์ณัชชา โลหะพิริยกุล</strong> และ <strong class="font-semibold text-slate-900">อาจารย์พรชัย โลหะพิริยกุล</strong> • สาขาวิชาสถาปัตยกรรมศาสตร์ คณะวิศวกรรมศาสตร์และสถาปัตยกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ',
           stagePrefix: 'ขั้นที่',
           liveBadge: 'พร้อมใช้งาน',
           pendingBadge: 'รอกำหนดที่อยู่เครือข่าย',
           launchBtn: 'เปิดใช้งานระบบ ↗',
           assignUrlBtn: '+ ระบุที่อยู่เครือข่าย',
-          synthesisTitle: 'สังเคราะห์ทางวิชาชีพ',
-          handoffTrigger: 'ดูการส่งผ่านข้อมูล (IN → OUT)',
+          synthesisTitle: 'ขั้นตอนสังเคราะห์ทางวิชาชีพ',
+          handoffTrigger: 'ดูปัจจัยนำเข้า → ผลลัพธ์',
           smPrev: 'ขั้นก่อนหน้า',
           smNext: 'ขั้นถัดไป',
-          smLblIn: '01. ข้อมูลนำเข้า (INPUTS)',
-          smLblProc: '02. กระบวนการวิเคราะห์ (ANALYSIS)',
+          smLblIn: '01. ปัจจัยนำเข้า (INPUTS)',
+          smLblProc: '02. กระบวนการวิเคราะห์ (PROCESS)',
           smLblOut: '03. ผลลัพธ์ทางการออกแบบ (OUTPUTS)',
           smToolsHeading: 'ระบบโปรแกรมประยุกต์บนเครือข่ายและผลผลิตประจำขั้นตอน',
+          wtTitle: 'กรณีศึกษาการส่งผ่านข้อมูลเชิงระบบ: ศูนย์เรียนรู้และสร้างสรรค์เยาวชน จังหวัดนนทบุรี',
+          wtPrev: 'ขั้นก่อนหน้า',
+          wtNext: 'ขั้นถัดไป',
+          wtLblIn: 'ข้อมูลนำเข้าจากขั้นก่อนหน้า',
+          wtLblProc: 'การประมวลผลในกรณีศึกษา',
+          wtLblOut: 'ผลลัพธ์ที่ส่งต่อไปขั้นถัดไป',
           umTitle: 'จัดการที่อยู่เครือข่ายของระบบโปรแกรมประยุกต์',
           umDesc: 'ระบุที่อยู่เครือข่ายสำหรับ SMC : SiteMatch Craft และ AeroFlow Studio เมื่อบันทึกแล้วปุ่มในแผนผังจะเปลี่ยนเป็นสถานะพร้อมใช้งานทันที',
           umReset: 'คืนค่าเริ่มต้น',
           umCopy: 'คัดลอกชุดคำสั่งตั้งค่า',
           umSave: 'บันทึกการเปลี่ยนแปลง',
-          toastSaved: 'บันทึกการเปลี่ยนแปลงที่อยู่เครือข่ายเรียบร้อยแล้ว',
+          toastSaved: 'บันทึกที่อยู่เครือข่ายเรียบร้อยแล้ว',
           toastReset: 'คืนค่าที่อยู่เครือข่ายเริ่มต้นเรียบร้อยแล้ว',
-          toastCopied: 'คัดลอกชุดคำสั่งตั้งค่าที่อยู่เครือข่ายเรียบร้อยแล้ว'
+          toastCopied: 'คัดลอกชุดคำสั่ง DEFAULT_APP_URLS เรียบร้อยแล้ว',
+          footerHtml: 'พัฒนาและวิจัยโดย <strong class="font-semibold text-slate-900">อาจารย์ณัชชา โลหะพิริยกุล</strong> และ <strong class="font-semibold text-slate-900">อาจารย์พรชัย โลหะพิริยกุล</strong> • สาขาวิชาสถาปัตยกรรมศาสตร์ คณะวิศวกรรมศาสตร์และสถาปัตยกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ'
         },
         en: {
-          hdrSubtitle: 'End-to-End 7-Stage Architectural Design Process',
-          btnSimLabel: 'Data Handoff Simulation',
-          btnUrlLabel: 'Manage Network URLs',
-          legendTitle: 'Complete Architectural Design Process Map (Stage 01 → 07)',
-          legendLive: (n) => `Ready to Launch (${n} Tools)`,
-          legendPending: (n) => `Pending Network URL (${n} Tools)`,
-          legendStudio: 'Core Studio Synthesis',
-          footerHtml: 'Developed &amp; Researched by <strong class="font-semibold text-slate-900">Natcha Lohapiriyakul</strong> &amp; <strong class="font-semibold text-slate-900">Pornchai Lohapiriyakul</strong> • Department of Architecture, Faculty of Engineering and Architecture, RMUTSB',
+          hdrSubtitle: '7-Stage Architectural Design Process & Digital Ecosystem',
+          btnSimLabel: 'Data Flow Walkthrough',
+          btnUrlLabel: 'Manage Endpoints',
+          legendTitle: 'Complete Architectural Design Process Map (Stages 01 – 07)',
+          legendLive: (n) => `Live Applications (${n})`,
+          legendPending: (n) => `Pending Network URL (${n})`,
+          legendStudio: 'Professional Studio Synthesis',
           stagePrefix: 'STAGE',
-          liveBadge: 'READY',
-          pendingBadge: 'Pending Network URL',
-          launchBtn: 'Launch System ↗',
-          assignUrlBtn: '+ Assign Network URL',
-          synthesisTitle: 'Core Studio Synthesis',
-          handoffTrigger: 'Data Handoff (IN → OUT)',
+          liveBadge: 'Live App',
+          pendingBadge: 'Pending URL',
+          launchBtn: 'Launch App ↗',
+          assignUrlBtn: '+ Assign URL',
+          synthesisTitle: 'Professional Synthesis Stage',
+          handoffTrigger: 'Inspect Inputs → Outputs',
           smPrev: 'Previous',
-          smNext: 'Next',
-          smLblIn: '01. INPUTS',
+          smNext: 'Next Stage',
+          smLblIn: '01. ARCHITECTURAL INPUTS',
           smLblProc: '02. ANALYTICAL PROCESS',
-          smLblOut: '03. ARCHITECTURAL OUTPUTS',
-          smToolsHeading: 'Integrated Digital Instruments & Stage Deliverables',
-          umTitle: 'Manage Application Network Addresses',
-          umDesc: 'Assign deployment URLs for SMC : SiteMatch Craft and AeroFlow Studio. Saved endpoints immediately activate emerald launch buttons across the workflow map.',
+          smLblOut: '03. DESIGN OUTPUTS',
+          smToolsHeading: 'Embedded Web Applications & Stage Deliverables',
+          wtTitle: 'Systemic Data Handoff Walkthrough: Nonthaburi Youth Creative Center',
+          wtPrev: 'Previous',
+          wtNext: 'Next Stage',
+          wtLblIn: 'Inputs from Preceding Stage',
+          wtLblProc: 'Case Study Analytical Execution',
+          wtLblOut: 'Outputs Passed to Next Stage',
+          umTitle: 'Manage Application Network Endpoints',
+          umDesc: 'Assign live deployment URLs for SMC : SiteMatch Craft and AeroFlow Studio. Saving updates the workflow map immediately.',
           umReset: 'Reset Defaults',
           umCopy: 'Copy Config Snippet',
           umSave: 'Save Changes',
-          toastSaved: 'Network addresses saved and updated',
-          toastReset: 'Default network addresses restored',
-          toastCopied: 'Copied DEFAULT_APP_URLS snippet to clipboard'
+          toastSaved: 'Network endpoints saved successfully.',
+          toastReset: 'Default network endpoints restored.',
+          toastCopied: 'Copied DEFAULT_APP_URLS configuration snippet.',
+          footerHtml: 'Developed & Researched by <strong class="font-semibold text-slate-900">Asst. Prof. Natcha Lohapiriyakul</strong> & <strong class="font-semibold text-slate-900">Pornchai Lohapiriyakul</strong> • Department of Architecture, Faculty of Engineering and Architecture, RMUTSB'
         }
       },
-
       apps: {
         abc: {
           id: 'abc',
@@ -392,8 +569,8 @@
             en: 'ABC : Architect Behavior Craft'
           },
           role: {
-            th: 'วิเคราะห์พฤติกรรมผู้ใช้อาคาร การจัดลำดับกิจกรรม และผังความสัมพันธ์พื้นที่ใช้สอย',
-            en: 'Analyze occupant behavior, activity sequences, and functional spatial adjacency matrices'
+            th: 'วิเคราะห์พฤติกรรมผู้ใช้อาคาร ลำดับกิจกรรม และจัดกลุ่มขอบเขตพื้นที่ใช้สอยเพื่อกำหนดรายการความต้องการทางสถาปัตยกรรม',
+            en: 'Analyzes occupant behavior, activity sequences, and functional adjacency to establish architectural programming requirements.'
           }
         },
         hsc: {
@@ -405,8 +582,8 @@
             en: 'HSC : HumanSpace Craft'
           },
           role: {
-            th: 'สังเคราะห์ปัจจัยด้านการยศาสตร์และมาตรฐานการเข้าถึงเพื่อมวลชนสู่ตารางพื้นที่รวมอาคาร',
-            en: 'Synthesize anthropometrics and Universal Design clearances into Gross Floor Area schedules'
+            th: 'แปลงปัจจัยด้านการยศาสตร์ สรีรวิทยา และระยะห่างทางจิตวิทยาสิ่งแวดล้อมเป็นขนาดสัดส่วนห้องและบัญชีพื้นที่ใช้สอยสุทธิ',
+            en: 'Translates ergonomic, physiological, and proxemic parameters into room proportions and net spatial area schedules.'
           }
         },
         smc: {
@@ -418,8 +595,8 @@
             en: 'SMC : SiteMatch Craft'
           },
           role: {
-            th: 'กำหนดเกณฑ์ถ่วงน้ำหนักและตรวจสอบข้อกำหนดผังเมืองเพื่อคัดเลือกที่ตั้งโครงการ',
-            en: 'Evaluate candidate parcels via weighted criteria and statutory zoning codes (FAR, OSR, Setback)'
+            th: 'กำหนดเกณฑ์ถ่วงน้ำหนักและประเมินเปรียบเทียบศักยภาพที่ดินทางเลือกตามข้อกำหนดผังเมืองและกฎหมายควบคุมอาคาร',
+            en: 'Establishes weighted criteria to screen and compare candidate land parcels against urban zoning and building regulations.'
           }
         },
         sitepulse: {
@@ -428,24 +605,24 @@
           shortCode: 'SitePulse',
           fullName: {
             th: 'SitePulse (ต้นแบบจังหวัดนนทบุรี)',
-            en: 'SitePulse (Nonthaburi Pilot)'
+            en: 'SitePulse (Nonthaburi Urban Prototype)'
           },
           role: {
-            th: 'วิเคราะห์สัณฐานเมือง โครงข่ายขนส่งมวลชน และรัศมีการเดินเท้า 400–800 เมตรรอบที่ตั้ง',
-            en: 'Examine urban morphology, mass transit connectivity, and 400–800m pedestrian catchments'
+            th: 'วิเคราะห์สัณฐานเมือง โครงข่ายคมนาคมขนส่งมวลชน รัศมีการเดินเท้า และการใช้ประโยชน์ที่ดินโดยรอบที่ตั้งโครงการ',
+            en: 'Analyzes urban morphology, mass transit networks, pedestrian catchment radii, and surrounding land-use context.'
           }
         },
         sunshade: {
           id: 'sunshade',
           stageNum: '05',
-          shortCode: 'Sun ShadeCraft',
+          shortCode: 'SunShade',
           fullName: {
             th: 'Sun ShadeCraft Studio',
             en: 'Sun ShadeCraft Studio'
           },
           role: {
-            th: 'จำลองวิถีโคจรดวงอาทิตย์ตามพิกัดภูมิศาสตร์และคำนวณเรขาคณิตแผงบังแดดอาคาร',
-            en: 'Simulate geographic solar paths and dimension solar-cut-off architectural shading devices'
+            th: 'จำลองวิถีโคจรดวงอาทิตย์ มุมตกกระทบของแสงแดด และออกแบบแผงบังแดดเพื่อลดภาระความร้อนเข้าสู่เปลือกอาคาร',
+            en: 'Simulates solar trajectories, incident solar angles, and shading devices to mitigate envelope thermal gain.'
           }
         },
         aeroflow: {
@@ -457,224 +634,316 @@
             en: 'AeroFlow Studio'
           },
           role: {
-            th: 'ประเมินค่าการถ่ายเทความร้อนรวมของเปลือกอาคาร (OTTV/RTTV) และการไหลเวียนอากาศ',
-            en: 'Evaluate building envelope heat transfer (OTTV/RTTV) and natural cross-ventilation patterns'
+            th: 'จำลองสภาพแวดล้อมอาคาร การถ่ายเทความร้อนรวม (OTTV/RTTV) และพลศาสตร์การไหลเวียนอากาศธรรมชาติผ่านช่องเปิด',
+            en: 'Simulates building environmental performance, overall thermal transfer (OTTV/RTTV), and natural cross-ventilation airflow.'
           }
         }
       },
-
       stages: [
         {
           num: '01',
+          enSubtitle: 'ARCHITECTURAL PROGRAMMING',
           title: {
             th: 'การกำหนดรายการความต้องการทางสถาปัตยกรรม',
             en: 'Architectural Programming'
           },
-          enSub: 'Architectural Programming',
           scope: {
-            th: 'สังเคราะห์วัตถุประสงค์โครงการ พฤติกรรมผู้ใช้ และปัจจัยการยศาสตร์ สู่ผังความสัมพันธ์และบัญชีพื้นที่รวม',
-            en: 'Synthesize project objectives, occupant behavior, and ergonomics into adjacency matrices and GFA schedules.'
+            th: 'วิเคราะห์พฤติกรรมผู้ใช้อาคาร ปัจจัยการยศาสตร์ และข้อกำหนดการใช้งาน สู่ผังความสัมพันธ์พื้นที่ใช้สอยและบัญชีพื้นที่รวม',
+            en: 'Analyzes user behavior, ergonomic metrics, and functional criteria into spatial adjacency diagrams and gross floor schedules.'
           },
           appIds: ['abc', 'hsc'],
-          synthesisDeliverable: null,
           handoff: {
             in: {
-              th: 'วัตถุประสงค์โครงการ คุณลักษณะกลุ่มผู้ใช้อาคาร ลำดับกิจกรรม และมาตรฐานสัดส่วนร่างกายมนุษย์',
-              en: 'Project brief, occupant typologies, temporal activity sequences, and anthropometric standards.'
+              th: 'วัตถุประสงค์โครงการ ประเภทและจำนวนกลุ่มผู้ใช้อาคาร กรอบงบประมาณ และข้อกำหนดเฉพาะของประเภทอาคาร',
+              en: 'Project brief, occupant demographics and capacity, budget parameters, and building typology standards.'
             },
             proc: {
-              th: 'ABC จำแนกโครงสร้างพื้นที่สาธารณะและพื้นที่ส่วนตัวพร้อมผังความสัมพันธ์ห้อง → HSC คำนวณพื้นที่สุทธิ พื้นที่สัญจร และพื้นที่รวมอาคาร',
-              en: 'ABC establishes spatial privacy gradients & room adjacency → HSC computes Net Floor Area, circulation, and Gross Floor Area.'
+              th: 'วิเคราะห์พฤติกรรมและลำดับกิจกรรมด้วย ABC พร้อมคำนวณสัดส่วนพื้นที่ตามหลักการยศาสตร์ด้วย HSC',
+              en: 'Behavior and activity-sequence mapping via ABC paired with ergonomic room dimensioning via HSC.'
             },
             out: {
-              th: 'ผังความสัมพันธ์พื้นที่ใช้สอยและบัญชีพื้นที่รวมอาคารมาตรฐาน เพื่อใช้คัดเลือกขนาดที่ดินในขั้นที่ 02',
-              en: 'Validated spatial adjacency diagram and Gross Floor Area (GFA) baseline passed to Stage 02.'
+              th: 'รายการความต้องการทางสถาปัตยกรรม ผังความสัมพันธ์พื้นที่ใช้สอย และบัญชีพื้นที่รวมอาคารสุทธิ',
+              en: 'Architectural program brief, functional bubble/matrix diagrams, and net-to-gross area schedules.'
+            }
+          },
+          walkthrough: {
+            in: {
+              th: 'โจทย์โครงการศูนย์เรียนรู้และสร้างสรรค์เยาวชน รองรับผู้ใช้งาน 350 คน/วัน ประกอบด้วยพื้นที่ปฏิบัติการร่วม ห้องสมุดดิจิทัล และลานกิจกรรม',
+              en: 'Youth Creative Center brief for 350 daily users comprising co-working labs, digital media library, and civic plaza.'
+            },
+            proc: {
+              th: 'ABC จำแนกกลุ่มผู้ใช้เป็นเยาวชน นักวิจัย และชุมชน; HSC คำนวณพื้นที่ใช้สอยสุทธิ 2,400 ตร.ม. และพื้นที่รวม 3,120 ตร.ม.',
+              en: 'ABC segments youth, researcher, and community flows; HSC computes 2,400 sq.m. net area and 3,120 sq.m. gross area.'
+            },
+            out: {
+              th: 'บัญชีพื้นที่รวม 3,120 ตร.ม. และความต้องการขนาดที่ดินขั้นต่ำ 2 ไร่ ส่งต่อสู่ขั้นที่ 02 เพื่อคัดเลือกที่ตั้ง',
+              en: '3,120 sq.m. gross area schedule requiring a minimum 3,200 sq.m. parcel passed to Stage 02.'
             }
           }
         },
         {
           num: '02',
+          enSubtitle: 'SITE SELECTION & SCREENING',
           title: {
             th: 'การคัดเลือกและประเมินศักยภาพที่ตั้งโครงการ',
             en: 'Site Selection & Feasibility Screening'
           },
-          enSub: 'Site Selection & Feasibility Screening',
           scope: {
-            th: 'เปรียบเทียบศักยภาพที่ดินทางเลือก ตรวจสอบข้อกำหนดผังเมือง และกฎหมายควบคุมอาคารเพื่อตัดสินใจเลือกที่ตั้ง',
-            en: 'Evaluate candidate parcels via weighted criteria alongside statutory zoning (FAR, OSR, Setback) codes.'
+            th: 'นำค่าพื้นที่รวมอาคารมาประเมินเปรียบเทียบศักยภาพที่ดินทางเลือก ตรวจสอบข้อกำหนดผังเมืองและกฎหมายควบคุมอาคาร',
+            en: 'Evaluates candidate land parcels against gross area requirements, urban zoning codes, and building regulations.'
           },
           appIds: ['smc'],
-          synthesisDeliverable: null,
           handoff: {
             in: {
-              th: 'ค่าพื้นที่รวมอาคารจากขั้นที่ 01 และข้อมูลที่ดินแปลงทางเลือกพร้อมข้อกำหนดผังเมืองรวม',
-              en: 'Required Gross Floor Area from Stage 01 alongside candidate land parcels and municipal zoning codes.'
+              th: 'บัญชีพื้นที่รวมอาคารจากขั้นที่ 01 ข้อมูลแปลงที่ดินทางเลือก และข้อกำหนดผังเมืองรวมและกฎหมายควบคุมอาคาร',
+              en: 'Gross area schedule from Stage 01, candidate parcel datasets, and statutory zoning/building codes.'
             },
             proc: {
-              th: 'SMC ตรวจสอบอัตราส่วนพื้นที่อาคารต่อพื้นที่ดิน อัตราส่วนพื้นที่ว่าง และระยะถอยร่น พร้อมให้คะแนนเปรียบเทียบแบบถ่วงน้ำหนัก',
-              en: 'SMC verifies FAR, OSR, and statutory setback envelopes and scores candidate parcels via weighted decision matrices.'
+              th: 'ให้คะแนนถ่วงน้ำหนักตามเกณฑ์กายภาพ การเข้าถึง กฎหมายระยะร่น อัตราส่วนพื้นที่อาคารต่อพื้นที่ดิน (FAR/OSR) ด้วย SMC',
+              en: 'Multi-criteria weighted scoring across physical capacity, setbacks, FAR/OSR ratios, and accessibility via SMC.'
             },
             out: {
-              th: 'รายงานประเมินเปรียบเทียบศักยภาพที่ดินและพิกัดที่ตั้งโครงการที่ผ่านการคัดเลือก ส่งต่อสู่ขั้นที่ 03',
-              en: 'Site feasibility evaluation report and selected parcel coordinates transferred to Stage 03.'
+              th: 'ที่ตั้งโครงการที่ผ่านเกณฑ์ความเหมาะสมสูงสุด พร้อมรายงานข้อจำกัดทางกฎหมายและศักยภาพการพัฒนาที่ดิน',
+              en: 'Highest-scoring selected project site with legal envelope constraints and development feasibility report.'
+            }
+          },
+          walkthrough: {
+            in: {
+              th: 'บัญชีพื้นที่รวม 3,120 ตร.ม. และแปลงที่ดินทางเลือก 3 แห่งในเขตอำเภอเมืองนนทบุรี ใกล้แนวรถไฟฟ้าสายสีม่วง',
+              en: '3,120 sq.m. gross floor requirement and 3 candidate parcels in Mueang Nonthaburi near the MRT Purple Line.'
+            },
+            proc: {
+              th: 'SMC เปรียบเทียบค่า FAR, OSR, ระยะร่นริมถนน และความเสี่ยงน้ำท่วม พบว่าแปลง B ริมถนนรัตนาธิเบศร์ได้คะแนนสูงสุด 88.5%',
+              en: 'SMC benchmarks FAR, OSR, street setbacks, and flood resilience, ranking Parcel B on Rattanathibet Rd highest at 88.5%.'
+            },
+            out: {
+              th: 'พิกัดแปลงที่ดิน B ขนาด 2.5 ไร่ พร้อมขอบเขตปริมาตรอาคารที่กฎหมายอนุญาต ส่งต่อสู่ขั้นที่ 03',
+              en: 'Selected Parcel B (4,000 sq.m.) with legal buildable envelope parameters passed to Stage 03.'
             }
           }
         },
         {
           num: '03',
+          enSubtitle: 'URBAN & SITE CONTEXT ANALYSIS',
           title: {
-            th: 'การวิเคราะห์บริบทเมืองและสภาพแวดล้อมของที่ตั้ง',
+            th: 'การวิเคราะห์บริบทเมืองและสภาพแวดล้อมที่ตั้ง',
             en: 'Urban Context & Site Analysis'
           },
-          enSub: 'Urban Context & Site Analysis',
           scope: {
-            th: 'สำรวจสัณฐานเมือง โครงข่ายคมนาคม รัศมีการเดินเท้า การใช้ประโยชน์ที่ดิน และข้อจำกัดทางกายภาพ',
-            en: 'Examine urban morphology, mass transit connectivity, pedestrian catchments, land use, and site constraints.'
+            th: 'สำรวจสัณฐานเมือง โครงข่ายคมนาคมขนส่งมวลชน รัศมีการเดินเท้า การใช้ประโยชน์ที่ดินโดยรอบ และข้อจำกัดทางกายภาพ',
+            en: 'Examines urban morphology, mass transit networks, pedestrian walking radii, surrounding land uses, and site constraints.'
           },
           appIds: ['sitepulse'],
-          synthesisDeliverable: null,
           handoff: {
             in: {
-              th: 'พิกัดที่ตั้งโครงการที่คัดเลือกจากขั้นที่ 02 และข้อมูลโครงข่ายคมนาคมขนส่งมวลชนโดยรอบ',
-              en: 'Selected site coordinates from Stage 02 and regional mass transit / land-use spatial datasets.'
+              th: 'พิกัดที่ตั้งโครงการที่คัดเลือกจากขั้นที่ 02 ข้อมูลระบบสารสนเทศภูมิศาสตร์เมือง โครงข่ายถนน และสถานีขนส่งมวลชน',
+              en: 'Selected site coordinates from Stage 02, urban GIS layers, street hierarchies, and transit station nodes.'
             },
             proc: {
-              th: 'SitePulse วิเคราะห์รัศมีการเดินเท้า 400 เมตร และ 800 เมตร รอบสถานีขนส่งมวลชน และประเมินองค์ประกอบการพัฒนาพื้นที่รอบสถานีทั้ง 6 ด้าน',
-              en: 'SitePulse maps 400m/800m pedestrian catchments around transit stations and evaluates TOD 6Ds indicators.'
+              th: 'วิเคราะห์รัศมีการเดินเท้า 400–800 เมตร ความหนาแน่นอาคารรอบข้าง ทิศทางลมประจำถิ่น และจุดเข้าถึงโครงการด้วย SitePulse',
+              en: 'Analyzes 400–800m pedestrian catchment rings, surrounding massing density, prevailing winds, and access via SitePulse.'
             },
             out: {
-              th: 'แผนผังวิเคราะห์สัณฐานเมือง แกนการเข้าถึงด้วยการเดินเท้า และข้อจำกัดบริบทที่ตั้ง สู่ขั้นที่ 04',
-              en: 'Urban morphology diagrams, pedestrian approach axes, and physical site constraints passed to Stage 04.'
+              th: 'แผนที่วิเคราะห์ศักยภาพและข้อจำกัดของที่ตั้งโครงการ (Site Analysis Diagram) เพื่อกำหนดทิศทางผังบริเวณ',
+              en: 'Comprehensive urban context and site constraint synthesis diagram guiding site planning orientation.'
+            }
+          },
+          walkthrough: {
+            in: {
+              th: 'พิกัดที่ดินแปลง B อำเภอเมืองนนทบุรี ห่างจากสถานีรถไฟฟ้าสายสีม่วง 380 เมตร',
+              en: 'Parcel B coordinates in Mueang Nonthaburi located 380 meters from the MRT Purple Line station.'
+            },
+            proc: {
+              th: 'SitePulse ระบุแนวการเดินเท้าหลักจากทิศตะวันออกเฉียงเหนือ แนวเสียงรบกวนจากถนนใหญ่ และลมมรสุมตะวันตกเฉียงใต้',
+              en: 'SitePulse maps primary pedestrian approach from the northeast, arterial traffic noise, and southwest monsoon breezes.'
+            },
+            out: {
+              th: 'แผนผังกำหนดตำแหน่งทางเข้าหลักด้านทิศเหนือ และแนวเปิดรับลมธรรมชาติทางทิศใต้ ส่งต่อสู่ขั้นที่ 04',
+              en: 'Site zoning directives placing primary public entry to the north and wind-catching courtyard to the south for Stage 04.'
             }
           }
         },
         {
           num: '04',
+          enSubtitle: 'CONCEPTUAL & SCHEMATIC DESIGN',
           title: {
             th: 'การออกแบบขั้นแนวความคิดและผังบริเวณ',
             en: 'Conceptual & Schematic Design'
           },
-          enSub: 'Conceptual & Schematic Design',
           scope: {
-            th: 'สังเคราะห์ข้อมูลขั้น 01–03 สู่แนวความคิดหลัก จัดวางผังแบ่งเขตพื้นที่ใช้สอย สัญจร และรูปทรงมวลอาคาร',
-            en: 'Synthesize Stages 01–03 into architectural concept, site zoning strategy, circulation, and 3D massing.'
+            th: 'สังเคราะห์องค์ความรู้จากขั้นที่ 01–03 สู่แนวความคิดหลัก การจัดวางผังแบ่งเขตพื้นที่ใช้สอย และหุ่นจำลองรูปทรงมวลอาคาร',
+            en: 'Synthesizes Stages 01–03 into architectural concepts, functional site zoning, circulation systems, and 3D massing.'
           },
           appIds: [],
           synthesisDeliverable: {
-            th: 'ผลผลิต: แบบร่างผังบริเวณ ผังพื้นเบื้องต้น และหุ่นจำลองรูปทรงมวลอาคาร',
-            en: 'Deliverable: Schematic Site Plan, Floor Plans & 3D Building Massing'
+            th: 'ผลผลิตทางวิชาการ: แนวความคิดในการออกแบบ ผังบริเวณ ผังพื้นเบื้องต้น รูปตัดแนวความคิด และหุ่นจำลองรูปทรงมวลอาคาร',
+            en: 'Deliverable: Architectural design concept, schematic site plan, preliminary floor plans, sections, and 3D massing.'
           },
           handoff: {
             in: {
-              th: 'บัญชีพื้นที่และผังความสัมพันธ์ (ขั้น 01) ขอบเขตที่ดิน (ขั้น 02) และทิศทางการเข้าถึงจากบริบทเมือง (ขั้น 03)',
-              en: 'Spatial program (Stage 01), statutory site envelope (Stage 02), and urban access vectors (Stage 03).'
+              th: 'รายการความต้องการพื้นที่จากขั้นที่ 01 ขอบเขตกฎหมายจากขั้นที่ 02 และแผนที่วิเคราะห์บริบทเมืองจากขั้นที่ 03',
+              en: 'Program brief from Stage 01, legal envelope from Stage 02, and urban site analysis from Stage 03.'
             },
             proc: {
-              th: 'สังเคราะห์แนวความคิดหลักทางสถาปัตยกรรม การจัดผังแบ่งเขตพื้นที่ใช้สอยในบริเวณโครงการ โครงข่ายสัญจร และสัดส่วนหุ่นจำลองรูปทรงมวลอาคาร',
-              en: 'Synthesize core architectural concept, functional site zoning, internal circulation hierarchy, and 3D massing proportions.'
+              th: 'สังเคราะห์แนวความคิดทางสถาปัตยกรรม จัดวางผังแบ่งเขตพื้นที่ใช้สอย เส้นทางสัญจร และขึ้นรูปทรงมวลอาคารสามมิติ',
+              en: 'Synthesizes design concept, functional zoning, horizontal/vertical circulation, and 3D architectural massing.'
             },
             out: {
-              th: 'แบบร่างผังบริเวณ ผังพื้นเบื้องต้น และหุ่นจำลองรูปทรงมวลอาคารสามมิติ สำหรับทดสอบสภาวะแวดล้อมในขั้นที่ 05',
-              en: 'Preliminary site plan, schematic floor plans, and 3D building massing geometry ready for Stage 05 simulation.'
+              th: 'แบบร่างขั้นต้น (Schematic Design) พร้อมหุ่นจำลองรูปทรงมวลอาคารและสัดส่วนช่องเปิดเบื้องต้น',
+              en: 'Schematic design package including 3D building massing geometry and preliminary fenestration ratios.'
+            }
+          },
+          walkthrough: {
+            in: {
+              th: 'บัญชีพื้นที่ 3,120 ตร.ม. ผสานผังกำหนดทิศทางเข้าถึงและทิศทางลมจาก SitePulse',
+              en: '3,120 sq.m. spatial program combined with SitePulse access and prevailing wind vectors.'
+            },
+            proc: {
+              th: 'ออกแบบมวลอาคารรูปตัว L สูง 4 ชั้น โอบล้อมคอร์ทยาร์ดเปิดรับลมทิศใต้ และยกใต้ถุนเชื่อมทางเดินเท้าจากรถไฟฟ้า',
+              en: 'Forms a 4-story L-shaped massing framing a south-facing wind courtyard with an elevated pedestrian undercroft.'
+            },
+            out: {
+              th: 'หุ่นจำลองรูปทรงมวลอาคาร 4 ชั้น พร้อมสัดส่วนกระจกด้านทิศตะวันตกและทิศใต้ ส่งต่อสู่ขั้นที่ 05 เพื่อทดสอบสมรรถนะ',
+              en: '4-story 3D massing model with west/south facade glazing parameters passed to Stage 05 for simulation.'
             }
           }
         },
         {
           num: '05',
+          enSubtitle: 'ENVIRONMENTAL SIMULATION',
           title: {
             th: 'การจำลองสภาวะแวดล้อมและอาคารประหยัดพลังงาน',
             en: 'Environmental Simulation & Passive Design'
           },
-          enSub: 'Environmental Simulation & Passive Design',
           scope: {
-            th: 'ทดสอบสมรรถนะทางสิ่งแวดล้อม วิถีโคจรดวงอาทิตย์ แผงบังแดด การถ่ายเทความร้อน และการไหลเวียนอากาศ',
-            en: 'Test environmental performance: solar geometry, shading devices, envelope heat transfer, and airflow.'
+            th: 'นำหุ่นจำลองรูปทรงอาคารจากขั้นที่ 04 มาทดสอบวิถีโคจรดวงอาทิตย์ แผงบังแดด ค่าการถ่ายเทความร้อน และการไหลเวียนอากาศ',
+            en: 'Tests Stage 04 building massing for solar path exposure, shading devices, thermal transfer, and natural airflow.'
           },
           appIds: ['sunshade', 'aeroflow'],
-          synthesisDeliverable: null,
           handoff: {
             in: {
-              th: 'หุ่นจำลองรูปทรงมวลอาคาร ทิศทางเปลือกอาคารจากขั้นที่ 04 และข้อมูลภูมิอากาศประจำถิ่น',
-              en: '3D schematic building massing, facade orientations from Stage 04, and microclimatic solar/wind data.'
+              th: 'หุ่นจำลองรูปทรงมวลอาคาร การวางผังทิศทางอาคาร และสัดส่วนช่องเปิดเปลือกอาคารจากขั้นที่ 04',
+              en: '3D building massing geometry, building orientation, and facade window-to-wall ratios from Stage 04.'
             },
             proc: {
-              th: 'Sun ShadeCraft คำนวณมุมแผงบังแดดตามวิถีโคจรดวงอาทิตย์ ร่วมกับ AeroFlow ประเมินค่าการถ่ายเทความร้อนรวมและการไหลเวียนอากาศธรรมชาติ',
-              en: 'Sun ShadeCraft sizes solar shading devices while AeroFlow evaluates OTTV/RTTV heat transfer and natural airflow.'
+              th: 'จำลองรังสีดวงอาทิตย์และออกแบบแผงบังแดดด้วย Sun ShadeCraft Studio พร้อมวิเคราะห์ OTTV/RTTV และการไหลลมด้วย AeroFlow',
+              en: 'Simulates solar shading via Sun ShadeCraft Studio alongside OTTV/RTTV and natural ventilation via AeroFlow Studio.'
             },
             out: {
-              th: 'พารามิเตอร์เปลือกอาคาร แผงบังแดด และช่องเปิดระบายอากาศที่ผ่านการทวนสอบสมรรถนะ สู่ขั้นที่ 06',
-              en: 'Thermally validated facade geometry, shading dimensions, and passive ventilation parameters passed to Stage 06.'
+              th: 'รูปแบบเปลือกอาคารและแผงบังแดดที่ผ่านเกณฑ์ประหยัดพลังงานและการระบายอากาศธรรมชาติ',
+              en: 'Climate-optimized facade geometry, shading device dimensions, and natural ventilation opening configurations.'
+            }
+          },
+          walkthrough: {
+            in: {
+              th: 'หุ่นจำลองมวลอาคาร 4 ชั้น รูปตัว L จากขั้นที่ 04 ณ พิกัดละติจูดจังหวัดนนทบุรี',
+              en: '4-story L-shaped building massing from Stage 04 situated at Nonthaburi latitude.'
+            },
+            proc: {
+              th: 'Sun ShadeCraft กำหนดแผงกันแดดแนวตั้งด้านทิศตะวันตก ลดรังสีความร้อนได้ 42%; AeroFlow ปรับช่องเปิดคอร์ทยาร์ดเพิ่มอัตราการไหลลม',
+              en: 'Sun ShadeCraft sizes west vertical fins cutting solar gain by 42%; AeroFlow tunes courtyard apertures for cross-ventilation.'
+            },
+            out: {
+              th: 'แบบเปลือกอาคารและรายละเอียดแผงบังแดดที่ผ่านเกณฑ์ OTTV ส่งต่อสู่ขั้นที่ 06 เพื่อพัฒนาแบบรายละเอียด',
+              en: 'OTTV-compliant facade and shading specifications passed to Stage 06 for technical design development.'
             }
           }
         },
         {
           num: '06',
+          enSubtitle: 'DESIGN DEVELOPMENT & CD',
           title: {
             th: 'การพัฒนาแบบสถาปัตยกรรมและเอกสารแบบก่อสร้าง',
             en: 'Design Development & Construction Documents'
           },
-          enSub: 'Design Development & Construction Documents',
           scope: {
-            th: 'พัฒนารายละเอียดเชิงเทคนิค บูรณาการโครงสร้าง งานระบบ รายการวัสดุ รูปตัดขยายผนัง และแบบก่อสร้าง',
-            en: 'Integrate structural systems, MEP services, material specifications, wall sections, and working drawings.'
+            th: 'พัฒนาแบบสถาปัตยกรรมสู่รายละเอียดเชิงเทคนิค บูรณาการระบบโครงสร้าง งานระบบประกอบอาคาร รายการวัสดุ และแบบก่อสร้าง',
+            en: 'Advances architectural design into technical detailing, integrating structural, MEP systems, specifications, and CD sets.'
           },
           appIds: [],
           synthesisDeliverable: {
-            th: 'ผลผลิต: ชุดแบบพัฒนาสถาปัตยกรรม แบบขยายรายละเอียด และเอกสารก่อสร้าง',
-            en: 'Deliverable: Design Development Set, Wall Sections & Construction Docs'
+            th: 'ผลผลิตทางวิชาการ: ชุดแบบพัฒนาสถาปัตยกรรม แบบขยายรายละเอียดผนังและแผงบังแดด รายการประกอบแบบ และเอกสารแบบก่อสร้าง',
+            en: 'Deliverable: Design development drawings, wall & shading construction details, technical specifications, and CD package.'
           },
           handoff: {
             in: {
-              th: 'รูปแบบเปลือกอาคารและการระบายอากาศที่ผ่านการทวนสอบจากขั้นที่ 05 ร่วมกับข้อกำหนดทางวิศวกรรม',
-              en: 'Validated envelope and passive environmental specifications from Stage 05 alongside engineering codes.'
+              th: 'แบบร่างขั้นต้นจากขั้นที่ 04 และข้อกำหนดสมรรถนะเปลือกอาคารและแผงบังแดดจากขั้นที่ 05',
+              en: 'Schematic design package from Stage 04 and validated envelope/shading specifications from Stage 05.'
             },
             proc: {
-              th: 'ประสานงานระบบโครงสร้างหลัก งานระบบประกอบอาคาร รายการประกอบแบบสถาปัตยกรรม และเขียนแบบขยายรายละเอียดเพื่อการก่อสร้างจริง',
-              en: 'Coordinate primary structural framing, MEP engineering services, material schedules, and dimensioned wall sections.'
+              th: 'ประสานงานวิศวกรรมโครงสร้างและงานระบบ เขียนแบบขยายรายละเอียดสถาปัตยกรรม กำหนดรายการวัสดุ และประมาณราคา',
+              en: 'Coordinates structural and MEP engineering, drafts architectural wall sections, specifies materials, and estimates costs.'
             },
             out: {
-              th: 'ชุดแบบพัฒนาสถาปัตยกรรม แบบขยายรายละเอียด และเอกสารแบบก่อสร้างฉบับสมบูรณ์ สู่ขั้นที่ 07',
-              en: 'Complete architectural construction drawings and technical specifications ready for Stage 07 execution.'
+              th: 'ชุดแบบก่อสร้างฉบับสมบูรณ์ (Construction Documents) และรายการประกอบแบบสำหรับดำเนินการก่อสร้าง',
+              en: 'Complete Construction Documents (CD) and technical specification manuals ready for tendering and construction.'
+            }
+          },
+          walkthrough: {
+            in: {
+              th: 'แบบร่างอาคารและรายละเอียดแผงบังแดดประหยัดพลังงานจากขั้นที่ 05',
+              en: 'Validated schematic design and passive shading assembly parameters from Stage 05.'
+            },
+            proc: {
+              th: 'จัดทำแบบขยายรอยต่อแผงบังแดดอะลูมิเนียม ผนังกันความร้อน ระบบปรับอากาศประสิทธิภาพสูง และชุดแบบก่อสร้างครบทุกหมวดงาน',
+              en: 'Produces aluminum shading joinery details, insulated wall sections, high-efficiency MEP layouts, and full CD sheets.'
+            },
+            out: {
+              th: 'ชุดแบบก่อสร้างและรายการประกอบแบบฉบับสมบูรณ์ ส่งต่อสู่ขั้นที่ 07 เพื่อดำเนินการก่อสร้าง',
+              en: 'Issued-for-Construction drawing package and specifications handed over to Stage 07.'
             }
           }
         },
         {
           num: '07',
+          enSubtitle: 'CONSTRUCTION & POE',
           title: {
             th: 'การก่อสร้างและการประเมินผลหลังการเข้าใช้งาน',
             en: 'Construction & Post-Occupancy Evaluation'
           },
-          enSub: 'Construction & Post-Occupancy Evaluation',
           scope: {
-            th: 'ควบคุมงานก่อสร้างตามแบบ ตรวจรับงานสถาปัตยกรรม และประเมินสมรรถนะอาคารหลังเข้าใช้งานจริง',
-            en: 'Execute construction administration, architectural compliance, and Post-Occupancy Evaluation (POE).'
+            th: 'ดำเนินการก่อสร้างตามแบบ ตรวจรับงานสถาปัตยกรรม และประเมินสมรรถนะอาคารหลังการเข้าใช้งานจริงเพื่อป้อนกลับสู่องค์ความรู้',
+            en: 'Executes construction administration, inspects architectural quality, and conducts Post-Occupancy Evaluation (POE).'
           },
           appIds: [],
           synthesisDeliverable: {
-            th: 'ผลผลิต: อาคารก่อสร้างแล้วเสร็จและรายงานประเมินผลหลังการเข้าใช้งาน',
-            en: 'Deliverable: Completed Building & Post-Occupancy Evaluation Report'
+            th: 'ผลผลิตทางวิชาการ: อาคารที่ก่อสร้างแล้วเสร็จสมบูรณ์ และรายงานการประเมินผลสมรรถนะอาคารหลังการเข้าใช้งาน (POE)',
+            en: 'Deliverable: Completed architectural facility and Post-Occupancy Evaluation (POE) performance feedback report.'
           },
           handoff: {
             in: {
-              th: 'เอกสารแบบก่อสร้างจากขั้นที่ 06 และข้อมูลการใช้งานจริงของอาคารภายหลังการส่งมอบโครงการ',
-              en: 'Construction documents from Stage 06 and empirical occupancy/environmental performance data post-handover.'
+              th: 'ชุดแบบก่อสร้างและรายการประกอบแบบฉบับสมบูรณ์จากขั้นที่ 06',
+              en: 'Complete Construction Documents and technical specifications from Stage 06.'
             },
             proc: {
-              th: 'กำกับดูแลงานก่อสร้างตามเจตนารมณ์ทางสถาปัตยกรรม และประเมินผลพฤติกรรมการใช้งานจริงกับภาวะน่าสบายทางสิ่งแวดล้อม',
-              en: 'Oversee construction compliance and audit real occupant behavior and indoor thermal comfort against design baselines.'
+              th: 'บริหารงานก่อสร้าง ตรวจรับงานตามมาตรฐานวิชาชีพ และเก็บข้อมูลพฤติกรรมการใช้งานและความสบายทางสิ่งแวดล้อมหลังเปิดใช้',
+              en: 'Administers construction quality and evaluates actual occupant behavior and thermal comfort post-occupancy.'
             },
             out: {
-              th: 'อาคารที่ก่อสร้างแล้วเสร็จสมบูรณ์และรายงานการประเมินผลหลังการเข้าใช้งาน เพื่อย้อนกลับไปพัฒนาขั้นที่ 01',
-              en: 'Completed architectural work and empirical POE findings fed back to refine future Stage 01 programming.'
+              th: 'อาคารที่ใช้งานได้จริงอย่างยั่งยืน และฐานข้อมูลองค์ความรู้ย้อนกลับสู่ขั้นที่ 01 สำหรับโครงการถัดไป',
+              en: 'Operational sustainable building and empirical POE knowledge looped back to Stage 01 for future projects.'
+            }
+          },
+          walkthrough: {
+            in: {
+              th: 'ชุดแบบก่อสร้างศูนย์เรียนรู้และสร้างสรรค์เยาวชน จังหวัดนนทบุรี จากขั้นที่ 06',
+              en: 'Issued-for-Construction drawings for the Nonthaburi Youth Creative Center from Stage 06.'
+            },
+            proc: {
+              th: 'ก่อสร้างแล้วเสร็จและเปิดใช้งานจริง ตรวจวัดอุณหภูมิในคอร์ทยาร์ดและการใช้พื้นที่จริงเทียบกับผลคาดการณ์จากขั้นที่ 01 และ 05',
+              en: 'Constructed and opened; measures actual courtyard thermal comfort and space utilization against Stage 01 & 05 targets.'
+            },
+            out: {
+              th: 'รายงานประเมินผลหลังการเข้าใช้งาน (POE) ป้อนกลับเป็นฐานข้อมูลพฤติกรรมและสภาวะแวดล้อมสำหรับงานวิจัยรุ่นต่อไป',
+              en: 'Post-Occupancy Evaluation (POE) report fed back into the studio knowledge base for subsequent design cycles.'
             }
           }
         }
       ]
     };
 
-    // Helper: Check whether a tool has a valid network address assigned
     function isToolLive(appId) {
-      return ((currentUrls[appId] || '').trim().length > 0);
+      return Boolean((currentUrls[appId] || '').trim());
     }
 
     function countLiveTools() {
@@ -689,11 +958,11 @@
       const btnTh = document.getElementById('lang-th');
       const btnEn = document.getElementById('lang-en');
       if (lang === 'th') {
-        btnTh.className = 'px-2 py-1 rounded-md text-[11px] font-semibold bg-white text-slate-950 shadow-2xs transition-all cursor-pointer';
-        btnEn.className = 'px-2 py-1 rounded-md text-[11px] font-semibold text-slate-500 hover:text-slate-950 transition-all cursor-pointer';
+        btnTh.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-950 shadow-2xs transition-all cursor-pointer';
+        btnEn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-950 transition-all cursor-pointer';
       } else {
-        btnEn.className = 'px-2 py-1 rounded-md text-[11px] font-semibold bg-white text-slate-950 shadow-2xs transition-all cursor-pointer';
-        btnTh.className = 'px-2 py-1 rounded-md text-[11px] font-semibold text-slate-500 hover:text-slate-950 transition-all cursor-pointer';
+        btnEn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-950 shadow-2xs transition-all cursor-pointer';
+        btnTh.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-950 transition-all cursor-pointer';
       }
 
       renderInterface();
@@ -707,22 +976,22 @@
       grid.innerHTML = ECOSYSTEM_DATA.stages.map((stage, idx) => {
         const hasTools = stage.appIds.length > 0;
         const hasAnyLiveTool = stage.appIds.some(isToolLive);
+        const stageIllustration = STAGE_SVG_ICONS[stage.num] || '';
 
         let bottomBodyHtml = '';
 
         if (hasTools) {
           bottomBodyHtml = `
-            <div class="space-y-1.5 pt-2 border-t border-slate-100">
+            <div class="space-y-2 pt-2 border-t border-slate-100">
               ${stage.appIds.map(appId => {
                 const app = ECOSYSTEM_DATA.apps[appId];
                 const live = isToolLive(appId);
                 const url = (currentUrls[appId] || '').trim();
 
                 return `
-                  <div class="rounded-lg ${live ? 'bg-emerald-50/75 border border-emerald-500/75' : 'bg-amber-50/75 border border-amber-300'} p-2 transition-colors">
-                    <!-- App Short Code + Non-wrapping Status Badge -->
+                  <div class="rounded-xl ${live ? 'bg-emerald-50/80 border border-emerald-500/80' : 'bg-amber-50/80 border border-amber-300'} p-2 transition-colors">
                     <div class="flex items-center justify-between gap-1 mb-0.5">
-                      <span class="font-mono font-bold text-[11px] ${live ? 'text-emerald-950' : 'text-amber-950'} truncate">
+                      <span class="font-mono font-bold text-xs ${live ? 'text-emerald-950' : 'text-amber-950'} truncate">
                         ${app.shortCode}
                       </span>
                       ${live ? `
@@ -731,24 +1000,22 @@
                           <span>${ui.liveBadge}</span>
                         </span>
                       ` : `
-                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-semibold bg-amber-200/90 text-amber-950 whitespace-nowrap shrink-0 leading-none">
+                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-semibold bg-amber-200 text-amber-950 whitespace-nowrap shrink-0 leading-none">
                           <span>● ${ui.pendingBadge}</span>
                         </span>
                       `}
                     </div>
 
-                    <!-- Full Tool Name -->
-                    <div class="text-[10.5px] font-medium text-slate-800 truncate mb-1.5" title="${app.fullName[currentLang]}">
+                    <div class="text-[11px] font-medium text-slate-800 truncate mb-1.5" title="${app.fullName[currentLang]}">
                       ${app.fullName[currentLang]}
                     </div>
 
-                    <!-- Prominent Launch Button OR Assign Network Address Trigger -->
                     ${live ? `
-                      <a href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="group/launch w-full inline-flex items-center justify-center gap-1 px-2 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold shadow-2xs transition-all whitespace-nowrap">
+                      <a href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold shadow-2xs transition-all whitespace-nowrap">
                         <span>${ui.launchBtn}</span>
                       </a>
                     ` : `
-                      <button type="button" onclick="event.stopPropagation(); openUrlManager('${app.id}')" class="w-full inline-flex items-center justify-center gap-1 px-2 py-1 rounded-md bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-[10.5px] font-semibold transition-colors cursor-pointer whitespace-nowrap">
+                      <button type="button" onclick="event.stopPropagation(); openUrlManager('${app.id}')" class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-[11px] font-semibold transition-colors cursor-pointer whitespace-nowrap">
                         <span>${ui.assignUrlBtn}</span>
                       </button>
                     `}
@@ -760,11 +1027,11 @@
         } else {
           bottomBodyHtml = `
             <div class="pt-2 border-t border-slate-100">
-              <div class="rounded-lg bg-slate-50 border border-slate-200/90 p-2.5">
-                <div class="text-[10px] font-bold text-slate-800 mb-1">
+              <div class="rounded-xl bg-slate-50 border border-slate-200/90 p-2.5">
+                <div class="text-[11px] font-bold text-slate-800 mb-1">
                   ${ui.synthesisTitle}
                 </div>
-                <p class="text-[10.5px] text-slate-600 leading-snug line-clamp-3">
+                <p class="text-[11px] text-slate-600 leading-snug">
                   ${stage.synthesisDeliverable[currentLang]}
                 </p>
               </div>
@@ -773,33 +1040,48 @@
         }
 
         return `
-          <article id="stage-col-${idx}" onclick="openSimulationModal(${idx})" class="rounded-xl bg-white border ${hasAnyLiveTool ? 'border-emerald-500/55 shadow-draft' : 'border-slate-200'} p-2.5 flex flex-col justify-between min-h-0 hover:shadow-draft-hover transition-all cursor-pointer">
-            <!-- Top Section: Stage Badge, Academic Title & 2-Line Scope -->
-            <div class="min-h-0">
-              <div class="flex items-center justify-between gap-1 mb-1.5">
-                <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono font-bold whitespace-nowrap ${hasAnyLiveTool ? 'bg-slate-950 text-emerald-300' : 'bg-slate-900 text-white'}">
-                  ${ui.stagePrefix} ${stage.num}
-                </span>
+          <article id="stage-col-${idx}" onclick="openStageModal(${idx})" class="group rounded-2xl bg-white border ${hasAnyLiveTool ? 'border-emerald-500/60 shadow-draft' : 'border-slate-200'} p-3 flex flex-col justify-between min-h-0 hover:shadow-draft-hover transition-all cursor-pointer">
+            <!-- Top Section: Prominent Architectural Numeral (01-07), Axis Marker, Title & Scope -->
+            <div class="shrink-0">
+              <div class="flex items-start justify-between gap-1 mb-1.5">
+                <div class="flex items-baseline gap-2">
+                  <span class="font-display font-bold text-4xl xl:text-[42px] leading-none tracking-tighter select-none ${hasAnyLiveTool ? 'text-slate-950' : 'text-slate-800'}">
+                    ${stage.num}
+                  </span>
+                  <div class="flex flex-col leading-none">
+                    <span class="text-[10px] font-mono font-bold uppercase tracking-wider ${hasAnyLiveTool ? 'text-emerald-600' : 'text-slate-500'}">
+                      ${ui.stagePrefix}
+                    </span>
+                    <span class="text-[9px] font-mono text-slate-400 mt-0.5">
+                      AX-0${idx + 1}
+                    </span>
+                  </div>
+                </div>
                 ${idx < ECOSYSTEM_DATA.stages.length - 1
-                  ? `<span class="text-slate-300 font-mono text-xs select-none" aria-hidden="true">→</span>`
-                  : `<span class="text-[9px] font-mono font-bold text-slate-400">POE</span>`
+                  ? `<span class="text-slate-300 font-mono text-sm select-none mt-1" aria-hidden="true">→</span>`
+                  : `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-[9px] font-mono font-bold text-slate-600 mt-1">POE</span>`
                 }
               </div>
 
-              <h2 class="font-display font-bold text-xs xl:text-[13px] text-slate-950 leading-snug line-clamp-2 mb-1" title="${stage.title[currentLang]}">
+              <h2 class="font-sans font-bold text-[13px] xl:text-sm text-slate-950 leading-snug mb-1" title="${stage.title[currentLang]}">
                 ${stage.title[currentLang]}
               </h2>
 
-              <p class="text-[10.5px] text-slate-600 leading-snug line-clamp-2" title="${stage.scope[currentLang]}">
+              <p class="text-[11px] text-slate-600 leading-snug line-clamp-3" title="${stage.scope[currentLang]}">
                 ${stage.scope[currentLang]}
               </p>
             </div>
 
-            <!-- Bottom Section: Embedded Tools / Synthesis Card + IN -> OUT Trigger -->
-            <div class="mt-2 shrink-0">
+            <!-- Middle Visual Zone: Custom Thin-Line Architectural Stage Vector Diagram -->
+            <div class="my-2.5 h-24 shrink-0 rounded-xl bg-slate-50/80 border border-slate-100 px-2.5 py-2 flex items-center justify-center overflow-hidden group-hover:bg-slate-50 group-hover:border-slate-200 transition-colors">
+              ${stageIllustration}
+            </div>
+
+            <!-- Bottom Section: Embedded Systems / Synthesis Deliverable + IN -> OUT Trigger -->
+            <div class="shrink-0">
               ${bottomBodyHtml}
 
-              <button type="button" onclick="event.stopPropagation(); openSimulationModal(${idx})" class="mt-1.5 w-full inline-flex items-center justify-center px-2 py-1 rounded-md bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-950 border border-slate-200/70 text-[10px] font-medium transition-colors cursor-pointer whitespace-nowrap">
+              <button type="button" onclick="event.stopPropagation(); openStageModal(${idx})" class="mt-2 w-full inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-950 border border-slate-200/80 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap">
                 ${ui.handoffTrigger}
               </button>
             </div>
@@ -809,9 +1091,9 @@
     }
 
     // =========================================================================
-    // MODAL 1: STAGE INSPECTION & DATA HANDOFF SIMULATION
+    // MODAL 1: STAGE & TOOL DETAIL INSPECTOR
     // =========================================================================
-    function openSimulationModal(stageIdx = 0) {
+    function openStageModal(stageIdx = 0) {
       activeModalStageIdx = stageIdx;
       renderStageModal();
 
@@ -854,8 +1136,10 @@
       document.getElementById('sm-stage-title').textContent = stage.title[currentLang];
       document.getElementById('sm-prev-lbl').textContent = ui.smPrev;
       document.getElementById('sm-next-lbl').textContent = ui.smNext;
-
+      document.getElementById('sm-diagram-box').innerHTML = STAGE_SVG_ICONS[stage.num] || '';
+      document.getElementById('sm-academic-subtitle').textContent = stage.enSubtitle;
       document.getElementById('sm-stage-desc').textContent = stage.scope[currentLang];
+
       document.getElementById('sm-lbl-in').textContent = ui.smLblIn;
       document.getElementById('sm-lbl-proc').textContent = ui.smLblProc;
       document.getElementById('sm-lbl-out').textContent = ui.smLblOut;
@@ -865,17 +1149,15 @@
       document.getElementById('sm-val-out').textContent = stage.handoff.out[currentLang];
       document.getElementById('sm-tools-heading').textContent = ui.smToolsHeading;
 
-      // Stepper
       document.getElementById('sm-stepper').innerHTML = ECOSYSTEM_DATA.stages.map((st, idx) => {
         const active = idx === activeModalStageIdx;
         return `
-          <button onclick="openSimulationModal(${idx})" class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold whitespace-nowrap transition-colors cursor-pointer ${active ? 'bg-slate-950 text-emerald-300' : 'bg-white text-slate-600 hover:text-slate-950 border border-slate-200'}">
+          <button type="button" onclick="openStageModal(${idx})" class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold whitespace-nowrap transition-colors cursor-pointer ${active ? 'bg-slate-950 text-emerald-300' : 'bg-white text-slate-600 hover:text-slate-950 border border-slate-200'}">
             ${st.num} • ${st.title[currentLang]}
           </button>
         `;
       }).join('');
 
-      // Tools or Synthesis Deliverable
       const toolsContainer = document.getElementById('sm-tools-container');
       if (stage.appIds.length > 0) {
         toolsContainer.innerHTML = stage.appIds.map(appId => {
@@ -884,23 +1166,23 @@
           const url = (currentUrls[appId] || '').trim();
 
           return `
-            <div class="p-3 rounded-xl border ${live ? 'border-emerald-400 bg-emerald-50/60' : 'border-amber-300 bg-amber-50/60'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="p-3.5 rounded-xl border ${live ? 'border-emerald-400 bg-emerald-50/70' : 'border-amber-300 bg-amber-50/70'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <span class="font-display font-bold text-xs sm:text-sm text-slate-950">${app.fullName[currentLang]}</span>
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-sans font-bold text-xs sm:text-sm text-slate-950">${app.fullName[currentLang]}</span>
                   <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${live ? 'bg-emerald-600 text-white' : 'bg-amber-200 text-amber-950'}">
                     ${live ? ui.liveBadge : ui.pendingBadge}
                   </span>
                 </div>
-                <p class="text-xs text-slate-700 mt-0.5">${app.role[currentLang]}</p>
+                <p class="text-xs text-slate-700 mt-1 leading-relaxed">${app.role[currentLang]}</p>
               </div>
               <div class="shrink-0">
                 ${live ? `
-                  <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition-colors whitespace-nowrap">
+                  <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition-colors whitespace-nowrap">
                     <span>${ui.launchBtn}</span>
                   </a>
                 ` : `
-                  <button onclick="closeStageModal(); openUrlManager('${app.id}')" class="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-lg bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-semibold cursor-pointer whitespace-nowrap">
+                  <button type="button" onclick="closeStageModal(); openUrlManager('${app.id}')" class="inline-flex items-center justify-center gap-1 px-3.5 py-2 rounded-lg bg-white hover:bg-amber-100 text-amber-950 border border-amber-300 text-xs font-semibold cursor-pointer whitespace-nowrap">
                     <span>${ui.assignUrlBtn}</span>
                   </button>
                 `}
@@ -918,7 +1200,88 @@
     }
 
     // =========================================================================
-    // MODAL 2: NETWORK ADDRESS MANAGER (SMC & AEROFLOW + ALL TOOLS)
+    // MODAL 2: CASE STUDY DATA FLOW WALKTHROUGH
+    // =========================================================================
+    function openWalkthroughModal(stageIdx = 0) {
+      activeWalkthroughIdx = stageIdx;
+      renderWalkthroughModal();
+
+      const modal = document.getElementById('walkthrough-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWalkthroughModal() {
+      const modal = document.getElementById('walkthrough-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function navigateWalkthrough(step) {
+      const total = ECOSYSTEM_DATA.stages.length;
+      activeWalkthroughIdx = (activeWalkthroughIdx + step + total) % total;
+      renderWalkthroughModal();
+    }
+
+    function renderWalkthroughModal() {
+      const ui = ECOSYSTEM_DATA.ui[currentLang];
+      const stage = ECOSYSTEM_DATA.stages[activeWalkthroughIdx];
+
+      document.getElementById('wt-title').textContent = ui.wtTitle;
+      document.getElementById('wt-step-indicator').textContent = `${stage.num} / 07`;
+      document.getElementById('wt-prev-lbl').textContent = ui.wtPrev;
+      document.getElementById('wt-next-lbl').textContent = ui.wtNext;
+
+      document.getElementById('wt-stage-code').textContent = `STAGE ${stage.num} • AX-0${activeWalkthroughIdx + 1} • ${stage.enSubtitle}`;
+      document.getElementById('wt-stage-name').textContent = stage.title[currentLang];
+
+      document.getElementById('wt-lbl-in').textContent = ui.wtLblIn;
+      document.getElementById('wt-lbl-proc').textContent = ui.wtLblProc;
+      document.getElementById('wt-lbl-out').textContent = ui.wtLblOut;
+
+      document.getElementById('wt-val-in').textContent = stage.walkthrough.in[currentLang];
+      document.getElementById('wt-val-proc').textContent = stage.walkthrough.proc[currentLang];
+      document.getElementById('wt-val-out').textContent = stage.walkthrough.out[currentLang];
+
+      document.getElementById('wt-stepper').innerHTML = ECOSYSTEM_DATA.stages.map((st, idx) => {
+        const active = idx === activeWalkthroughIdx;
+        return `
+          <button type="button" onclick="openWalkthroughModal(${idx})" class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold whitespace-nowrap transition-colors cursor-pointer ${active ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 hover:text-slate-950 border border-slate-200'}">
+            ${st.num} • ${st.title[currentLang]}
+          </button>
+        `;
+      }).join('');
+
+      const actionSlot = document.getElementById('wt-action-slot');
+      if (stage.appIds.length > 0) {
+        actionSlot.innerHTML = `<div class="flex flex-wrap items-center gap-1.5">` + stage.appIds.map(appId => {
+          const app = ECOSYSTEM_DATA.apps[appId];
+          const live = isToolLive(appId);
+          const url = (currentUrls[appId] || '').trim();
+          if (live) {
+            return `
+              <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors whitespace-nowrap">
+                <span>${app.shortCode}: ${ui.launchBtn}</span>
+              </a>
+            `;
+          }
+          return `
+            <button type="button" onclick="closeWalkthroughModal(); openUrlManager('${app.id}')" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-semibold cursor-pointer whitespace-nowrap">
+              <span>${app.shortCode}: ${ui.pendingBadge}</span>
+            </button>
+          `;
+        }).join('') + `</div>`;
+      } else {
+        actionSlot.innerHTML = `
+          <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium">
+            ${ui.synthesisTitle}
+          </span>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // MODAL 3: NETWORK ADDRESS MANAGER
     // =========================================================================
     function openUrlManager(focusAppId = null) {
       const ui = ECOSYSTEM_DATA.ui[currentLang];
@@ -933,9 +1296,9 @@
         const val = currentUrls[app.id] || '';
         const live = val.trim().length > 0;
         return `
-          <div class="p-3 rounded-xl border ${live ? 'border-slate-200 bg-slate-50/70' : 'border-amber-300 bg-amber-50/50'}">
+          <div class="p-3 rounded-xl border ${live ? 'border-slate-200 bg-slate-50/70' : 'border-amber-300 bg-amber-50/60'}">
             <div class="flex items-center justify-between gap-2 mb-1">
-              <label for="url-field-${app.id}" class="font-display font-bold text-xs text-slate-900">
+              <label for="url-field-${app.id}" class="font-sans font-bold text-xs text-slate-900">
                 ${ui.stagePrefix} ${app.stageNum} • ${app.fullName[currentLang]}
               </label>
               <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${live ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-200 text-amber-950'}">
@@ -1027,12 +1390,16 @@
     document.getElementById('stage-modal').addEventListener('click', (e) => {
       if (e.target.id === 'stage-modal') closeStageModal();
     });
+    document.getElementById('walkthrough-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'walkthrough-modal') closeWalkthroughModal();
+    });
     document.getElementById('url-modal').addEventListener('click', (e) => {
       if (e.target.id === 'url-modal') closeUrlManager();
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeStageModal();
+        closeWalkthroughModal();
         closeUrlManager();
       }
     });
