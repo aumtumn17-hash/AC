@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>ArchCraft Studio Ecosystem | สายธารกระบวนการออกแบบสถาปัตยกรรม 7 ขั้นตอน</title>
 
-  <!-- Contemporary Geometric Typography: Prompt + Space Grotesk + JetBrains Mono -->
+  <!-- Modern Loopless Thai & Architectural Geometric Typography: Prompt + Space Grotesk + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -52,13 +52,13 @@
     }
 
     @keyframes stageFocusPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.32); }
-      50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.05); }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.06); }
     }
 
     .stage-active-ring {
       animation: stageFocusPulse 2.2s infinite;
-      border-color: #0F172A !important;
+      border-color: #059669 !important;
     }
 
     ::-webkit-scrollbar { width: 5px; height: 5px; }
@@ -68,10 +68,10 @@
 </head>
 <body class="antialiased selection:bg-slate-900 selection:text-white min-h-dvh flex flex-col overflow-x-hidden overflow-y-auto">
 
-  <!-- TOP NAVIGATION BAR (Natural flow with safe padding so mobile/tablet browser chrome never clips it) -->
+  <!-- TOP NAVIGATION BAR (Safe top inset prevents browser chrome clipping on tablets/mobiles) -->
   <header class="w-full shrink-0 bg-white/95 backdrop-blur-md border-b border-slate-200 z-30 pt-[env(safe-area-inset-top)]">
     <div class="max-w-[1720px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-      <!-- Architectural Brand Mark -->
+      <!-- Architectural Brand Identity -->
       <div class="flex items-center gap-3 min-w-0">
         <div class="w-9 h-9 rounded-xl bg-slate-950 text-white border border-slate-800 flex items-center justify-center font-display font-bold text-sm tracking-tight shrink-0 shadow-2xs">
           AC<span class="text-emerald-400">.</span>
@@ -91,18 +91,17 @@
         </div>
       </div>
 
-      <!-- Action Controls -->
+      <!-- Public Controls: Walkthrough Toggle + Bilingual Switcher -->
       <div class="flex items-center gap-2 shrink-0">
-        <!-- 1. Data Handoff Walkthrough Trigger -->
-        <button type="button" onclick="openWalkthroughModal(0)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shadow-2xs">
+        <button type="button" id="btn-sim-toggle" onclick="toggleWalkthroughBanner()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shadow-2xs">
           <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>
           </svg>
           <span id="btn-sim-label">จำลองการส่งผ่านข้อมูล</span>
         </button>
 
-        <!-- 2. Bilingual Segmented Toggle -->
-        <div class="inline-flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200 shrink-0" role="group" aria-label="Language Toggle">
+        <!-- Bilingual Segmented Control -->
+        <div class="inline-flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200 shrink-0" role="group" aria-label="Language Switcher">
           <button type="button" id="lang-th" onclick="setLanguage('th')" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-950 shadow-2xs transition-all cursor-pointer">
             ไทย
           </button>
@@ -114,12 +113,12 @@
     </div>
   </header>
 
-  <!-- LEGEND SUB-BAR -->
+  <!-- STATUS LEGEND BAR -->
   <div class="w-full shrink-0 bg-slate-900 text-white border-b border-slate-800">
     <div class="max-w-[1720px] mx-auto px-3 sm:px-5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
       <div class="flex items-center gap-2 min-w-0">
         <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono text-[10px] font-bold shrink-0">
-          STAGE 01 → 07
+          WORKFLOW 01 → 07
         </span>
         <span id="legend-title" class="font-medium text-slate-100 truncate">
           แผนผังกระบวนการออกแบบสถาปัตยกรรมครบวงจร (ขั้นที่ 01 – 07)
@@ -129,11 +128,11 @@
       <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-[11px] shrink-0">
         <span class="inline-flex items-center gap-1.5 text-emerald-300 font-semibold whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="legend-live">พร้อมใช้งาน (4 ระบบ)</span>
+          <span id="legend-live">พร้อมใช้งานจริง (05 ระบบ)</span>
         </span>
         <span class="inline-flex items-center gap-1.5 text-amber-300 font-medium whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span id="legend-pending">อยู่ระหว่างการพัฒนา (2 ระบบ)</span>
+          <span id="legend-pending">อยู่ระหว่างการพัฒนา (01 ระบบ)</span>
         </span>
         <span class="hidden md:inline-flex items-center gap-1.5 text-slate-300 whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-slate-400"></span>
@@ -143,14 +142,70 @@
     </div>
   </div>
 
-  <!-- MAIN 7-STAGE WORKFLOW MATRIX -->
+  <!-- COLLAPSIBLE INTERACTIVE WALKTHROUGH BANNER (Case Study: Youth Creative & Learning Hub, Nonthaburi) -->
+  <section id="walkthrough-banner" class="hidden w-full shrink-0 bg-white border-b border-slate-200 shadow-xs">
+    <div class="max-w-[1720px] mx-auto px-3 sm:px-5 py-3 space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-mono text-[10px] font-bold shrink-0">
+            CASE STUDY
+          </span>
+          <h2 id="wt-banner-title" class="font-sans font-bold text-xs sm:text-sm text-slate-950 truncate">
+            กรณีศึกษา: โครงการศูนย์เรียนรู้และสร้างสรรค์ชุมชน จังหวัดนนทบุรี
+          </h2>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="navigateWalkthrough(-1)" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-medium transition-colors cursor-pointer">
+            ← <span id="wt-prev-lbl">ขั้นก่อนหน้า</span>
+          </button>
+          <span id="wt-step-badge" class="px-2 py-1 rounded-md bg-slate-900 text-emerald-300 font-mono text-[11px] font-bold">
+            01 / 07
+          </span>
+          <button type="button" onclick="navigateWalkthrough(1)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+            <span id="wt-next-lbl">ขั้นถัดไป</span> →
+          </button>
+          <button type="button" onclick="toggleWalkthroughBanner(false)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold cursor-pointer ml-1" aria-label="Close Walkthrough">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- 3-Column Sample Data Handoff -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+        <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+          <div id="wt-lbl-in" class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-1">
+            01. ปัจจัยนำเข้า (INPUTS)
+          </div>
+          <p id="wt-val-in" class="text-xs text-slate-800 leading-relaxed"></p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-emerald-50/70 border border-emerald-200">
+          <div id="wt-lbl-proc" class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-800 mb-1">
+            02. กระบวนการวิเคราะห์ (ANALYSIS)
+          </div>
+          <p id="wt-val-proc" class="text-xs text-slate-900 leading-relaxed"></p>
+        </div>
+        <div class="p-2.5 rounded-xl bg-slate-900 text-white border border-slate-800">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span id="wt-lbl-out" class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400">
+              03. ผลลัพธ์ทางการออกแบบ (OUTPUTS)
+            </span>
+            <div id="wt-launch-slot"></div>
+          </div>
+          <p id="wt-val-out" class="text-xs text-slate-100 leading-relaxed"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN 7-STAGE ARCHITECTURAL DESIGN PROCESS GRID -->
   <main class="flex-1 w-full max-w-[1720px] mx-auto px-3 sm:px-5 py-3 flex flex-col">
-    <div id="workflow-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 gap-2.5 flex-1 min-h-[calc(100dvh-135px)] items-stretch">
-      <!-- Rendered dynamically via JavaScript -->
+    <div id="workflow-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-2.5 flex-1 min-h-[calc(100dvh-135px)] items-stretch">
+      <!-- Populated dynamically via JavaScript -->
     </div>
   </main>
 
-  <!-- ACADEMIC FOOTER BAR -->
+  <!-- ACADEMIC FOOTER -->
   <footer class="w-full shrink-0 bg-white border-t border-slate-200 text-slate-600 pb-[env(safe-area-inset-bottom)]">
     <div class="max-w-[1720px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
       <p id="footer-text" class="text-slate-600 leading-snug">
@@ -162,7 +217,7 @@
     </div>
   </footer>
 
-  <!-- MODAL 1: STAGE & TOOL DETAIL INSPECTOR (INPUTS -> PROCESS -> OUTPUTS) -->
+  <!-- STAGE & TOOL DETAIL MODAL (Inspect IN -> OUT) -->
   <div id="stage-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/60 backdrop-blur-xs" role="dialog" aria-modal="true">
     <div class="bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
       <!-- Modal Header -->
@@ -189,7 +244,7 @@
         </div>
       </div>
 
-      <!-- Quick 7-Stage Stepper -->
+      <!-- 7-Stage Quick Stepper -->
       <div id="sm-stepper" class="px-4 sm:px-6 py-2 bg-slate-100 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto">
         <!-- Populated via JS -->
       </div>
@@ -198,7 +253,7 @@
       <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
         <div class="flex items-start gap-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
           <div id="sm-diagram-box" class="w-24 h-16 shrink-0 rounded-lg bg-white border border-slate-200 p-1.5 flex items-center justify-center">
-            <!-- SVG Diagram injected here -->
+            <!-- SVG Diagram -->
           </div>
           <div class="min-w-0">
             <div id="sm-academic-subtitle" class="font-mono text-[11px] font-semibold text-emerald-700 uppercase tracking-wide mb-0.5">
@@ -232,7 +287,7 @@
           </div>
         </div>
 
-        <!-- Associated Digital Systems or Professional Synthesis Deliverable -->
+        <!-- Associated Digital Systems or Academic Synthesis Deliverable -->
         <div>
           <div id="sm-tools-heading" class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-2">
             ระบบโปรแกรมประยุกต์บนเครือข่ายและผลผลิตประจำขั้นตอน
@@ -245,121 +300,13 @@
     </div>
   </div>
 
-  <!-- MODAL 2: INTERACTIVE CASE STUDY WALKTHROUGH (NONTHABURI YOUTH CREATIVE CENTER) -->
-  <div id="walkthrough-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/60 backdrop-blur-xs" role="dialog" aria-modal="true">
-    <div class="bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
-      <div class="px-4 sm:px-6 py-3.5 bg-slate-950 text-white flex flex-wrap items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
-            <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono text-[10px] font-bold">
-              CASE STUDY SIMULATION
-            </span>
-            <span id="wt-step-indicator" class="font-mono text-xs text-slate-300">01 / 07</span>
-          </div>
-          <h2 id="wt-title" class="font-sans font-bold text-sm sm:text-base text-white mt-0.5 truncate">
-            กรณีศึกษาการส่งผ่านข้อมูลเชิงระบบ: ศูนย์เรียนรู้และสร้างสรรค์เยาวชน จังหวัดนนทบุรี
-          </h2>
-        </div>
-
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" onclick="navigateWalkthrough(-1)" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium cursor-pointer">
-            ← <span id="wt-prev-lbl">ขั้นก่อนหน้า</span>
-          </button>
-          <button type="button" onclick="navigateWalkthrough(1)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold cursor-pointer">
-            <span id="wt-next-lbl">ขั้นถัดไป</span> →
-          </button>
-          <button type="button" onclick="closeWalkthroughModal()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs cursor-pointer ml-1" aria-label="Close">
-            ✕
-          </button>
-        </div>
-      </div>
-
-      <!-- Walkthrough Stepper Bar -->
-      <div id="wt-stepper" class="px-4 sm:px-6 py-2 bg-slate-100 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto">
-        <!-- Populated via JS -->
-      </div>
-
-      <!-- Walkthrough Body -->
-      <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
-        <div class="flex items-center justify-between gap-3 flex-wrap">
-          <div>
-            <span id="wt-stage-code" class="font-mono text-xs font-bold text-emerald-700">STAGE 01 • AX-01</span>
-            <h3 id="wt-stage-name" class="font-sans font-bold text-base sm:text-lg text-slate-950"></h3>
-          </div>
-          <div id="wt-action-slot"></div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div id="wt-lbl-in" class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-              ข้อมูลนำเข้าจากขั้นก่อนหน้า
-            </div>
-            <p id="wt-val-in" class="text-xs text-slate-800 leading-relaxed"></p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-emerald-50/60 border border-emerald-200">
-            <div id="wt-lbl-proc" class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-800 mb-1.5">
-              การประมวลผลในกรณีศึกษา
-            </div>
-            <p id="wt-val-proc" class="text-xs text-slate-900 leading-relaxed"></p>
-          </div>
-          <div class="p-3.5 rounded-xl bg-slate-900 text-white border border-slate-800">
-            <div id="wt-lbl-out" class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 mb-1.5">
-              ผลลัพธ์ที่ส่งต่อไปขั้นถัดไป
-            </div>
-            <p id="wt-val-out" class="text-xs text-slate-100 leading-relaxed"></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- MODAL 3: NETWORK ADDRESS MANAGER -->
-  <div id="url-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/60 backdrop-blur-xs" role="dialog" aria-modal="true">
-    <div class="bg-white w-full max-w-2xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
-      <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex items-start justify-between gap-3">
-        <div>
-          <span class="inline-block px-2 py-0.5 rounded bg-slate-900 text-white font-mono text-[10px] font-bold mb-1">
-            NETWORK ENDPOINT CONFIGURATION
-          </span>
-          <h2 id="um-title" class="font-sans font-bold text-base sm:text-lg text-slate-950">
-            จัดการที่อยู่เครือข่ายของระบบโปรแกรมประยุกต์
-          </h2>
-          <p id="um-desc" class="text-xs text-slate-600 mt-0.5 leading-relaxed">
-            ระบุที่อยู่เครือข่ายสำหรับ SMC : SiteMatch Craft และ AeroFlow Studio เมื่อบันทึกแล้วปุ่มในแผนผังจะเปลี่ยนเป็นสถานะพร้อมใช้งานทันที
-          </p>
-        </div>
-        <button type="button" onclick="closeUrlManager()" class="p-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-200 text-slate-500 hover:text-slate-900 text-xs cursor-pointer">
-          ✕
-        </button>
-      </div>
-
-      <div id="um-inputs-list" class="p-5 overflow-y-auto space-y-3">
-        <!-- Populated via JS -->
-      </div>
-
-      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="resetUrlConfig()" id="um-btn-reset" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-700 text-xs font-medium cursor-pointer">
-            คืนค่าเริ่มต้น
-          </button>
-          <button type="button" onclick="copyUrlConfigSnippet()" id="um-btn-copy" class="px-3 py-1.5 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-slate-800 text-xs font-medium cursor-pointer">
-            คัดลอกชุดคำสั่งตั้งค่า
-          </button>
-        </div>
-        <button type="button" onclick="saveUrlConfig()" id="um-btn-save" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs cursor-pointer">
-          บันทึกการเปลี่ยนแปลง
-        </button>
-      </div>
-    </div>
-  </div>
-
   <!-- APPLICATION DATA & INTERACTIVE CONTROLLER -->
   <script>
-    // Official deployment URLs for ArchCraft Studio Ecosystem
+    // Official Deployment Endpoints (5 Live Systems, 1 In Development)
     const APP_URLS = {
       abc: 'https://aumtumn17-hash.github.io/ABC/',
       hsc: 'https://aumtumn17-hash.github.io/HSC/',
-      smc: '',
+      smc: 'https://aumtumn17-hash.github.io/SMC/',
       sitepulse: 'https://aumtumn17-hash.github.io/Sitepluse-Nonthaburi/',
       sunshade: 'https://aumtumn17-hash.github.io/sun-shadecraft-studio/',
       aeroflow: ''
@@ -368,6 +315,7 @@
     let currentLang = 'th';
     let activeModalStageIdx = 0;
     let activeWalkthroughIdx = 0;
+    let isWalkthroughVisible = false;
 
     // Bespoke 1.5px Thin-Line Architectural Stage Vector Diagrams
     const STAGE_SVG_ICONS = {
@@ -389,7 +337,7 @@
           <polygon points="60,25 98,42 60,59 22,42" class="text-slate-800" />
           <line x1="41" y1="33.5" x2="79" y2="50.5" class="text-slate-300" />
           <line x1="79" y1="33.5" x2="41" y2="50.5" class="text-slate-300" />
-          <polygon points="60,33.5 79,42 60,50.5 41,42" class="text-amber-500" fill="rgba(245, 158, 11, 0.1)" />
+          <polygon points="60,33.5 79,42 60,50.5 41,42" class="text-emerald-600" fill="rgba(16, 185, 129, 0.12)" />
           <path d="M60 40c-5.5-7-8.5-11.5-8.5-16.5a8.5 8.5 0 1 1 17 0c0 5-3 9.5-8.5 16.5z" class="text-slate-950" fill="#ffffff" />
           <circle cx="60" cy="23.5" r="2.5" class="text-emerald-600" />
           <path d="M102 14v12M99 17l3-3 3 3" class="text-slate-400" />
@@ -456,15 +404,15 @@
       `
     };
 
-    // Pure Thai & English Academic Architectural Dataset (Zero Thai Transliterations)
+    // Pure Thai Architectural Academic Dataset (Zero Transliterations) & English Equivalent
     const ECOSYSTEM_DATA = {
       ui: {
         th: {
           hdrSubtitle: 'สายธารกระบวนการออกแบบสถาปัตยกรรม 7 ขั้นตอน',
           btnSimLabel: 'จำลองการส่งผ่านข้อมูล',
           legendTitle: 'แผนผังกระบวนการออกแบบสถาปัตยกรรมครบวงจร (ขั้นที่ 01 – 07)',
-          legendLive: (n) => `พร้อมใช้งาน (${n} ระบบ)`,
-          legendPending: (n) => `อยู่ระหว่างการพัฒนา (${n} ระบบ)`,
+          legendLive: 'พร้อมใช้งานจริง (05 ระบบ)',
+          legendPending: 'อยู่ระหว่างการพัฒนา (01 ระบบ)',
           legendStudio: 'ขั้นตอนสังเคราะห์ทางวิชาชีพ',
           stagePrefix: 'ขั้นที่',
           liveBadge: 'พร้อมใช้งาน',
@@ -473,46 +421,46 @@
           pendingStatusLabel: 'อยู่ระหว่างการพัฒนา',
           synthesisTitle: 'ขั้นตอนสังเคราะห์ทางวิชาชีพ',
           handoffTrigger: 'ดูปัจจัยนำเข้า → ผลลัพธ์',
+          wtBannerTitle: 'กรณีศึกษา: โครงการศูนย์เรียนรู้และสร้างสรรค์ชุมชน จังหวัดนนทบุรี',
+          wtPrev: 'ขั้นก่อนหน้า',
+          wtNext: 'ขั้นถัดไป',
+          wtLblIn: '01. ปัจจัยนำเข้า (INPUTS)',
+          wtLblProc: '02. กระบวนการวิเคราะห์ (ANALYSIS)',
+          wtLblOut: '03. ผลลัพธ์ทางการออกแบบ (OUTPUTS)',
           smPrev: 'ขั้นก่อนหน้า',
           smNext: 'ขั้นถัดไป',
           smLblIn: '01. ปัจจัยนำเข้า (INPUTS)',
           smLblProc: '02. กระบวนการวิเคราะห์ (PROCESS)',
           smLblOut: '03. ผลลัพธ์ทางการออกแบบ (OUTPUTS)',
           smToolsHeading: 'ระบบโปรแกรมประยุกต์บนเครือข่ายและผลผลิตประจำขั้นตอน',
-          wtTitle: 'กรณีศึกษาการส่งผ่านข้อมูลเชิงระบบ: ศูนย์เรียนรู้และสร้างสรรค์เยาวชน จังหวัดนนทบุรี',
-          wtPrev: 'ขั้นก่อนหน้า',
-          wtNext: 'ขั้นถัดไป',
-          wtLblIn: 'ข้อมูลนำเข้าจากขั้นก่อนหน้า',
-          wtLblProc: 'การประมวลผลในกรณีศึกษา',
-          wtLblOut: 'ผลลัพธ์ที่ส่งต่อไปขั้นถัดไป',
           footerHtml: 'พัฒนาและวิจัยโดย <strong class="font-semibold text-slate-900">อาจารย์ณัชชา โลหะพิริยกุล</strong> และ <strong class="font-semibold text-slate-900">อาจารย์พรชัย โลหะพิริยกุล</strong> • สาขาวิชาสถาปัตยกรรมศาสตร์ คณะวิศวกรรมศาสตร์และสถาปัตยกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ'
         },
         en: {
-          hdrSubtitle: '7-Stage Architectural Design Process & Digital Ecosystem',
-          btnSimLabel: 'Data Flow Walkthrough',
+          hdrSubtitle: '7-Stage Architectural Design Process Ecosystem',
+          btnSimLabel: 'Data Flow Simulation',
           legendTitle: 'Complete Architectural Design Process Map (Stages 01 – 07)',
-          legendLive: (n) => `Live Applications (${n})`,
-          legendPending: (n) => `In Development (${n})`,
-          legendStudio: 'Professional Studio Synthesis',
+          legendLive: 'Live & Active (05 Systems)',
+          legendPending: 'In Development (01 System)',
+          legendStudio: 'Professional Synthesis Stage',
           stagePrefix: 'STAGE',
-          liveBadge: 'Live App',
+          liveBadge: 'Active',
           pendingBadge: 'In Development',
-          launchBtn: 'Launch App ↗',
+          launchBtn: 'Launch System ↗',
           pendingStatusLabel: 'In Development',
-          synthesisTitle: 'Professional Synthesis Stage',
-          handoffTrigger: 'Inspect Inputs → Outputs',
+          synthesisTitle: 'Professional Synthesis',
+          handoffTrigger: 'Inspect IN → OUT',
+          wtBannerTitle: 'Case Study: Youth Creative & Learning Hub, Nonthaburi',
+          wtPrev: 'Previous',
+          wtNext: 'Next Stage',
+          wtLblIn: '01. INPUTS',
+          wtLblProc: '02. ANALYSIS',
+          wtLblOut: '03. OUTPUTS',
           smPrev: 'Previous',
           smNext: 'Next Stage',
           smLblIn: '01. ARCHITECTURAL INPUTS',
           smLblProc: '02. ANALYTICAL PROCESS',
           smLblOut: '03. DESIGN OUTPUTS',
           smToolsHeading: 'Embedded Web Applications & Stage Deliverables',
-          wtTitle: 'Systemic Data Handoff Walkthrough: Nonthaburi Youth Creative Center',
-          wtPrev: 'Previous',
-          wtNext: 'Next Stage',
-          wtLblIn: 'Inputs from Preceding Stage',
-          wtLblProc: 'Case Study Analytical Execution',
-          wtLblOut: 'Outputs Passed to Next Stage',
           footerHtml: 'Developed & Researched by <strong class="font-semibold text-slate-900">Asst. Prof. Natcha Lohapiriyakul</strong> & <strong class="font-semibold text-slate-900">Pornchai Lohapiriyakul</strong> • Department of Architecture, Faculty of Engineering and Architecture, RMUTSB'
         }
       },
@@ -561,7 +509,7 @@
           stageNum: '03',
           shortCode: 'SitePulse',
           fullName: {
-            th: 'SitePulse (ต้นแบบจังหวัดนนทบุรี)',
+            th: 'SitePulse (กรณีศึกษาต้นแบบจังหวัดนนทบุรี)',
             en: 'SitePulse (Nonthaburi Urban Prototype)'
           },
           role: {
@@ -625,8 +573,8 @@
           },
           walkthrough: {
             in: {
-              th: 'โจทย์โครงการศูนย์เรียนรู้และสร้างสรรค์เยาวชน รองรับผู้ใช้งาน 350 คน/วัน ประกอบด้วยพื้นที่ปฏิบัติการร่วม ห้องสมุดดิจิทัล และลานกิจกรรม',
-              en: 'Youth Creative Center brief for 350 daily users comprising co-working labs, digital media library, and civic plaza.'
+              th: 'โจทย์โครงการศูนย์เรียนรู้และสร้างสรรค์ชุมชน รองรับผู้ใช้งาน 350 คน/วัน ประกอบด้วยพื้นที่ปฏิบัติการร่วม ห้องสมุดดิจิทัล และลานกิจกรรม',
+              en: 'Youth Creative & Learning Hub brief for 350 daily users comprising co-working labs, digital library, and civic plaza.'
             },
             proc: {
               th: 'ABC จำแนกกลุ่มผู้ใช้เป็นเยาวชน นักวิจัย และชุมชน; HSC คำนวณพื้นที่ใช้สอยสุทธิ 2,400 ตร.ม. และพื้นที่รวม 3,120 ตร.ม.',
@@ -640,7 +588,7 @@
         },
         {
           num: '02',
-          enSubtitle: 'SITE SELECTION & SCREENING',
+          enSubtitle: 'SITE SELECTION & FEASIBILITY SCREENING',
           title: {
             th: 'การคัดเลือกและประเมินศักยภาพที่ตั้งโครงการ',
             en: 'Site Selection & Feasibility Screening'
@@ -681,9 +629,9 @@
         },
         {
           num: '03',
-          enSubtitle: 'URBAN & SITE CONTEXT ANALYSIS',
+          enSubtitle: 'URBAN CONTEXT & SITE ANALYSIS',
           title: {
-            th: 'การวิเคราะห์บริบทเมืองและสภาพแวดล้อมที่ตั้ง',
+            th: 'การวิเคราะห์บริบทเมืองและสภาพแวดล้อมของที่ตั้ง',
             en: 'Urban Context & Site Analysis'
           },
           scope: {
@@ -701,7 +649,7 @@
               en: 'Analyzes 400–800m pedestrian catchment rings, surrounding massing density, prevailing winds, and access via SitePulse.'
             },
             out: {
-              th: 'แผนที่วิเคราะห์ศักยภาพและข้อจำกัดของที่ตั้งโครงการ (Site Analysis Diagram) เพื่อกำหนดทิศทางผังบริเวณ',
+              th: 'แผนที่วิเคราะห์ศักยภาพและข้อจำกัดของที่ตั้งโครงการเพื่อกำหนดทิศทางผังบริเวณ',
               en: 'Comprehensive urban context and site constraint synthesis diagram guiding site planning orientation.'
             }
           },
@@ -733,8 +681,8 @@
           },
           appIds: [],
           synthesisDeliverable: {
-            th: 'ผลผลิตทางวิชาการ: แนวความคิดในการออกแบบ ผังบริเวณ ผังพื้นเบื้องต้น รูปตัดแนวความคิด และหุ่นจำลองรูปทรงมวลอาคาร',
-            en: 'Deliverable: Architectural design concept, schematic site plan, preliminary floor plans, sections, and 3D massing.'
+            th: 'แนวความคิดหลัก ผังบริเวณ ผังพื้นเบื้องต้น และหุ่นจำลองรูปทรงมวลอาคาร',
+            en: 'Core design concept, schematic site plan, preliminary floor plans, and 3D building massing.'
           },
           handoff: {
             in: {
@@ -746,7 +694,7 @@
               en: 'Synthesizes design concept, functional zoning, horizontal/vertical circulation, and 3D architectural massing.'
             },
             out: {
-              th: 'แบบร่างขั้นต้น (Schematic Design) พร้อมหุ่นจำลองรูปทรงมวลอาคารและสัดส่วนช่องเปิดเบื้องต้น',
+              th: 'แบบร่างขั้นต้นพร้อมหุ่นจำลองรูปทรงมวลอาคารและสัดส่วนช่องเปิดเบื้องต้น',
               en: 'Schematic design package including 3D building massing geometry and preliminary fenestration ratios.'
             }
           },
@@ -756,18 +704,18 @@
               en: '3,120 sq.m. spatial program combined with SitePulse access and prevailing wind vectors.'
             },
             proc: {
-              th: 'ออกแบบมวลอาคารรูปตัว L สูง 4 ชั้น โอบล้อมคอร์ทยาร์ดเปิดรับลมทิศใต้ และยกใต้ถุนเชื่อมทางเดินเท้าจากรถไฟฟ้า',
+              th: 'ออกแบบมวลอาคารรูปตัว L สูง 4 ชั้น โอบล้อมลานกลางเปิดรับลมทิศใต้ และยกใต้ถุนเชื่อมทางเดินเท้าจากรถไฟฟ้า',
               en: 'Forms a 4-story L-shaped massing framing a south-facing wind courtyard with an elevated pedestrian undercroft.'
             },
             out: {
-              th: 'หุ่นจำลองรูปทรงมวลอาคาร 4 ชั้น พร้อมสัดส่วนกระจกด้านทิศตะวันตกและทิศใต้ ส่งต่อสู่ขั้นที่ 05 เพื่อทดสอบสมรรถนะ',
+              th: 'หุ่นจำลองรูปทรงมวลอาคาร 4 ชั้น พร้อมสัดส่วนช่องเปิดด้านทิศตะวันตกและทิศใต้ ส่งต่อสู่ขั้นที่ 05 เพื่อทดสอบสมรรถนะ',
               en: '4-story 3D massing model with west/south facade glazing parameters passed to Stage 05 for simulation.'
             }
           }
         },
         {
           num: '05',
-          enSubtitle: 'ENVIRONMENTAL SIMULATION',
+          enSubtitle: 'ENVIRONMENTAL SIMULATION & PASSIVE DESIGN',
           title: {
             th: 'การจำลองสภาวะแวดล้อมและอาคารประหยัดพลังงาน',
             en: 'Environmental Simulation & Passive Design'
@@ -797,7 +745,7 @@
               en: '4-story L-shaped building massing from Stage 04 situated at Nonthaburi latitude.'
             },
             proc: {
-              th: 'Sun ShadeCraft กำหนดแผงกันแดดแนวตั้งด้านทิศตะวันตก ลดรังสีความร้อนได้ 42%; AeroFlow ปรับช่องเปิดคอร์ทยาร์ดเพิ่มอัตราการไหลลม',
+              th: 'Sun ShadeCraft กำหนดแผงกันแดดแนวตั้งด้านทิศตะวันตก ลดรังสีความร้อนได้ 42%; AeroFlow ปรับช่องเปิดลานกลางเพิ่มอัตราการไหลลม',
               en: 'Sun ShadeCraft sizes west vertical fins cutting solar gain by 42%; AeroFlow tunes courtyard apertures for cross-ventilation.'
             },
             out: {
@@ -808,7 +756,7 @@
         },
         {
           num: '06',
-          enSubtitle: 'DESIGN DEVELOPMENT & CD',
+          enSubtitle: 'DESIGN DEVELOPMENT & CONSTRUCTION DOCUMENTS',
           title: {
             th: 'การพัฒนาแบบสถาปัตยกรรมและเอกสารแบบก่อสร้าง',
             en: 'Design Development & Construction Documents'
@@ -819,8 +767,8 @@
           },
           appIds: [],
           synthesisDeliverable: {
-            th: 'ผลผลิตทางวิชาการ: ชุดแบบพัฒนาสถาปัตยกรรม แบบขยายรายละเอียดผนังและแผงบังแดด รายการประกอบแบบ และเอกสารแบบก่อสร้าง',
-            en: 'Deliverable: Design development drawings, wall & shading construction details, technical specifications, and CD package.'
+            th: 'ชุดแบบพัฒนาสถาปัตยกรรม รูปตัดขยายรายละเอียด และเอกสารแบบก่อสร้าง',
+            en: 'Design development drawings, detailed wall sections, and construction documents.'
           },
           handoff: {
             in: {
@@ -832,7 +780,7 @@
               en: 'Coordinates structural and MEP engineering, drafts architectural wall sections, specifies materials, and estimates costs.'
             },
             out: {
-              th: 'ชุดแบบก่อสร้างฉบับสมบูรณ์ (Construction Documents) และรายการประกอบแบบสำหรับดำเนินการก่อสร้าง',
+              th: 'ชุดแบบก่อสร้างฉบับสมบูรณ์และรายการประกอบแบบสำหรับดำเนินการก่อสร้าง',
               en: 'Complete Construction Documents (CD) and technical specification manuals ready for tendering and construction.'
             }
           },
@@ -853,7 +801,7 @@
         },
         {
           num: '07',
-          enSubtitle: 'CONSTRUCTION & POE',
+          enSubtitle: 'CONSTRUCTION & POST-OCCUPANCY EVALUATION',
           title: {
             th: 'การก่อสร้างและการประเมินผลหลังการเข้าใช้งาน',
             en: 'Construction & Post-Occupancy Evaluation'
@@ -864,8 +812,8 @@
           },
           appIds: [],
           synthesisDeliverable: {
-            th: 'ผลผลิตทางวิชาการ: อาคารที่ก่อสร้างแล้วเสร็จสมบูรณ์ และรายงานการประเมินผลสมรรถนะอาคารหลังการเข้าใช้งาน (POE)',
-            en: 'Deliverable: Completed architectural facility and Post-Occupancy Evaluation (POE) performance feedback report.'
+            th: 'อาคารที่ก่อสร้างแล้วเสร็จและรายงานประเมินผลสมรรถนะหลังการเข้าใช้งาน',
+            en: 'Completed architectural facility and Post-Occupancy Evaluation performance report.'
           },
           handoff: {
             in: {
@@ -883,15 +831,15 @@
           },
           walkthrough: {
             in: {
-              th: 'ชุดแบบก่อสร้างศูนย์เรียนรู้และสร้างสรรค์เยาวชน จังหวัดนนทบุรี จากขั้นที่ 06',
-              en: 'Issued-for-Construction drawings for the Nonthaburi Youth Creative Center from Stage 06.'
+              th: 'ชุดแบบก่อสร้างศูนย์เรียนรู้และสร้างสรรค์ชุมชน จังหวัดนนทบุรี จากขั้นที่ 06',
+              en: 'Issued-for-Construction drawings for the Nonthaburi Youth Creative & Learning Hub from Stage 06.'
             },
             proc: {
-              th: 'ก่อสร้างแล้วเสร็จและเปิดใช้งานจริง ตรวจวัดอุณหภูมิในคอร์ทยาร์ดและการใช้พื้นที่จริงเทียบกับผลคาดการณ์จากขั้นที่ 01 และ 05',
+              th: 'ก่อสร้างแล้วเสร็จและเปิดใช้งานจริง ตรวจวัดอุณหภูมิในลานกลางและการใช้พื้นที่จริงเทียบกับผลคาดการณ์จากขั้นที่ 01 และ 05',
               en: 'Constructed and opened; measures actual courtyard thermal comfort and space utilization against Stage 01 & 05 targets.'
             },
             out: {
-              th: 'รายงานประเมินผลหลังการเข้าใช้งาน (POE) ป้อนกลับเป็นฐานข้อมูลพฤติกรรมและสภาวะแวดล้อมสำหรับงานวิจัยรุ่นต่อไป',
+              th: 'รายงานประเมินผลหลังการเข้าใช้งานป้อนกลับเป็นฐานข้อมูลพฤติกรรมและสภาวะแวดล้อมสำหรับงานวิจัยรุ่นต่อไป',
               en: 'Post-Occupancy Evaluation (POE) report fed back into the studio knowledge base for subsequent design cycles.'
             }
           }
@@ -901,10 +849,6 @@
 
     function isToolLive(appId) {
       return Boolean((APP_URLS[appId] || '').trim());
-    }
-
-    function countLiveTools() {
-      return Object.keys(ECOSYSTEM_DATA.apps).filter(isToolLive).length;
     }
 
     // Switch Language (TH / EN)
@@ -923,6 +867,12 @@
       }
 
       renderInterface();
+      if (isWalkthroughVisible) {
+        renderWalkthroughBanner();
+      }
+      if (!document.getElementById('stage-modal').classList.contains('hidden')) {
+        renderStageModal();
+      }
     }
 
     // Render Complete 7-Column Workflow Grid
@@ -934,6 +884,7 @@
         const hasTools = stage.appIds.length > 0;
         const hasAnyLiveTool = stage.appIds.some(isToolLive);
         const stageIllustration = STAGE_SVG_ICONS[stage.num] || '';
+        const isHighlighted = isWalkthroughVisible && idx === activeWalkthroughIdx;
 
         let bottomBodyHtml = '';
 
@@ -946,7 +897,7 @@
                 const url = (APP_URLS[appId] || '').trim();
 
                 return `
-                  <div class="rounded-xl ${live ? 'bg-emerald-50/80 border border-emerald-500/80' : 'bg-amber-50/80 border border-amber-300'} p-2 transition-colors">
+                  <div class="rounded-xl ${live ? 'bg-emerald-50/85 border border-emerald-500/80' : 'bg-amber-50/85 border border-amber-300'} p-2 transition-colors">
                     <div class="flex items-center justify-between gap-1 mb-0.5">
                       <span class="font-mono font-bold text-xs ${live ? 'text-emerald-950' : 'text-amber-950'} truncate">
                         ${app.shortCode}
@@ -972,7 +923,7 @@
                         <span>${ui.launchBtn}</span>
                       </a>
                     ` : `
-                      <div class="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/80 text-amber-900 border border-amber-300/90 text-[11px] font-medium select-none whitespace-nowrap">
+                      <div class="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/90 text-amber-900 border border-amber-300 text-[11px] font-medium select-none whitespace-nowrap">
                         <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                         <span>${ui.pendingStatusLabel}</span>
                       </div>
@@ -998,12 +949,12 @@
         }
 
         return `
-          <article id="stage-col-${idx}" onclick="openStageModal(${idx})" class="group rounded-2xl bg-white border ${hasAnyLiveTool ? 'border-emerald-500/60 shadow-draft' : 'border-slate-200'} p-3 flex flex-col justify-between min-h-0 hover:shadow-draft-hover transition-all cursor-pointer">
-            <!-- Top Section: Prominent Architectural Numeral (01-07), Axis Marker, Title & Scope -->
+          <article id="stage-col-${idx}" onclick="openStageModal(${idx})" class="group rounded-2xl bg-white border ${hasAnyLiveTool ? 'border-emerald-500/65 shadow-draft' : 'border-slate-200'} ${isHighlighted ? 'stage-active-ring' : ''} p-3 flex flex-col justify-between min-h-0 hover:shadow-draft-hover transition-all cursor-pointer">
+            <!-- Top Section: Prominent Stage Numeral (01-07), Axis Code, Academic Title & 2-line Scope -->
             <div class="shrink-0">
               <div class="flex items-start justify-between gap-1 mb-1.5">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-display font-bold text-4xl xl:text-[42px] leading-none tracking-tighter select-none ${hasAnyLiveTool ? 'text-slate-950' : 'text-slate-800'}">
+                  <span class="font-mono font-bold text-4xl leading-none tracking-tighter select-none ${hasAnyLiveTool ? 'text-slate-950' : 'text-slate-800'}">
                     ${stage.num}
                   </span>
                   <div class="flex flex-col leading-none">
@@ -1025,12 +976,12 @@
                 ${stage.title[currentLang]}
               </h2>
 
-              <p class="text-[11px] text-slate-600 leading-snug line-clamp-3" title="${stage.scope[currentLang]}">
+              <p class="text-[11px] text-slate-600 leading-snug line-clamp-2" title="${stage.scope[currentLang]}">
                 ${stage.scope[currentLang]}
               </p>
             </div>
 
-            <!-- Middle Visual Zone: Custom Thin-Line Architectural Stage Vector Diagram -->
+            <!-- Middle Visual Zone: Custom 1.5px Thin-Line Architectural Stage Vector Diagram -->
             <div class="my-2.5 h-24 shrink-0 rounded-xl bg-slate-50/80 border border-slate-100 px-2.5 py-2 flex items-center justify-center overflow-hidden group-hover:bg-slate-50 group-hover:border-slate-200 transition-colors">
               ${stageIllustration}
             </div>
@@ -1049,7 +1000,70 @@
     }
 
     // =========================================================================
-    // MODAL 1: STAGE & TOOL DETAIL INSPECTOR
+    // INTERACTIVE WALKTHROUGH BANNER (Toggle & Step Navigation)
+    // =========================================================================
+    function toggleWalkthroughBanner(forceState) {
+      isWalkthroughVisible = typeof forceState === 'boolean' ? forceState : !isWalkthroughVisible;
+      const banner = document.getElementById('walkthrough-banner');
+      const btn = document.getElementById('btn-sim-toggle');
+
+      if (isWalkthroughVisible) {
+        banner.classList.remove('hidden');
+        btn.classList.remove('bg-slate-900', 'hover:bg-slate-800');
+        btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+        renderWalkthroughBanner();
+      } else {
+        banner.classList.add('hidden');
+        btn.classList.add('bg-slate-900', 'hover:bg-slate-800');
+        btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+      }
+      renderWorkflowGrid();
+    }
+
+    function navigateWalkthrough(step) {
+      const total = ECOSYSTEM_DATA.stages.length;
+      activeWalkthroughIdx = (activeWalkthroughIdx + step + total) % total;
+      renderWalkthroughBanner();
+      renderWorkflowGrid();
+
+      const activeCard = document.getElementById(`stage-col-${activeWalkthroughIdx}`);
+      if (activeCard) {
+        activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+
+    function renderWalkthroughBanner() {
+      const ui = ECOSYSTEM_DATA.ui[currentLang];
+      const stage = ECOSYSTEM_DATA.stages[activeWalkthroughIdx];
+
+      document.getElementById('wt-banner-title').textContent = ui.wtBannerTitle;
+      document.getElementById('wt-prev-lbl').textContent = ui.wtPrev;
+      document.getElementById('wt-next-lbl').textContent = ui.wtNext;
+      document.getElementById('wt-step-badge').textContent = `${stage.num} / 07 • ${stage.title[currentLang]}`;
+
+      document.getElementById('wt-lbl-in').textContent = ui.wtLblIn;
+      document.getElementById('wt-lbl-proc').textContent = ui.wtLblProc;
+      document.getElementById('wt-lbl-out').textContent = ui.wtLblOut;
+
+      document.getElementById('wt-val-in').textContent = stage.walkthrough.in[currentLang];
+      document.getElementById('wt-val-proc').textContent = stage.walkthrough.proc[currentLang];
+      document.getElementById('wt-val-out').textContent = stage.walkthrough.out[currentLang];
+
+      const launchSlot = document.getElementById('wt-launch-slot');
+      const liveApps = stage.appIds.filter(isToolLive).map(id => ECOSYSTEM_DATA.apps[id]);
+      if (liveApps.length > 0) {
+        launchSlot.innerHTML = `<div class="flex items-center gap-1">` + liveApps.map(app => `
+          <a href="${APP_URLS[app.id]}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-[10px] font-bold transition-colors whitespace-nowrap">
+            ${app.shortCode} ↗
+          </a>
+        `).join('') + `</div>`;
+      } else {
+        launchSlot.innerHTML = '';
+      }
+    }
+
+    // =========================================================================
+    // STAGE & TOOL DETAIL INSPECTOR MODAL
     // =========================================================================
     function openStageModal(stageIdx = 0) {
       activeModalStageIdx = stageIdx;
@@ -1058,32 +1072,18 @@
       const modal = document.getElementById('stage-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
-      updateStageHighlight();
     }
 
     function closeStageModal() {
       const modal = document.getElementById('stage-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      updateStageHighlight();
     }
 
     function navigateStageModal(step) {
       const total = ECOSYSTEM_DATA.stages.length;
       activeModalStageIdx = (activeModalStageIdx + step + total) % total;
       renderStageModal();
-      updateStageHighlight();
-    }
-
-    function updateStageHighlight() {
-      const isOpen = !document.getElementById('stage-modal').classList.contains('hidden');
-      document.querySelectorAll('[id^="stage-col-"]').forEach((el, idx) => {
-        if (isOpen && idx === activeModalStageIdx) {
-          el.classList.add('stage-active-ring');
-        } else {
-          el.classList.remove('stage-active-ring');
-        }
-      });
     }
 
     function renderStageModal() {
@@ -1140,7 +1140,7 @@
                     <span>${ui.launchBtn}</span>
                   </a>
                 ` : `
-                  <span class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/80 text-amber-900 border border-amber-300 text-xs font-medium select-none whitespace-nowrap">
+                  <span class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/90 text-amber-900 border border-amber-300 text-xs font-medium select-none whitespace-nowrap">
                     <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
                     <span>${ui.pendingStatusLabel}</span>
                   </span>
@@ -1152,90 +1152,8 @@
       } else {
         toolsContainer.innerHTML = `
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium text-slate-800">
-            ${stage.synthesisDeliverable[currentLang]}
+            <span class="font-bold text-slate-950">${ui.synthesisTitle}:</span> ${stage.synthesisDeliverable[currentLang]}
           </div>
-        `;
-      }
-    }
-
-    // =========================================================================
-    // MODAL 2: CASE STUDY DATA FLOW WALKTHROUGH
-    // =========================================================================
-    function openWalkthroughModal(stageIdx = 0) {
-      activeWalkthroughIdx = stageIdx;
-      renderWalkthroughModal();
-
-      const modal = document.getElementById('walkthrough-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeWalkthroughModal() {
-      const modal = document.getElementById('walkthrough-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    function navigateWalkthrough(step) {
-      const total = ECOSYSTEM_DATA.stages.length;
-      activeWalkthroughIdx = (activeWalkthroughIdx + step + total) % total;
-      renderWalkthroughModal();
-    }
-
-    function renderWalkthroughModal() {
-      const ui = ECOSYSTEM_DATA.ui[currentLang];
-      const stage = ECOSYSTEM_DATA.stages[activeWalkthroughIdx];
-
-      document.getElementById('wt-title').textContent = ui.wtTitle;
-      document.getElementById('wt-step-indicator').textContent = `${stage.num} / 07`;
-      document.getElementById('wt-prev-lbl').textContent = ui.wtPrev;
-      document.getElementById('wt-next-lbl').textContent = ui.wtNext;
-
-      document.getElementById('wt-stage-code').textContent = `STAGE ${stage.num} • AX-0${activeWalkthroughIdx + 1} • ${stage.enSubtitle}`;
-      document.getElementById('wt-stage-name').textContent = stage.title[currentLang];
-
-      document.getElementById('wt-lbl-in').textContent = ui.wtLblIn;
-      document.getElementById('wt-lbl-proc').textContent = ui.wtLblProc;
-      document.getElementById('wt-lbl-out').textContent = ui.wtLblOut;
-
-      document.getElementById('wt-val-in').textContent = stage.walkthrough.in[currentLang];
-      document.getElementById('wt-val-proc').textContent = stage.walkthrough.proc[currentLang];
-      document.getElementById('wt-val-out').textContent = stage.walkthrough.out[currentLang];
-
-      document.getElementById('wt-stepper').innerHTML = ECOSYSTEM_DATA.stages.map((st, idx) => {
-        const active = idx === activeWalkthroughIdx;
-        return `
-          <button type="button" onclick="openWalkthroughModal(${idx})" class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold whitespace-nowrap transition-colors cursor-pointer ${active ? 'bg-emerald-600 text-white' : 'bg-white text-slate-600 hover:text-slate-950 border border-slate-200'}">
-            ${st.num} • ${st.title[currentLang]}
-          </button>
-        `;
-      }).join('');
-
-      const actionSlot = document.getElementById('wt-action-slot');
-      if (stage.appIds.length > 0) {
-        actionSlot.innerHTML = `<div class="flex flex-wrap items-center gap-1.5">` + stage.appIds.map(appId => {
-          const app = ECOSYSTEM_DATA.apps[appId];
-          const live = isToolLive(appId);
-          const url = (APP_URLS[appId] || '').trim();
-          if (live) {
-            return `
-              <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors whitespace-nowrap">
-                <span>${app.shortCode}: ${ui.launchBtn}</span>
-              </a>
-            `;
-          }
-          return `
-            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-100 text-amber-950 border border-amber-300 text-xs font-medium select-none whitespace-nowrap">
-              <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-              <span>${app.shortCode}: ${ui.pendingStatusLabel}</span>
-            </span>
-          `;
-        }).join('') + `</div>`;
-      } else {
-        actionSlot.innerHTML = `
-          <span class="inline-flex items-center px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700 text-xs font-medium">
-            ${ui.synthesisTitle}
-          </span>
         `;
       }
     }
@@ -1244,27 +1162,21 @@
     document.getElementById('stage-modal').addEventListener('click', (e) => {
       if (e.target.id === 'stage-modal') closeStageModal();
     });
-    document.getElementById('walkthrough-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'walkthrough-modal') closeWalkthroughModal();
-    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeStageModal();
-        closeWalkthroughModal();
       }
     });
 
     // Master UI Renderer
     function renderInterface() {
       const ui = ECOSYSTEM_DATA.ui[currentLang];
-      const liveTotal = countLiveTools();
-      const pendingTotal = Object.keys(ECOSYSTEM_DATA.apps).length - liveTotal;
 
       document.getElementById('hdr-subtitle').textContent = ui.hdrSubtitle;
       document.getElementById('btn-sim-label').textContent = ui.btnSimLabel;
       document.getElementById('legend-title').textContent = ui.legendTitle;
-      document.getElementById('legend-live').textContent = ui.legendLive(liveTotal);
-      document.getElementById('legend-pending').textContent = ui.legendPending(pendingTotal);
+      document.getElementById('legend-live').textContent = ui.legendLive;
+      document.getElementById('legend-pending').textContent = ui.legendPending;
       document.getElementById('legend-studio').textContent = ui.legendStudio;
       document.getElementById('footer-text').innerHTML = ui.footerHtml;
 
