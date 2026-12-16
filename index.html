@@ -128,15 +128,11 @@
       <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-[11px] shrink-0">
         <span class="inline-flex items-center gap-1.5 text-emerald-300 font-semibold whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="legend-live">พร้อมใช้งานจริง (06 ระบบ)</span>
-        </span>
-        <span class="inline-flex items-center gap-1.5 text-amber-300 font-medium whitespace-nowrap">
-          <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-          <span id="legend-pending">อยู่ระหว่างการพัฒนา (01 ระบบ)</span>
+          <span id="legend-live">พร้อมใช้งานจริงครบทั้ง 08 ระบบ</span>
         </span>
         <span class="hidden md:inline-flex items-center gap-1.5 text-slate-300 whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-slate-400"></span>
-          <span id="legend-studio">ขั้นตอนสังเคราะห์ทางวิชาชีพ</span>
+          <span id="legend-studio">ขั้นตอนสังเคราะห์ทางวิชาชีพ (ขั้นที่ 06 และ 07)</span>
         </span>
       </div>
     </div>
@@ -302,15 +298,16 @@
 
   <!-- APPLICATION DATA & INTERACTIVE CONTROLLER -->
   <script>
-    // Official Deployment Endpoints (6 Live Systems, 1 In Development)
+    // Official Deployment Endpoints (All 08 Systems Live & Active)
     const APP_URLS = {
       abc: 'https://aumtumn17-hash.github.io/ABC/',
       hsc: 'https://aumtumn17-hash.github.io/HSC/',
       smc: 'https://aumtumn17-hash.github.io/SMC/',
       sitepulse: 'https://aumtumn17-hash.github.io/Sitepluse-Nonthaburi/',
+      deedpulse: 'https://aumtumn17-hash.github.io/DeedPulse/',
       ssc: 'https://aumtumn17-hash.github.io/SSC/',
       sunshade: 'https://aumtumn17-hash.github.io/sun-shadecraft-studio/',
-      aeroflow: ''
+      aeroflow: 'https://aumtumn17-hash.github.io/AFC/'
     };
 
     let currentLang = 'th';
@@ -412,9 +409,8 @@
           hdrSubtitle: 'สายธารกระบวนการออกแบบสถาปัตยกรรม 7 ขั้นตอน',
           btnSimLabel: 'จำลองการส่งผ่านข้อมูล',
           legendTitle: 'แผนผังกระบวนการออกแบบสถาปัตยกรรมครบวงจร (ขั้นที่ 01 – 07)',
-          legendLive: 'พร้อมใช้งานจริง (06 ระบบ)',
-          legendPending: 'อยู่ระหว่างการพัฒนา (01 ระบบ)',
-          legendStudio: 'ขั้นตอนสังเคราะห์ทางวิชาชีพ',
+          legendLive: 'พร้อมใช้งานจริงครบทั้ง 08 ระบบ',
+          legendStudio: 'ขั้นตอนสังเคราะห์ทางวิชาชีพ (ขั้นที่ 06 และ 07)',
           stagePrefix: 'ขั้นที่',
           liveBadge: 'พร้อมใช้งาน',
           pendingBadge: 'อยู่ระหว่างการพัฒนา',
@@ -440,8 +436,7 @@
           hdrSubtitle: '7-Stage Architectural Design Process Ecosystem',
           btnSimLabel: 'Data Flow Simulation',
           legendTitle: 'Complete Architectural Design Process Map (Stages 01 – 07)',
-          legendLive: 'Live Systems (06)',
-          legendPending: 'In Development (01)',
+          legendLive: 'All 08 Systems Live & Active',
           legendStudio: 'Professional Synthesis Stages (Stages 06 & 07)',
           stagePrefix: 'STAGE',
           liveBadge: 'Active',
@@ -518,6 +513,19 @@
             en: 'Analyzes urban morphology, mass transit networks, pedestrian catchment radii, and surrounding land-use context.'
           }
         },
+        deedpulse: {
+          id: 'deedpulse',
+          stageNum: '03',
+          shortCode: 'DeedPulse',
+          fullName: {
+            th: 'DeedPulse : ระบบคำนวณระยะโฉนดและพารามิเตอร์ผังบริเวณจากพิกัดภูมิศาสตร์',
+            en: 'DeedPulse : Geospatial Parcel Boundary & Site Parameter Calculator'
+          },
+          role: {
+            th: 'ระบบคำนวณระยะโฉนดและพารามิเตอร์ผังบริเวณจากพิกัดภูมิศาสตร์ แปลงค่าหมุดหลักเขตเป็นความยาวรอบแปลง ความกว้างติดถนน ความลึก และตรวจสอบเรขาคณิตของรูปแปลง',
+            en: 'Geospatial Parcel Boundary & Site Parameter Calculator converting boundary coordinates into perimeter dimensions, street frontage, depth, and polygon geometry.'
+          }
+        },
         ssc: {
           id: 'ssc',
           stageNum: '04',
@@ -547,14 +555,14 @@
         aeroflow: {
           id: 'aeroflow',
           stageNum: '05',
-          shortCode: 'AeroFlow',
+          shortCode: 'AFC',
           fullName: {
-            th: 'AeroFlow Studio',
-            en: 'AeroFlow Studio'
+            th: 'AFC : AeroFlow Craft',
+            en: 'AFC : AeroFlow Craft'
           },
           role: {
-            th: 'จำลองสภาพแวดล้อมอาคาร การถ่ายเทความร้อนรวม (OTTV/RTTV) และพลศาสตร์การไหลเวียนอากาศธรรมชาติผ่านช่องเปิด',
-            en: 'Simulates building environmental performance, overall thermal transfer (OTTV/RTTV), and natural cross-ventilation airflow.'
+            th: 'ระบบจำลองการระบายอากาศตามธรรมชาติ สภาพแวดล้อมจุลภาค และการไหลเวียนของอากาศและฝุ่นละออง PM 2.5',
+            en: 'Natural Ventilation, Microclimate & Airflow / PM 2.5 Simulation Laboratory'
           }
         }
       },
@@ -649,36 +657,36 @@
             en: 'Urban Context & Site Analysis'
           },
           scope: {
-            th: 'สำรวจสัณฐานเมือง โครงข่ายคมนาคมขนส่งมวลชน รัศมีการเดินเท้า การใช้ประโยชน์ที่ดินโดยรอบ และข้อจำกัดทางกายภาพ',
-            en: 'Examines urban morphology, mass transit networks, pedestrian walking radii, surrounding land uses, and site constraints.'
+            th: 'สำรวจสัณฐานเมือง โครงข่ายคมนาคมขนส่งมวลชน รัศมีการเดินเท้า และคำนวณพารามิเตอร์ขอบเขตที่ดินจากพิกัดโฉนด',
+            en: 'Examines urban morphology, mass transit networks, pedestrian catchment radii, and geospatial parcel boundary parameters.'
           },
-          appIds: ['sitepulse'],
+          appIds: ['sitepulse', 'deedpulse'],
           handoff: {
             in: {
-              th: 'พิกัดที่ตั้งโครงการที่คัดเลือกจากขั้นที่ 02 ข้อมูลระบบสารสนเทศภูมิศาสตร์เมือง โครงข่ายถนน และสถานีขนส่งมวลชน',
-              en: 'Selected site coordinates from Stage 02, urban GIS layers, street hierarchies, and transit station nodes.'
+              th: 'พิกัดที่ตั้งโครงการและหมุดหลักเขตโฉนดจากขั้นที่ 02 ข้อมูลระบบสารสนเทศภูมิศาสตร์เมือง โครงข่ายถนน และสถานีขนส่งมวลชน',
+              en: 'Selected site coordinates and parcel boundary markers from Stage 02, urban GIS layers, street hierarchies, and transit nodes.'
             },
             proc: {
-              th: 'วิเคราะห์รัศมีการเดินเท้า 400–800 เมตร ความหนาแน่นอาคารรอบข้าง ทิศทางลมประจำถิ่น และจุดเข้าถึงโครงการด้วย SitePulse',
-              en: 'Analyzes 400–800m pedestrian catchment rings, surrounding massing density, prevailing winds, and access via SitePulse.'
+              th: 'วิเคราะห์รัศมีการเดินเท้า 400–800 เมตรและบริบทเมืองด้วย SitePulse พร้อมคำนวณระยะโฉนด ความกว้างติดถนน และพารามิเตอร์ผังบริเวณด้วย DeedPulse',
+              en: 'Analyzes 400–800m pedestrian catchment rings and urban context via SitePulse alongside geospatial parcel dimensions via DeedPulse.'
             },
             out: {
-              th: 'แผนที่วิเคราะห์ศักยภาพและข้อจำกัดของที่ตั้งโครงการเพื่อกำหนดทิศทางผังบริเวณ',
-              en: 'Comprehensive urban context and site constraint synthesis diagram guiding site planning orientation.'
+              th: 'แผนที่วิเคราะห์ศักยภาพบริบทเมืองและแบบจำลองพารามิเตอร์ขอบเขตที่ดินที่ตรวจสอบแล้วเพื่อกำหนดทิศทางผังบริเวณ',
+              en: 'Verified urban context synthesis diagram and geospatial parcel boundary parameter model guiding site planning orientation.'
             }
           },
           walkthrough: {
             in: {
-              th: 'พิกัดที่ดินแปลง B อำเภอเมืองนนทบุรี ห่างจากสถานีรถไฟฟ้าสายสีม่วง 380 เมตร',
-              en: 'Parcel B coordinates in Mueang Nonthaburi located 380 meters from the MRT Purple Line station.'
+              th: 'พิกัดที่ดินแปลง B อำเภอเมืองนนทบุรี และค่าพิกัดภูมิศาสตร์หมุดหลักเขตทั้ง 4 มุม ห่างจากสถานีรถไฟฟ้าสายสีม่วง 380 เมตร',
+              en: 'Parcel B coordinates in Mueang Nonthaburi with 4 boundary corner coordinates located 380 meters from the MRT Purple Line station.'
             },
             proc: {
-              th: 'SitePulse ระบุแนวการเดินเท้าหลักจากทิศตะวันออกเฉียงเหนือ แนวเสียงรบกวนจากถนนใหญ่ และลมมรสุมตะวันตกเฉียงใต้',
-              en: 'SitePulse maps primary pedestrian approach from the northeast, arterial traffic noise, and southwest monsoon breezes.'
+              th: 'SitePulse ระบุแนวการเดินเท้าหลักจากทิศตะวันออกเฉียงเหนือและลมมรสุมตะวันตกเฉียงใต้; DeedPulse คำนวณระยะหน้ากว้างติดถนน 64 เมตร ความลึก 62.5 เมตร และตรวจสอบรูปแปลง',
+              en: 'SitePulse maps northeast pedestrian approach and southwest monsoon breezes; DeedPulse verifies 64m street frontage, 62.5m depth, and parcel geometry.'
             },
             out: {
-              th: 'แผนผังกำหนดตำแหน่งทางเข้าหลักด้านทิศเหนือ และแนวเปิดรับลมธรรมชาติทางทิศใต้ ส่งต่อสู่ขั้นที่ 04',
-              en: 'Site zoning directives placing primary public entry to the north and wind-catching courtyard to the south for Stage 04.'
+              th: 'แผนผังขอบเขตที่ดินพร้อมพารามิเตอร์ระยะร่น ทางเข้าหลักด้านทิศเหนือ และแนวเปิดรับลมธรรมชาติทางทิศใต้ ส่งต่อสู่ขั้นที่ 04',
+              en: 'Verified parcel boundary diagram with setback parameters, north public entry, and south wind-catching courtyard directives for Stage 04.'
             }
           }
         },
@@ -731,36 +739,36 @@
             en: 'Environmental Simulation & Passive Design'
           },
           scope: {
-            th: 'นำหุ่นจำลองรูปทรงอาคารจากขั้นที่ 04 มาทดสอบวิถีโคจรดวงอาทิตย์ แผงบังแดด ค่าการถ่ายเทความร้อน และการไหลเวียนอากาศ',
-            en: 'Tests Stage 04 building massing for solar path exposure, shading devices, thermal transfer, and natural airflow.'
+            th: 'นำหุ่นจำลองรูปทรงอาคารจากขั้นที่ 04 มาทดสอบวิถีโคจรดวงอาทิตย์ แผงบังแดด การไหลเวียนอากาศ และการกระจายฝุ่นละออง PM 2.5',
+            en: 'Tests Stage 04 building massing for solar path exposure, shading devices, natural ventilation airflow, and PM 2.5 dispersion.'
           },
           appIds: ['sunshade', 'aeroflow'],
           handoff: {
             in: {
-              th: 'หุ่นจำลองรูปทรงมวลอาคาร การวางผังทิศทางอาคาร และสัดส่วนช่องเปิดเปลือกอาคารจากขั้นที่ 04',
-              en: '3D building massing geometry, building orientation, and facade window-to-wall ratios from Stage 04.'
+              th: 'หุ่นจำลองรูปทรงมวลอาคาร การวางผังทิศทางอาคาร สัดส่วนช่องเปิด และสภาพภูมิอากาศท้องถิ่นจากขั้นที่ 04',
+              en: '3D building massing geometry, building orientation, aperture ratios, and local climatic data from Stage 04.'
             },
             proc: {
-              th: 'จำลองรังสีดวงอาทิตย์และออกแบบแผงบังแดดด้วย Sun ShadeCraft Studio พร้อมวิเคราะห์ OTTV/RTTV และการไหลลมด้วย AeroFlow',
-              en: 'Simulates solar shading via Sun ShadeCraft Studio alongside OTTV/RTTV and natural ventilation via AeroFlow Studio.'
+              th: 'จำลองรังสีดวงอาทิตย์และออกแบบแผงบังแดดด้วย Sun ShadeCraft Studio พร้อมจำลองพลศาสตร์การไหลเวียนอากาศและฝุ่นละออง PM 2.5 ด้วย AFC : AeroFlow Craft',
+              en: 'Simulates solar shading via Sun ShadeCraft Studio alongside natural ventilation airflow and PM 2.5 dispersion via AFC : AeroFlow Craft.'
             },
             out: {
-              th: 'รูปแบบเปลือกอาคารและแผงบังแดดที่ผ่านเกณฑ์ประหยัดพลังงานและการระบายอากาศธรรมชาติ',
-              en: 'Climate-optimized facade geometry, shading device dimensions, and natural ventilation opening configurations.'
+              th: 'รูปแบบเปลือกอาคาร แผงบังแดด และองค์ประกอบปรับทิศทางลมที่ผ่านเกณฑ์ประหยัดพลังงานและคุณภาพอากาศสุขภาวะ',
+              en: 'Climate-optimized facade geometry, shading device dimensions, and passive wind-guiding elements for indoor air quality.'
             }
           },
           walkthrough: {
             in: {
-              th: 'หุ่นจำลองมวลอาคาร 4 ชั้น รูปตัว L จากขั้นที่ 04 ณ พิกัดละติจูดจังหวัดนนทบุรี',
-              en: '4-story L-shaped building massing from Stage 04 situated at Nonthaburi latitude.'
+              th: 'หุ่นจำลองมวลอาคาร 4 ชั้น รูปตัว L จากขั้นที่ 04 ณ พิกัดละติจูดและข้อมูลลมจริงของจังหวัดนนทบุรี',
+              en: '4-story L-shaped building massing from Stage 04 situated at Nonthaburi latitude with real local wind vectors.'
             },
             proc: {
-              th: 'Sun ShadeCraft กำหนดแผงกันแดดแนวตั้งด้านทิศตะวันตก ลดรังสีความร้อนได้ 42%; AeroFlow ปรับช่องเปิดลานกลางเพิ่มอัตราการไหลลม',
-              en: 'Sun ShadeCraft sizes west vertical fins cutting solar gain by 42%; AeroFlow tunes courtyard apertures for cross-ventilation.'
+              th: 'Sun ShadeCraft กำหนดแผงกันแดดแนวตั้งด้านทิศตะวันตก ลดรังสีความร้อนได้ 42%; AFC : AeroFlow Craft ปรับช่องเปิดและแนวต้นไม้กรองฝุ่นเพิ่มอัตราการหมุนเวียนอากาศเป็น 17 ACH และลดการสะสมฝุ่น PM 2.5 ได้ 54.2%',
+              en: 'Sun ShadeCraft sizes west vertical fins cutting solar gain by 42%; AFC : AeroFlow Craft optimizes courtyard apertures and vegetative buffers to achieve 17 ACH and 54.2% PM 2.5 reduction.'
             },
             out: {
-              th: 'แบบเปลือกอาคารและรายละเอียดแผงบังแดดที่ผ่านเกณฑ์ OTTV ส่งต่อสู่ขั้นที่ 06 เพื่อพัฒนาแบบรายละเอียด',
-              en: 'OTTV-compliant facade and shading specifications passed to Stage 06 for technical design development.'
+              th: 'แบบเปลือกอาคาร แผงบังแดด และผังองค์ประกอบปรับสภาพแวดล้อมจุลภาคที่ผ่านเกณฑ์สมรรถนะ ส่งต่อสู่ขั้นที่ 06 เพื่อพัฒนาแบบรายละเอียด',
+              en: 'Performance-validated facade, shading, and microclimatic buffer specifications passed to Stage 06 for technical design development.'
             }
           }
         },
@@ -1186,7 +1194,6 @@
       document.getElementById('btn-sim-label').textContent = ui.btnSimLabel;
       document.getElementById('legend-title').textContent = ui.legendTitle;
       document.getElementById('legend-live').textContent = ui.legendLive;
-      document.getElementById('legend-pending').textContent = ui.legendPending;
       document.getElementById('legend-studio').textContent = ui.legendStudio;
       document.getElementById('footer-text').innerHTML = ui.footerHtml;
 
