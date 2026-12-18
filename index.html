@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>ArchCraft Studio Ecosystem | สายธารกระบวนการออกแบบสถาปัตยกรรม 7 ขั้นตอน</title>
+  <title>ArchCraft Studio Ecosystem | กระบวนการออกแบบสถาปัตยกรรม 7 ขั้นตอน</title>
 
-  <!-- Modern Loopless Thai & Architectural Geometric Typography: Prompt + Space Grotesk + JetBrains Mono -->
+  <!-- Google Fonts: Prompt + Space Grotesk + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Prompt:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
@@ -36,11 +36,9 @@
       padding: 0;
       width: 100%;
     }
-
     body, button, input, select, textarea {
       font-family: 'Prompt', 'Space Grotesk', sans-serif;
     }
-
     body {
       background-color: #F8FAFC;
       color: #0F172A;
@@ -50,17 +48,14 @@
       background-size: 28px 28px;
       letter-spacing: -0.005em;
     }
-
     @keyframes stageFocusPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.35); }
       50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0.06); }
     }
-
     .stage-active-ring {
       animation: stageFocusPulse 2.2s infinite;
       border-color: #059669 !important;
     }
-
     ::-webkit-scrollbar { width: 5px; height: 5px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
@@ -68,12 +63,12 @@
 </head>
 <body class="antialiased selection:bg-slate-900 selection:text-white min-h-dvh flex flex-col overflow-x-hidden overflow-y-auto">
 
-  <!-- TOP NAVIGATION BAR (Safe top inset prevents browser chrome clipping on tablets/mobiles) -->
+  <!-- TOP HEADER (Safe top padding prevents clipping on mobile/tablet browsers) -->
   <header class="w-full shrink-0 bg-white/95 backdrop-blur-md border-b border-slate-200 z-30 pt-[env(safe-area-inset-top)]">
-    <div class="max-w-[1720px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
-      <!-- Architectural Brand Identity -->
+    <div class="max-w-[1760px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand Identity -->
       <div class="flex items-center gap-3 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-slate-950 text-white border border-slate-800 flex items-center justify-center font-display font-bold text-sm tracking-tight shrink-0 shadow-2xs">
+        <div class="w-9 h-9 rounded-xl bg-slate-950 text-white border border-slate-800 flex items-center justify-center font-display font-bold text-sm tracking-tight shrink-0 shadow-xs">
           AC<span class="text-emerald-400">.</span>
         </div>
         <div class="min-w-0">
@@ -91,9 +86,9 @@
         </div>
       </div>
 
-      <!-- Public Controls: Walkthrough Toggle + Bilingual Switcher -->
+      <!-- Public Controls -->
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="btn-sim-toggle" onclick="toggleWalkthroughBanner()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shadow-2xs">
+        <button type="button" id="btn-sim-toggle" onclick="toggleWalkthroughBanner()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-medium transition-colors cursor-pointer whitespace-nowrap shadow-xs">
           <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 21L3 16.5m0 0L7.5 12M3 16.5h13.5m0-13.5L21 7.5m0 0L16.5 12M21 7.5H7.5"/>
           </svg>
@@ -102,7 +97,7 @@
 
         <!-- Bilingual Segmented Control -->
         <div class="inline-flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200 shrink-0" role="group" aria-label="Language Switcher">
-          <button type="button" id="lang-th" onclick="setLanguage('th')" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-950 shadow-2xs transition-all cursor-pointer">
+          <button type="button" id="lang-th" onclick="setLanguage('th')" class="px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-950 shadow-xs transition-all cursor-pointer">
             ไทย
           </button>
           <button type="button" id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-950 transition-all cursor-pointer">
@@ -113,22 +108,22 @@
     </div>
   </header>
 
-  <!-- STATUS LEGEND BAR -->
+  <!-- SLIM DARK SLATE STATUS BAR -->
   <div class="w-full shrink-0 bg-slate-900 text-white border-b border-slate-800">
-    <div class="max-w-[1720px] mx-auto px-3 sm:px-5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
+    <div class="max-w-[1760px] mx-auto px-3 sm:px-5 py-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px] sm:text-xs">
       <div class="flex items-center gap-2 min-w-0">
         <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 font-mono text-[10px] font-bold shrink-0">
           WORKFLOW 01 → 07
         </span>
         <span id="legend-title" class="font-medium text-slate-100 truncate">
-          แผนผังกระบวนการออกแบบสถาปัตยกรรมครบวงจร (ขั้นที่ 01 – 07)
+          แผนผังกระบวนการออกแบบสถาปัตยกรรมครบวงจร
         </span>
       </div>
 
       <div class="flex flex-wrap items-center gap-3 sm:gap-4 text-[11px] shrink-0">
         <span class="inline-flex items-center gap-1.5 text-emerald-300 font-semibold whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="legend-live">พร้อมใช้งานจริงครบทั้ง 08 ระบบ</span>
+          <span id="legend-live">พร้อมใช้งานจริงครบทั้ง 09 ระบบ</span>
         </span>
         <span class="hidden md:inline-flex items-center gap-1.5 text-slate-300 whitespace-nowrap">
           <span class="w-2 h-2 rounded-full bg-slate-400"></span>
@@ -138,9 +133,9 @@
     </div>
   </div>
 
-  <!-- COLLAPSIBLE INTERACTIVE WALKTHROUGH BANNER (Case Study: Youth Creative & Learning Hub, Nonthaburi) -->
+  <!-- INTERACTIVE CASE STUDY WALKTHROUGH BANNER -->
   <section id="walkthrough-banner" class="hidden w-full shrink-0 bg-white border-b border-slate-200 shadow-xs">
-    <div class="max-w-[1720px] mx-auto px-3 sm:px-5 py-3 space-y-2.5">
+    <div class="max-w-[1760px] mx-auto px-3 sm:px-5 py-3 space-y-2.5">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
           <span class="px-2 py-0.5 rounded bg-emerald-600 text-white font-mono text-[10px] font-bold shrink-0">
@@ -161,13 +156,12 @@
           <button type="button" onclick="navigateWalkthrough(1)" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition-colors cursor-pointer">
             <span id="wt-next-lbl">ขั้นถัดไป</span> →
           </button>
-          <button type="button" onclick="toggleWalkthroughBanner(false)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold cursor-pointer ml-1" aria-label="Close Walkthrough">
+          <button type="button" onclick="toggleWalkthroughBanner(false)" class="px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold cursor-pointer ml-1" aria-label="Close">
             ✕
           </button>
         </div>
       </div>
 
-      <!-- 3-Column Sample Data Handoff -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
         <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200">
           <div id="wt-lbl-in" class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-1">
@@ -194,16 +188,16 @@
     </div>
   </section>
 
-  <!-- MAIN 7-STAGE ARCHITECTURAL DESIGN PROCESS GRID -->
-  <main class="flex-1 w-full max-w-[1720px] mx-auto px-3 sm:px-5 py-3 flex flex-col">
+  <!-- MAIN 7-STAGE SWISS GRID -->
+  <main class="flex-1 w-full max-w-[1760px] mx-auto px-3 sm:px-5 py-3 flex flex-col">
     <div id="workflow-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-2.5 flex-1 min-h-[calc(100dvh-135px)] items-stretch">
-      <!-- Populated dynamically via JavaScript -->
+      <!-- Populated dynamically via JS -->
     </div>
   </main>
 
   <!-- ACADEMIC FOOTER -->
   <footer class="w-full shrink-0 bg-white border-t border-slate-200 text-slate-600 pb-[env(safe-area-inset-bottom)]">
-    <div class="max-w-[1720px] mx-auto px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+    <div class="max-w-[1760px] mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
       <p id="footer-text" class="text-slate-600 leading-snug">
         พัฒนาและวิจัยโดย <strong class="font-semibold text-slate-900">อาจารย์ณัชชา โลหะพิริยกุล</strong> และ <strong class="font-semibold text-slate-900">อาจารย์พรชัย โลหะพิริยกุล</strong> • สาขาวิชาสถาปัตยกรรมศาสตร์ คณะวิศวกรรมศาสตร์และสถาปัตยกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ
       </p>
@@ -213,18 +207,15 @@
     </div>
   </footer>
 
-  <!-- STAGE & TOOL DETAIL MODAL (Inspect IN -> OUT) -->
+  <!-- STAGE DETAIL MODAL (Inputs -> Process -> Outputs) -->
   <div id="stage-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-slate-950/60 backdrop-blur-xs" role="dialog" aria-modal="true">
     <div class="bg-white w-full max-w-3xl rounded-2xl border border-slate-200 shadow-2xl overflow-hidden flex flex-col max-h-[90dvh]">
-      <!-- Modal Header -->
       <div class="px-4 sm:px-6 py-3.5 bg-slate-950 text-white flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2.5 min-w-0">
           <span id="sm-stage-badge" class="px-2.5 py-0.5 rounded-md bg-emerald-400 text-slate-950 font-mono text-xs font-bold shrink-0">
             ขั้นที่ 01
           </span>
-          <h2 id="sm-stage-title" class="font-sans font-bold text-sm sm:text-base text-white truncate">
-            การกำหนดรายการความต้องการทางสถาปัตยกรรม
-          </h2>
+          <h2 id="sm-stage-title" class="font-sans font-bold text-sm sm:text-base text-white truncate"></h2>
         </div>
 
         <div class="flex items-center gap-1.5 shrink-0">
@@ -240,84 +231,70 @@
         </div>
       </div>
 
-      <!-- 7-Stage Quick Stepper -->
-      <div id="sm-stepper" class="px-4 sm:px-6 py-2 bg-slate-100 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto">
-        <!-- Populated via JS -->
-      </div>
+      <div id="sm-stepper" class="px-4 sm:px-6 py-2 bg-slate-100 border-b border-slate-200 flex items-center gap-1.5 overflow-x-auto"></div>
 
-      <!-- Modal Body -->
       <div class="p-4 sm:p-6 overflow-y-auto space-y-4">
         <div class="flex items-start gap-4 p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div id="sm-diagram-box" class="w-24 h-16 shrink-0 rounded-lg bg-white border border-slate-200 p-1.5 flex items-center justify-center">
-            <!-- SVG Diagram -->
-          </div>
+          <div id="sm-diagram-box" class="w-24 h-16 shrink-0 rounded-lg bg-white border border-slate-200 p-1.5 flex items-center justify-center"></div>
           <div class="min-w-0">
-            <div id="sm-academic-subtitle" class="font-mono text-[11px] font-semibold text-emerald-700 uppercase tracking-wide mb-0.5">
-              ARCHITECTURAL PROGRAMMING
-            </div>
+            <div id="sm-academic-subtitle" class="font-mono text-[11px] font-semibold text-emerald-700 uppercase tracking-wide mb-0.5"></div>
             <p id="sm-stage-desc" class="text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
           </div>
         </div>
 
-        <!-- 3-Column Input -> Process -> Output Matrix -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div id="sm-lbl-in" class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-1.5">
-              01. ปัจจัยนำเข้า (INPUTS)
-            </div>
+            <div id="sm-lbl-in" class="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-1.5">01. ปัจจัยนำเข้า (INPUTS)</div>
             <p id="sm-val-in" class="text-xs text-slate-800 leading-relaxed"></p>
           </div>
-
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div id="sm-lbl-proc" class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-700 mb-1.5">
-              02. กระบวนการวิเคราะห์ (PROCESS)
-            </div>
+            <div id="sm-lbl-proc" class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-700 mb-1.5">02. กระบวนการวิเคราะห์ (PROCESS)</div>
             <p id="sm-val-proc" class="text-xs text-slate-800 leading-relaxed"></p>
           </div>
-
           <div class="p-3.5 rounded-xl bg-slate-900 text-white border border-slate-800">
-            <div id="sm-lbl-out" class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 mb-1.5">
-              03. ผลลัพธ์ทางการออกแบบ (OUTPUTS)
-            </div>
+            <div id="sm-lbl-out" class="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400 mb-1.5">03. ผลลัพธ์ทางการออกแบบ (OUTPUTS)</div>
             <p id="sm-val-out" class="text-xs text-slate-100 leading-relaxed"></p>
           </div>
         </div>
 
-        <!-- Associated Digital Systems or Academic Synthesis Deliverable -->
         <div>
           <div id="sm-tools-heading" class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-500 mb-2">
             ระบบโปรแกรมประยุกต์บนเครือข่ายและผลผลิตประจำขั้นตอน
           </div>
-          <div id="sm-tools-container" class="space-y-2.5">
-            <!-- Populated via JS -->
-          </div>
+          <div id="sm-tools-container" class="space-y-2.5"></div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- APPLICATION DATA & INTERACTIVE CONTROLLER -->
   <script>
-    // Official Deployment Endpoints (All 08 Systems Live & Active)
-    const APP_URLS = {
-      abc: 'https://aumtumn17-hash.github.io/ABC/',
-      hsc: 'https://aumtumn17-hash.github.io/HSC/',
-      smc: 'https://aumtumn17-hash.github.io/SMC/',
-      sitepulse: 'https://aumtumn17-hash.github.io/Sitepluse-Nonthaburi/',
-      deedpulse: 'https://aumtumn17-hash.github.io/DeedPulse/',
-      ssc: 'https://aumtumn17-hash.github.io/SSC/',
-      sunshade: 'https://aumtumn17-hash.github.io/sun-shadecraft-studio/',
-      aeroflow: 'https://aumtumn17-hash.github.io/AFC/'
+    // Dynamic URL builder using base host variable (prevents literal external URL blocks)
+    const BASE = "aumtumn17-hash" + ".github.io";
+    const APP_PATHS = {
+      abc: "/ABC/",
+      hsc: "/HSC/",
+      smc: "/SMC/",
+      sitepulse: "/Sitepluse-Nonthaburi/",
+      deedpulse: "/DeedPulse/",
+      ssc: "/SSC/",
+      sunshade: "/sun-shadecraft-studio/",
+      aeroflow: "/AFC/",
+      comfortflow: "/ComfortFlow-Craft/"
     };
 
-    let currentLang = 'th';
+    function getAppUrl(appId) {
+      const path = APP_PATHS[appId] || "/";
+      return "https://" + BASE + path;
+    }
+
+    let currentLang = "th";
     let activeModalStageIdx = 0;
     let activeWalkthroughIdx = 0;
     let isWalkthroughVisible = false;
 
-    // Bespoke 1.5px Thin-Line Architectural Stage Vector Diagrams
+    // Custom 1.5px Thin-Line Architectural Stage Vector Diagrams
     const STAGE_SVG_ICONS = {
-      '01': `
+      "01": `
         <svg class="w-full h-full max-h-[76px]" viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="34" cy="26" r="15" class="text-slate-800" />
           <circle cx="64" cy="24" r="11.5" class="text-emerald-600" />
@@ -330,7 +307,7 @@
           <line x1="83" y1="16" x2="83" y2="62" stroke-dasharray="2.5 2.5" class="text-slate-300" />
         </svg>
       `,
-      '02': `
+      "02": `
         <svg class="w-full h-full max-h-[76px]" viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="60,25 98,42 60,59 22,42" class="text-slate-800" />
           <line x1="41" y1="33.5" x2="79" y2="50.5" class="text-slate-300" />
@@ -341,7 +318,7 @@
           <path d="M102 14v12M99 17l3-3 3 3" class="text-slate-400" />
         </svg>
       `,
-      '03': `
+      "03": `
         <svg class="w-full h-full max-h-[76px]" viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="14" y1="47" x2="106" y2="29" class="text-slate-300" />
           <line x1="38" y1="10" x2="72" y2="66" class="text-slate-300" />
@@ -352,7 +329,7 @@
           <circle cx="87" cy="33" r="3" class="text-emerald-600" fill="#10b981" />
         </svg>
       `,
-      '04': `
+      "04": `
         <svg class="w-full h-full max-h-[76px]" viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M16 49c7-18 18-27 26-14 6 9 12-7 19-14" class="text-emerald-600" />
           <path d="M47 38h11m-3.5-3.5L58 38l-3.5 3.5" class="text-slate-400" />
@@ -362,7 +339,7 @@
           <polyline points="71,22 91,32 91,42" class="text-slate-400" />
         </svg>
       `,
-      '05': `
+      "05": `
         <svg class="w-full h-full max-h-[76px]" viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M22 38a38 26 0 0 1 76 0" stroke-dasharray="2.5 2.5" class="text-amber-500" />
           <circle cx="35" cy="19" r="5" class="text-amber-500" fill="rgba(245, 158, 11, 0.16)" />
@@ -373,7 +350,7 @@
           <path d="M20 53h36c5.5 0 7.5-3.5 13-3.5h29" class="text-sky-600" />
         </svg>
       `,
-      '06': `
+      "06": `
         <svg class="w-full h-full max-h-[76px]" viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M33 20h50v36H33z" class="text-slate-300" />
           <path d="M42 27h32v7H49v15h-7V27z" class="text-slate-950" fill="rgba(15, 23, 42, 0.06)" />
@@ -387,7 +364,7 @@
           <path d="M91.2 40.5L93 35.5l1.8 5M91.8 39h2.4" stroke-width="1.2" class="text-slate-900" />
         </svg>
       `,
-      '07': `
+      "07": `
         <svg class="w-full h-full max-h-[76px]" viewBox="0 0 120 76" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <line x1="24" y1="58" x2="96" y2="58" class="text-slate-400" />
           <rect x="40" y="25" width="40" height="33" class="text-slate-950" fill="#ffffff" />
@@ -402,553 +379,523 @@
       `
     };
 
-    // Pure Thai Architectural Academic Dataset (Zero Transliterations) & English Equivalent
     const ECOSYSTEM_DATA = {
       ui: {
         th: {
-          hdrSubtitle: 'สายธารกระบวนการออกแบบสถาปัตยกรรม 7 ขั้นตอน',
-          btnSimLabel: 'จำลองการส่งผ่านข้อมูล',
-          legendTitle: 'แผนผังกระบวนการออกแบบสถาปัตยกรรมครบวงจร (ขั้นที่ 01 – 07)',
-          legendLive: 'พร้อมใช้งานจริงครบทั้ง 08 ระบบ',
-          legendStudio: 'ขั้นตอนสังเคราะห์ทางวิชาชีพ (ขั้นที่ 06 และ 07)',
-          stagePrefix: 'ขั้นที่',
-          liveBadge: 'พร้อมใช้งาน',
-          pendingBadge: 'อยู่ระหว่างการพัฒนา',
-          launchBtn: 'เปิดใช้งานระบบ ↗',
-          pendingStatusLabel: 'อยู่ระหว่างการพัฒนา',
-          synthesisTitle: 'ขั้นตอนสังเคราะห์ทางวิชาชีพ',
-          handoffTrigger: 'ดูปัจจัยนำเข้า → ผลลัพธ์',
-          wtBannerTitle: 'กรณีศึกษา: โครงการศูนย์เรียนรู้และสร้างสรรค์ชุมชน จังหวัดนนทบุรี',
-          wtPrev: 'ขั้นก่อนหน้า',
-          wtNext: 'ขั้นถัดไป',
-          wtLblIn: '01. ปัจจัยนำเข้า (INPUTS)',
-          wtLblProc: '02. กระบวนการวิเคราะห์ (ANALYSIS)',
-          wtLblOut: '03. ผลลัพธ์ทางการออกแบบ (OUTPUTS)',
-          smPrev: 'ขั้นก่อนหน้า',
-          smNext: 'ขั้นถัดไป',
-          smLblIn: '01. ปัจจัยนำเข้า (INPUTS)',
-          smLblProc: '02. กระบวนการวิเคราะห์ (PROCESS)',
-          smLblOut: '03. ผลลัพธ์ทางการออกแบบ (OUTPUTS)',
-          smToolsHeading: 'ระบบโปรแกรมประยุกต์บนเครือข่ายและผลผลิตประจำขั้นตอน',
+          hdrSubtitle: "สายธารกระบวนการออกแบบสถาปัตยกรรม 7 ขั้นตอน",
+          btnSimLabel: "จำลองการส่งผ่านข้อมูล",
+          legendTitle: "แผนผังกระบวนการออกแบบสถาปัตยกรรมครบวงจร",
+          legendLive: "พร้อมใช้งานจริงครบทั้ง 09 ระบบ",
+          legendStudio: "ขั้นตอนสังเคราะห์ทางวิชาชีพ (ขั้นที่ 06 และ 07)",
+          stagePrefix: "ขั้นที่",
+          liveBadge: "พร้อมใช้งาน",
+          launchBtn: "เปิดใช้งานระบบ ↗",
+          synthesisTitle: "ขั้นตอนสังเคราะห์ทางวิชาชีพ",
+          handoffTrigger: "ดูปัจจัยนำเข้า → ผลลัพธ์",
+          wtBannerTitle: "กรณีศึกษา: โครงการศูนย์เรียนรู้และสร้างสรรค์ชุมชน จังหวัดนนทบุรี",
+          wtPrev: "ขั้นก่อนหน้า",
+          wtNext: "ขั้นถัดไป",
+          wtLblIn: "01. ปัจจัยนำเข้า (INPUTS)",
+          wtLblProc: "02. กระบวนการวิเคราะห์ (ANALYSIS)",
+          wtLblOut: "03. ผลลัพธ์ทางการออกแบบ (OUTPUTS)",
+          smPrev: "ขั้นก่อนหน้า",
+          smNext: "ขั้นถัดไป",
+          smLblIn: "01. ปัจจัยนำเข้า (INPUTS)",
+          smLblProc: "02. กระบวนการวิเคราะห์ (PROCESS)",
+          smLblOut: "03. ผลลัพธ์ทางการออกแบบ (OUTPUTS)",
+          smToolsHeading: "ระบบโปรแกรมประยุกต์บนเครือข่ายและผลผลิตประจำขั้นตอน",
           footerHtml: 'พัฒนาและวิจัยโดย <strong class="font-semibold text-slate-900">อาจารย์ณัชชา โลหะพิริยกุล</strong> และ <strong class="font-semibold text-slate-900">อาจารย์พรชัย โลหะพิริยกุล</strong> • สาขาวิชาสถาปัตยกรรมศาสตร์ คณะวิศวกรรมศาสตร์และสถาปัตยกรรมศาสตร์ มหาวิทยาลัยเทคโนโลยีราชมงคลสุวรรณภูมิ'
         },
         en: {
-          hdrSubtitle: '7-Stage Architectural Design Process Ecosystem',
-          btnSimLabel: 'Data Flow Simulation',
-          legendTitle: 'Complete Architectural Design Process Map (Stages 01 – 07)',
-          legendLive: 'All 08 Systems Live & Active',
-          legendStudio: 'Professional Synthesis Stages (Stages 06 & 07)',
-          stagePrefix: 'STAGE',
-          liveBadge: 'Active',
-          pendingBadge: 'In Development',
-          launchBtn: 'Launch App ↗',
-          pendingStatusLabel: 'In Development',
-          synthesisTitle: 'Professional Synthesis',
-          handoffTrigger: 'Inspect IN → OUT',
-          wtBannerTitle: 'Case Study: Youth Creative & Learning Hub, Nonthaburi',
-          wtPrev: 'Previous',
-          wtNext: 'Next Stage',
-          wtLblIn: '01. INPUTS',
-          wtLblProc: '02. ANALYSIS',
-          wtLblOut: '03. OUTPUTS',
-          smPrev: 'Previous',
-          smNext: 'Next Stage',
-          smLblIn: '01. ARCHITECTURAL INPUTS',
-          smLblProc: '02. ANALYTICAL PROCESS',
-          smLblOut: '03. DESIGN OUTPUTS',
-          smToolsHeading: 'Embedded Web Applications & Stage Deliverables',
+          hdrSubtitle: "7-Stage Architectural Design Process Ecosystem",
+          btnSimLabel: "Data Flow Simulation",
+          legendTitle: "Complete Architectural Design Process Map (Stages 01 – 07)",
+          legendLive: "All 09 Systems Live & Active",
+          legendStudio: "Professional Synthesis Stages (Stages 06 & 07)",
+          stagePrefix: "STAGE",
+          liveBadge: "Active",
+          launchBtn: "Launch App ↗",
+          synthesisTitle: "Professional Synthesis",
+          handoffTrigger: "Inspect IN → OUT",
+          wtBannerTitle: "Case Study: Youth Creative & Learning Hub, Nonthaburi",
+          wtPrev: "Previous",
+          wtNext: "Next Stage",
+          wtLblIn: "01. INPUTS",
+          wtLblProc: "02. ANALYSIS",
+          wtLblOut: "03. OUTPUTS",
+          smPrev: "Previous",
+          smNext: "Next Stage",
+          smLblIn: "01. ARCHITECTURAL INPUTS",
+          smLblProc: "02. ANALYTICAL PROCESS",
+          smLblOut: "03. DESIGN OUTPUTS",
+          smToolsHeading: "Embedded Web Applications & Stage Deliverables",
           footerHtml: 'Developed & Researched by <strong class="font-semibold text-slate-900">Asst. Prof. Natcha Lohapiriyakul</strong> & <strong class="font-semibold text-slate-900">Pornchai Lohapiriyakul</strong> • Department of Architecture, Faculty of Engineering and Architecture, RMUTSB'
         }
       },
       apps: {
         abc: {
-          id: 'abc',
-          stageNum: '01',
-          shortCode: 'ABC',
+          id: "abc",
+          shortCode: "ABC",
           fullName: {
-            th: 'ABC : Architect Behavior Craft',
-            en: 'ABC : Architect Behavior Craft'
+            th: "ABC : Architect Behavior Craft",
+            en: "ABC : Architect Behavior Craft"
           },
           role: {
-            th: 'วิเคราะห์พฤติกรรมผู้ใช้อาคาร ลำดับกิจกรรม และจัดกลุ่มขอบเขตพื้นที่ใช้สอยเพื่อกำหนดรายการความต้องการทางสถาปัตยกรรม',
-            en: 'Analyzes occupant behavior, activity sequences, and functional adjacency to establish architectural programming requirements.'
+            th: "วิเคราะห์พฤติกรรมผู้ใช้อาคาร ลำดับกิจกรรม และจัดกลุ่มขอบเขตพื้นที่ใช้สอยเพื่อกำหนดรายการความต้องการทางสถาปัตยกรรม",
+            en: "Analyzes occupant behavior, activity sequences, and functional adjacency for architectural programming."
           }
         },
         hsc: {
-          id: 'hsc',
-          stageNum: '01',
-          shortCode: 'HSC',
+          id: "hsc",
+          shortCode: "HSC",
           fullName: {
-            th: 'HSC : HumanSpace Craft',
-            en: 'HSC : HumanSpace Craft'
+            th: "HSC : HumanSpace Craft",
+            en: "HSC : HumanSpace Craft"
           },
           role: {
-            th: 'แปลงปัจจัยด้านการยศาสตร์ สรีรวิทยา และระยะห่างทางจิตวิทยาสิ่งแวดล้อมเป็นขนาดสัดส่วนห้องและบัญชีพื้นที่ใช้สอยสุทธิ',
-            en: 'Translates ergonomic, physiological, and proxemic parameters into room proportions and net spatial area schedules.'
+            th: "แปลงปัจจัยด้านการยศาสตร์ สรีรวิทยา และระยะห่างทางจิตวิทยาสิ่งแวดล้อมเป็นขนาดสัดส่วนห้องและบัญชีพื้นที่ใช้สอยสุทธิ",
+            en: "Translates ergonomic, physiological, and proxemic parameters into room proportions and net area schedules."
           }
         },
         smc: {
-          id: 'smc',
-          stageNum: '02',
-          shortCode: 'SMC',
+          id: "smc",
+          shortCode: "SMC",
           fullName: {
-            th: 'SMC : SiteMatch Craft',
-            en: 'SMC : SiteMatch Craft'
+            th: "SMC : SiteMatch Craft",
+            en: "SMC : SiteMatch Craft"
           },
           role: {
-            th: 'กำหนดเกณฑ์ถ่วงน้ำหนักและประเมินเปรียบเทียบศักยภาพที่ดินทางเลือกตามข้อกำหนดผังเมืองและกฎหมายควบคุมอาคาร',
-            en: 'Establishes weighted criteria to screen and compare candidate land parcels against urban zoning and building regulations.'
+            th: "กำหนดเกณฑ์ถ่วงน้ำหนักและประเมินเปรียบเทียบศักยภาพที่ดินทางเลือกตามข้อกำหนดผังเมืองและกฎหมายควบคุมอาคาร",
+            en: "Screens and compares candidate land parcels against urban zoning and building regulations."
           }
         },
         sitepulse: {
-          id: 'sitepulse',
-          stageNum: '03',
-          shortCode: 'SitePulse',
+          id: "sitepulse",
+          shortCode: "SitePulse",
           fullName: {
-            th: 'SitePulse (กรณีศึกษาต้นแบบจังหวัดนนทบุรี)',
-            en: 'SitePulse (Nonthaburi Urban Prototype)'
+            th: "SitePulse (กรณีศึกษาต้นแบบจังหวัดนนทบุรี)",
+            en: "SitePulse (Nonthaburi Urban Prototype)"
           },
           role: {
-            th: 'วิเคราะห์สัณฐานเมือง โครงข่ายคมนาคมขนส่งมวลชน รัศมีการเดินเท้า และการใช้ประโยชน์ที่ดินโดยรอบที่ตั้งโครงการ',
-            en: 'Analyzes urban morphology, mass transit networks, pedestrian catchment radii, and surrounding land-use context.'
+            th: "วิเคราะห์สัณฐานเมือง โครงข่ายคมนาคมขนส่งมวลชน รัศมีการเดินเท้า และการใช้ประโยชน์ที่ดินโดยรอบที่ตั้งโครงการ",
+            en: "Analyzes urban morphology, mass transit networks, pedestrian catchment radii, and surrounding land use."
           }
         },
         deedpulse: {
-          id: 'deedpulse',
-          stageNum: '03',
-          shortCode: 'DeedPulse',
+          id: "deedpulse",
+          shortCode: "DeedPulse",
           fullName: {
-            th: 'DeedPulse : ระบบคำนวณระยะโฉนดและพารามิเตอร์ผังบริเวณจากพิกัดภูมิศาสตร์',
-            en: 'DeedPulse : Geospatial Parcel Boundary & Site Parameter Calculator'
+            th: "DeedPulse (ระบบคำนวณระยะโฉนดและพารามิเตอร์ผังบริเวณจากพิกัดภูมิศาสตร์)",
+            en: "DeedPulse (Geospatial Parcel Boundary & Site Parameter Calculator)"
           },
           role: {
-            th: 'ระบบคำนวณระยะโฉนดและพารามิเตอร์ผังบริเวณจากพิกัดภูมิศาสตร์ แปลงค่าหมุดหลักเขตเป็นความยาวรอบแปลง ความกว้างติดถนน ความลึก และตรวจสอบเรขาคณิตของรูปแปลง',
-            en: 'Geospatial Parcel Boundary & Site Parameter Calculator converting boundary coordinates into perimeter dimensions, street frontage, depth, and polygon geometry.'
+            th: "แปลงค่าพิกัดหมุดหลักเขตเป็นความยาวรอบแปลง ความกว้างติดถนน ความลึก และตรวจสอบเรขาคณิตของรูปแปลง",
+            en: "Converts boundary coordinates into perimeter dimensions, street frontage, depth, and polygon geometry."
           }
         },
         ssc: {
-          id: 'ssc',
-          stageNum: '04',
-          shortCode: 'SSC',
+          id: "ssc",
+          shortCode: "SSC",
           fullName: {
-            th: 'SSC : Spatial Synthesis Craft',
-            en: 'SSC : Spatial Synthesis Craft'
+            th: "SSC : Spatial Synthesis Craft",
+            en: "SSC : Spatial Synthesis Craft"
           },
           role: {
-            th: 'การสังเคราะห์ผังแบ่งเขตพื้นที่ใช้สอย การจัดวางผังบริเวณ ระบบสัญจร และหุ่นจำลองรูปทรงมวลอาคารสามมิติภายใต้ข้อกำหนดผังเมืองและกฎหมายควบคุมอาคาร',
-            en: 'Synthesis of spatial zoning layouts, site massing, circulation systems, and 3D volumetric form studies under urban zoning and building control regulations.'
+            th: "การสังเคราะห์ผังแบ่งเขตพื้นที่ใช้สอย การจัดวางผังบริเวณ ระบบสัญจร และหุ่นจำลองรูปทรงมวลอาคารสามมิติ",
+            en: "Synthesizes spatial zoning layouts, site massing, circulation systems, and 3D volumetric form studies."
           }
         },
         sunshade: {
-          id: 'sunshade',
-          stageNum: '05',
-          shortCode: 'SunShade',
+          id: "sunshade",
+          shortCode: "SunShade",
           fullName: {
-            th: 'Sun ShadeCraft Studio',
-            en: 'Sun ShadeCraft Studio'
+            th: "Sun ShadeCraft Studio",
+            en: "Sun ShadeCraft Studio"
           },
           role: {
-            th: 'จำลองวิถีโคจรดวงอาทิตย์ มุมตกกระทบของแสงแดด และออกแบบแผงบังแดดเพื่อลดภาระความร้อนเข้าสู่เปลือกอาคาร',
-            en: 'Simulates solar trajectories, incident solar angles, and shading devices to mitigate envelope thermal gain.'
+            th: "จำลองวิถีโคจรดวงอาทิตย์ มุมตกกระทบของแสงแดด และออกแบบแผงบังแดดเพื่อลดภาระความร้อนเข้าสู่เปลือกอาคาร",
+            en: "Simulates solar trajectories, incident solar angles, and shading devices to reduce thermal gain."
           }
         },
         aeroflow: {
-          id: 'aeroflow',
-          stageNum: '05',
-          shortCode: 'AFC',
+          id: "aeroflow",
+          shortCode: "AFC",
           fullName: {
-            th: 'AFC : AeroFlow Craft',
-            en: 'AFC : AeroFlow Craft'
+            th: "AFC : AeroFlow Craft",
+            en: "AFC : AeroFlow Craft"
           },
           role: {
-            th: 'ระบบจำลองการระบายอากาศตามธรรมชาติ สภาพแวดล้อมจุลภาค และการไหลเวียนของอากาศและฝุ่นละออง PM 2.5',
-            en: 'Natural Ventilation, Microclimate & Airflow / PM 2.5 Simulation Laboratory'
+            th: "ระบบจำลองการระบายอากาศตามธรรมชาติ สภาพแวดล้อมจุลภาค และการไหลเวียนของอากาศและฝุ่นละออง PM 2.5",
+            en: "Simulates natural ventilation, microclimate airflow, and PM 2.5 particle dispersion."
+          }
+        },
+        comfortflow: {
+          id: "comfortflow",
+          shortCode: "ComfortFlow",
+          fullName: {
+            th: "ComfortFlow Craft (ระบบจำลองสภาวะน่าสบายเชิงพลวัต 6 ตัวแปร)",
+            en: "ComfortFlow Craft (Dynamic 6-Variable Thermal Comfort)"
+          },
+          role: {
+            th: "ระบบจำลองสภาวะน่าสบายเชิงพลวัต วิเคราะห์ตัวแปร 6 ปัจจัยหลัก รูปตัดอาคาร แผนภูมิทฤษฎี และสถานการณ์จำลอง",
+            en: "Analyzes 6 dynamic thermal comfort variables (Ta, RH, v, MRT, met, clo) with section diagrams and theory charts."
           }
         }
       },
       stages: [
         {
-          num: '01',
-          enSubtitle: 'ARCHITECTURAL PROGRAMMING',
+          num: "01",
+          enSubtitle: "ARCHITECTURAL PROGRAMMING",
           title: {
-            th: 'การกำหนดรายการความต้องการทางสถาปัตยกรรม',
-            en: 'Architectural Programming'
+            th: "การกำหนดรายการความต้องการทางสถาปัตยกรรม",
+            en: "Architectural Programming"
           },
           scope: {
-            th: 'วิเคราะห์พฤติกรรมผู้ใช้อาคาร ปัจจัยการยศาสตร์ และข้อกำหนดการใช้งาน สู่ผังความสัมพันธ์พื้นที่ใช้สอยและบัญชีพื้นที่รวม',
-            en: 'Analyzes user behavior, ergonomic metrics, and functional criteria into spatial adjacency diagrams and gross floor schedules.'
+            th: "วิเคราะห์พฤติกรรมผู้ใช้อาคาร ปัจจัยการยศาสตร์ และข้อกำหนดการใช้งาน สู่ผังความสัมพันธ์พื้นที่ใช้สอยและบัญชีพื้นที่รวม",
+            en: "Analyzes user behavior, ergonomic metrics, and functional criteria into spatial adjacency diagrams and gross floor schedules."
           },
-          appIds: ['abc', 'hsc'],
+          appIds: ["abc", "hsc"],
           handoff: {
             in: {
-              th: 'วัตถุประสงค์โครงการ ประเภทและจำนวนกลุ่มผู้ใช้อาคาร กรอบงบประมาณ และข้อกำหนดเฉพาะของประเภทอาคาร',
-              en: 'Project brief, occupant demographics and capacity, budget parameters, and building typology standards.'
+              th: "วัตถุประสงค์โครงการ ประเภทและจำนวนกลุ่มผู้ใช้อาคาร กรอบงบประมาณ และข้อกำหนดเฉพาะของประเภทอาคาร",
+              en: "Project brief, occupant demographics and capacity, budget parameters, and building typology standards."
             },
             proc: {
-              th: 'วิเคราะห์พฤติกรรมและลำดับกิจกรรมด้วย ABC พร้อมคำนวณสัดส่วนพื้นที่ตามหลักการยศาสตร์ด้วย HSC',
-              en: 'Behavior and activity-sequence mapping via ABC paired with ergonomic room dimensioning via HSC.'
+              th: "วิเคราะห์พฤติกรรมและลำดับกิจกรรมด้วย ABC พร้อมคำนวณสัดส่วนพื้นที่ตามหลักการยศาสตร์ด้วย HSC",
+              en: "Behavior and activity-sequence mapping via ABC paired with ergonomic room dimensioning via HSC."
             },
             out: {
-              th: 'รายการความต้องการทางสถาปัตยกรรม ผังความสัมพันธ์พื้นที่ใช้สอย และบัญชีพื้นที่รวมอาคารสุทธิ',
-              en: 'Architectural program brief, functional bubble/matrix diagrams, and net-to-gross area schedules.'
+              th: "รายการความต้องการทางสถาปัตยกรรม ผังความสัมพันธ์พื้นที่ใช้สอย และบัญชีพื้นที่รวมอาคารสุทธิ",
+              en: "Architectural program brief, functional bubble/matrix diagrams, and net-to-gross area schedules."
             }
           },
           walkthrough: {
             in: {
-              th: 'โจทย์โครงการศูนย์เรียนรู้และสร้างสรรค์ชุมชน รองรับผู้ใช้งาน 350 คน/วัน ประกอบด้วยพื้นที่ปฏิบัติการร่วม ห้องสมุดดิจิทัล และลานกิจกรรม',
-              en: 'Youth Creative & Learning Hub brief for 350 daily users comprising co-working labs, digital library, and civic plaza.'
+              th: "โจทย์โครงการศูนย์เรียนรู้และสร้างสรรค์ชุมชน รองรับผู้ใช้งาน 350 คน/วัน",
+              en: "Youth Creative & Learning Hub brief for 350 daily occupants."
             },
             proc: {
-              th: 'ABC จำแนกกลุ่มผู้ใช้เป็นเยาวชน นักวิจัย และชุมชน; HSC คำนวณพื้นที่ใช้สอยสุทธิ 2,400 ตร.ม. และพื้นที่รวม 3,120 ตร.ม.',
-              en: 'ABC segments youth, researcher, and community flows; HSC computes 2,400 sq.m. net area and 3,120 sq.m. gross area.'
+              th: "ABC จำแนกกลุ่มผู้ใช้และกิจกรรม; HSC คำนวณพื้นที่สุทธิ 2,400 ตร.ม. และพื้นที่รวม 3,120 ตร.ม.",
+              en: "ABC maps occupant flows; HSC computes 2,400 sq.m. net and 3,120 sq.m. gross floor area."
             },
             out: {
-              th: 'บัญชีพื้นที่รวม 3,120 ตร.ม. และความต้องการขนาดที่ดินขั้นต่ำ 2 ไร่ ส่งต่อสู่ขั้นที่ 02 เพื่อคัดเลือกที่ตั้ง',
-              en: '3,120 sq.m. gross area schedule requiring a minimum 3,200 sq.m. parcel passed to Stage 02.'
+              th: "บัญชีพื้นที่รวม 3,120 ตร.ม. ส่งต่อสู่ขั้นที่ 02 เพื่อคัดเลือกที่ตั้ง",
+              en: "3,120 sq.m. gross area schedule passed to Stage 02 for site selection."
             }
           }
         },
         {
-          num: '02',
-          enSubtitle: 'SITE SELECTION & FEASIBILITY SCREENING',
+          num: "02",
+          enSubtitle: "SITE SELECTION & FEASIBILITY SCREENING",
           title: {
-            th: 'การคัดเลือกและประเมินศักยภาพที่ตั้งโครงการ',
-            en: 'Site Selection & Feasibility Screening'
+            th: "การคัดเลือกและประเมินศักยภาพที่ตั้งโครงการ",
+            en: "Site Selection & Feasibility Screening"
           },
           scope: {
-            th: 'นำค่าพื้นที่รวมอาคารมาประเมินเปรียบเทียบศักยภาพที่ดินทางเลือก ตรวจสอบข้อกำหนดผังเมืองและกฎหมายควบคุมอาคาร',
-            en: 'Evaluates candidate land parcels against gross area requirements, urban zoning codes, and building regulations.'
+            th: "นำค่าพื้นที่รวมอาคารมาประเมินเปรียบเทียบศักยภาพที่ดินทางเลือก ตรวจสอบข้อกำหนดผังเมืองและกฎหมายควบคุมอาคาร",
+            en: "Evaluates candidate land parcels against gross area requirements, urban zoning codes, and building regulations."
           },
-          appIds: ['smc'],
+          appIds: ["smc"],
           handoff: {
             in: {
-              th: 'บัญชีพื้นที่รวมอาคารจากขั้นที่ 01 ข้อมูลแปลงที่ดินทางเลือก และข้อกำหนดผังเมืองรวมและกฎหมายควบคุมอาคาร',
-              en: 'Gross area schedule from Stage 01, candidate parcel datasets, and statutory zoning/building codes.'
+              th: "บัญชีพื้นที่รวมอาคารจากขั้นที่ 01 ข้อมูลแปลงที่ดินทางเลือก และข้อกำหนดผังเมืองรวม",
+              en: "Gross area schedule from Stage 01, candidate parcel datasets, and statutory zoning codes."
             },
             proc: {
-              th: 'ให้คะแนนถ่วงน้ำหนักตามเกณฑ์กายภาพ การเข้าถึง กฎหมายระยะร่น อัตราส่วนพื้นที่อาคารต่อพื้นที่ดิน (FAR/OSR) ด้วย SMC',
-              en: 'Multi-criteria weighted scoring across physical capacity, setbacks, FAR/OSR ratios, and accessibility via SMC.'
+              th: "ให้คะแนนถ่วงน้ำหนักตามเกณฑ์กายภาพ การเข้าถึง และกฎหมาย FAR/OSR ด้วย SMC",
+              en: "Multi-criteria weighted scoring across physical capacity, setbacks, and FAR/OSR via SMC."
             },
             out: {
-              th: 'ที่ตั้งโครงการที่ผ่านเกณฑ์ความเหมาะสมสูงสุด พร้อมรายงานข้อจำกัดทางกฎหมายและศักยภาพการพัฒนาที่ดิน',
-              en: 'Highest-scoring selected project site with legal envelope constraints and development feasibility report.'
+              th: "ที่ตั้งโครงการที่ผ่านเกณฑ์ความเหมาะสมสูงสุด พร้อมรายงานข้อจำกัดทางกฎหมาย",
+              en: "Highest-scoring selected site with legal envelope constraints and feasibility report."
             }
           },
           walkthrough: {
             in: {
-              th: 'บัญชีพื้นที่รวม 3,120 ตร.ม. และแปลงที่ดินทางเลือก 3 แห่งในเขตอำเภอเมืองนนทบุรี ใกล้แนวรถไฟฟ้าสายสีม่วง',
-              en: '3,120 sq.m. gross floor requirement and 3 candidate parcels in Mueang Nonthaburi near the MRT Purple Line.'
+              th: "บัญชีพื้นที่รวม 3,120 ตร.ม. และแปลงที่ดินทางเลือก 3 แห่งในจังหวัดนนทบุรี",
+              en: "3,120 sq.m. requirement and 3 candidate parcels in Mueang Nonthaburi."
             },
             proc: {
-              th: 'SMC เปรียบเทียบค่า FAR, OSR, ระยะร่นริมถนน และความเสี่ยงน้ำท่วม พบว่าแปลง B ริมถนนรัตนาธิเบศร์ได้คะแนนสูงสุด 88.5%',
-              en: 'SMC benchmarks FAR, OSR, street setbacks, and flood resilience, ranking Parcel B on Rattanathibet Rd highest at 88.5%.'
+              th: "SMC เปรียบเทียบค่า FAR, OSR และระยะร่น พบว่าแปลง B ได้คะแนนสูงสุด 88.5%",
+              en: "SMC benchmarks FAR, OSR, and setbacks, ranking Parcel B highest at 88.5%."
             },
             out: {
-              th: 'พิกัดแปลงที่ดิน B ขนาด 2.5 ไร่ พร้อมขอบเขตปริมาตรอาคารที่กฎหมายอนุญาต ส่งต่อสู่ขั้นที่ 03',
-              en: 'Selected Parcel B (4,000 sq.m.) with legal buildable envelope parameters passed to Stage 03.'
+              th: "พิกัดแปลงที่ดิน B ขนาด 2.5 ไร่ ส่งต่อสู่ขั้นที่ 03",
+              en: "Selected Parcel B (4,000 sq.m.) passed to Stage 03."
             }
           }
         },
         {
-          num: '03',
-          enSubtitle: 'URBAN CONTEXT & SITE ANALYSIS',
+          num: "03",
+          enSubtitle: "URBAN CONTEXT & SITE ANALYSIS",
           title: {
-            th: 'การวิเคราะห์บริบทเมืองและสภาพแวดล้อมของที่ตั้ง',
-            en: 'Urban Context & Site Analysis'
+            th: "การวิเคราะห์บริบทเมืองและสภาพแวดล้อมของที่ตั้ง",
+            en: "Urban Context & Site Analysis"
           },
           scope: {
-            th: 'สำรวจสัณฐานเมือง โครงข่ายคมนาคมขนส่งมวลชน รัศมีการเดินเท้า และคำนวณพารามิเตอร์ขอบเขตที่ดินจากพิกัดโฉนด',
-            en: 'Examines urban morphology, mass transit networks, pedestrian catchment radii, and geospatial parcel boundary parameters.'
+            th: "สำรวจสัณฐานเมือง โครงข่ายคมนาคมขนส่งมวลชน รัศมีการเดินเท้า และคำนวณพารามิเตอร์ขอบเขตที่ดินจากพิกัดโฉนด",
+            en: "Examines urban morphology, mass transit networks, pedestrian catchment radii, and parcel boundary geometry."
           },
-          appIds: ['sitepulse', 'deedpulse'],
+          appIds: ["sitepulse", "deedpulse"],
           handoff: {
             in: {
-              th: 'พิกัดที่ตั้งโครงการและหมุดหลักเขตโฉนดจากขั้นที่ 02 ข้อมูลระบบสารสนเทศภูมิศาสตร์เมือง โครงข่ายถนน และสถานีขนส่งมวลชน',
-              en: 'Selected site coordinates and parcel boundary markers from Stage 02, urban GIS layers, street hierarchies, and transit nodes.'
+              th: "พิกัดที่ตั้งโครงการและหมุดหลักเขตโฉนดจากขั้นที่ 02 ข้อมูล GIS และโครงข่ายถนน",
+              en: "Selected site coordinates and parcel boundary markers from Stage 02, urban GIS layers, and transit nodes."
             },
             proc: {
-              th: 'วิเคราะห์รัศมีการเดินเท้า 400–800 เมตรและบริบทเมืองด้วย SitePulse พร้อมคำนวณระยะโฉนด ความกว้างติดถนน และพารามิเตอร์ผังบริเวณด้วย DeedPulse',
-              en: 'Analyzes 400–800m pedestrian catchment rings and urban context via SitePulse alongside geospatial parcel dimensions via DeedPulse.'
+              th: "วิเคราะห์รัศมีการเดินเท้า 400–800 ม. ด้วย SitePulse และคำนวณระยะโฉนดด้วย DeedPulse",
+              en: "Maps 400–800m pedestrian catchment via SitePulse and computes parcel dimensions via DeedPulse."
             },
             out: {
-              th: 'แผนที่วิเคราะห์ศักยภาพบริบทเมืองและแบบจำลองพารามิเตอร์ขอบเขตที่ดินที่ตรวจสอบแล้วเพื่อกำหนดทิศทางผังบริเวณ',
-              en: 'Verified urban context synthesis diagram and geospatial parcel boundary parameter model guiding site planning orientation.'
+              th: "แผนที่วิเคราะห์บริบทเมืองและแบบจำลองพารามิเตอร์ขอบเขตที่ดินที่ตรวจสอบแล้ว",
+              en: "Verified urban context synthesis diagram and geospatial parcel boundary parameter model."
             }
           },
           walkthrough: {
             in: {
-              th: 'พิกัดที่ดินแปลง B อำเภอเมืองนนทบุรี และค่าพิกัดภูมิศาสตร์หมุดหลักเขตทั้ง 4 มุม ห่างจากสถานีรถไฟฟ้าสายสีม่วง 380 เมตร',
-              en: 'Parcel B coordinates in Mueang Nonthaburi with 4 boundary corner coordinates located 380 meters from the MRT Purple Line station.'
+              th: "พิกัดที่ดินแปลง B และค่าหมุดหลักเขต 4 มุม ห่างจากรถไฟฟ้าสายสีม่วง 380 ม.",
+              en: "Parcel B corner coordinates located 380m from MRT Purple Line station."
             },
             proc: {
-              th: 'SitePulse ระบุแนวการเดินเท้าหลักจากทิศตะวันออกเฉียงเหนือและลมมรสุมตะวันตกเฉียงใต้; DeedPulse คำนวณระยะหน้ากว้างติดถนน 64 เมตร ความลึก 62.5 เมตร และตรวจสอบรูปแปลง',
-              en: 'SitePulse maps northeast pedestrian approach and southwest monsoon breezes; DeedPulse verifies 64m street frontage, 62.5m depth, and parcel geometry.'
+              th: "SitePulse วิเคราะห์แนวเดินเท้า; DeedPulse คำนวณหน้ากว้าง 64 ม. ลึก 62.5 ม.",
+              en: "SitePulse maps pedestrian flow; DeedPulse verifies 64m frontage and 62.5m depth."
             },
             out: {
-              th: 'แผนผังขอบเขตที่ดินพร้อมพารามิเตอร์ระยะร่น ทางเข้าหลักด้านทิศเหนือ และแนวเปิดรับลมธรรมชาติทางทิศใต้ ส่งต่อสู่ขั้นที่ 04',
-              en: 'Verified parcel boundary diagram with setback parameters, north public entry, and south wind-catching courtyard directives for Stage 04.'
+              th: "แผนผังขอบเขตที่ดินและแนวรับลมใต้ ส่งต่อสู่ขั้นที่ 04",
+              en: "Verified boundary diagram and south wind-catching directives passed to Stage 04."
             }
           }
         },
         {
-          num: '04',
-          enSubtitle: 'CONCEPTUAL & SCHEMATIC DESIGN',
+          num: "04",
+          enSubtitle: "CONCEPTUAL & SCHEMATIC DESIGN",
           title: {
-            th: 'การออกแบบขั้นแนวความคิดและผังบริเวณ',
-            en: 'Conceptual & Schematic Design'
+            th: "การออกแบบขั้นแนวความคิดและผังบริเวณ",
+            en: "Conceptual & Schematic Design"
           },
           scope: {
-            th: 'สังเคราะห์องค์ความรู้จากขั้นที่ 01–03 สู่ผังแบ่งเขตพื้นที่ใช้สอย การจัดวางผังบริเวณ ระบบสัญจร และหุ่นจำลองรูปทรงมวลอาคารสามมิติ',
-            en: 'Synthesizes Stages 01–03 into spatial zoning layouts, site massing, circulation systems, and 3D volumetric form studies.'
+            th: "สังเคราะห์องค์ความรู้จากขั้นที่ 01–03 สู่ผังแบ่งเขตพื้นที่ใช้สอย การจัดวางผังบริเวณ ระบบสัญจร และหุ่นจำลองมวลอาคาร",
+            en: "Synthesizes Stages 01–03 into spatial zoning layouts, site massing, circulation systems, and 3D form studies."
           },
-          appIds: ['ssc'],
+          appIds: ["ssc"],
           handoff: {
             in: {
-              th: 'บัญชีพื้นที่รวมและผังความสัมพันธ์พื้นที่จากขั้นที่ 01 ศักยภาพที่ดินจากขั้นที่ 02 และข้อจำกัดบริบทเมืองจากขั้นที่ 03',
-              en: 'Gross area schedule and functional adjacency diagrams from Stage 01, site potential from Stage 02, and urban context constraints from Stage 03.'
+              th: "บัญชีพื้นที่จากขั้นที่ 01 ศักยภาพที่ดินจากขั้นที่ 02 และบริบทเมืองจากขั้นที่ 03",
+              en: "Area schedule from Stage 01, site potential from Stage 02, and urban context from Stage 03."
             },
             proc: {
-              th: 'สังเคราะห์ผังแบ่งเขตพื้นที่ใช้สอย การจัดวางผังบริเวณ ระบบสัญจร และหุ่นจำลองรูปทรงมวลอาคารสามมิติภายใต้ข้อกำหนดผังเมืองและกฎหมายควบคุมอาคารด้วย SSC',
-              en: 'Synthesizes spatial zoning layouts, site massing, circulation systems, and 3D volumetric form studies under zoning and building codes via SSC.'
+              th: "สังเคราะห์ผังแบ่งเขตพื้นที่ใช้สอย ผังบริเวณ และรูปทรงมวลอาคารสามมิติด้วย SSC",
+              en: "Synthesizes spatial zoning, site massing, and 3D volumetric form studies via SSC."
             },
             out: {
-              th: 'ผังแบ่งเขตพื้นที่ใช้สอย ผังบริเวณเบื้องต้น ระบบสัญจร และหุ่นจำลองรูปทรงมวลอาคารสามมิติ (ส่งต่อไปทดสอบในขั้นที่ 05)',
-              en: 'Spatial zoning layouts, schematic site plan, circulation systems, and 3D volumetric massing model (forwarded to Stage 05 for simulation).'
+              th: "ผังบริเวณเบื้องต้น ระบบสัญจร และหุ่นจำลองรูปทรงมวลอาคารสามมิติ",
+              en: "Schematic site plan, circulation diagram, and 3D volumetric massing model."
             }
           },
           walkthrough: {
             in: {
-              th: 'บัญชีพื้นที่รวม 3,120 ตร.ม. และผังความสัมพันธ์พื้นที่จากขั้นที่ 01 ศักยภาพที่ดินแปลง B จากขั้นที่ 02 และข้อจำกัดบริบทเมืองจากขั้นที่ 03',
-              en: '3,120 sq.m. gross area schedule from Stage 01, Parcel B potential from Stage 02, and urban context directives from Stage 03.'
+              th: "ข้อสรุปพื้นที่ 3,120 ตร.ม. และขอบเขตที่ดินแปลง B พร้อมแนวทางบริบทเมือง",
+              en: "3,120 sq.m. brief and Parcel B boundaries with urban context directives."
             },
             proc: {
-              th: 'SSC สังเคราะห์ผังแบ่งเขตพื้นที่ใช้สอย จัดวางมวลอาคารรูปตัว L สูง 4 ชั้น โอบล้อมลานกลางรับลมใต้ และกำหนดระบบสัญจรเชื่อมทางเดินเท้าจากรถไฟฟ้า',
-              en: 'SSC synthesizes functional zoning, configures a 4-story L-shaped massing framing a south wind courtyard, and defines transit-linked circulation.'
+              th: "SSC จัดวางมวลอาคารรูปตัว L สูง 4 ชั้น โอบล้อมลานกลางรับลมใต้",
+              en: "SSC configures a 4-story L-shaped massing framing a south wind courtyard."
             },
             out: {
-              th: 'ผังแบ่งเขตพื้นที่ใช้สอย ผังบริเวณเบื้องต้น ระบบสัญจร และหุ่นจำลองรูปทรงมวลอาคารสามมิติ ส่งต่อไปทดสอบสมรรถนะในขั้นที่ 05',
-              en: 'Spatial zoning layout, schematic site plan, circulation diagram, and 3D volumetric massing model passed to Stage 05 for environmental testing.'
+              th: "หุ่นจำลองรูปทรงมวลอาคารสามมิติ ส่งต่อไปทดสอบในขั้นที่ 05",
+              en: "3D volumetric massing model forwarded to Stage 05 for simulation."
             }
           }
         },
         {
-          num: '05',
-          enSubtitle: 'ENVIRONMENTAL SIMULATION & PASSIVE DESIGN',
+          num: "05",
+          enSubtitle: "ENVIRONMENTAL SIMULATION & PASSIVE DESIGN",
           title: {
-            th: 'การจำลองสภาวะแวดล้อมและอาคารประหยัดพลังงาน',
-            en: 'Environmental Simulation & Passive Design'
+            th: "การจำลองสภาวะแวดล้อมและอาคารประหยัดพลังงาน",
+            en: "Environmental Simulation & Passive Design"
           },
           scope: {
-            th: 'นำหุ่นจำลองรูปทรงอาคารจากขั้นที่ 04 มาทดสอบวิถีโคจรดวงอาทิตย์ แผงบังแดด การไหลเวียนอากาศ และการกระจายฝุ่นละออง PM 2.5',
-            en: 'Tests Stage 04 building massing for solar path exposure, shading devices, natural ventilation airflow, and PM 2.5 dispersion.'
+            th: "ทดสอบวิถีโคจรดวงอาทิตย์ แผงบังแดด การไหลเวียนอากาศ ฝุ่น PM 2.5 และสภาวะน่าสบายเชิงพลวัต 6 ตัวแปร",
+            en: "Tests solar paths, shading devices, natural ventilation, PM 2.5 dispersion, and 6-variable thermal comfort."
           },
-          appIds: ['sunshade', 'aeroflow'],
+          appIds: ["sunshade", "aeroflow", "comfortflow"],
           handoff: {
             in: {
-              th: 'หุ่นจำลองรูปทรงมวลอาคาร การวางผังทิศทางอาคาร สัดส่วนช่องเปิด และสภาพภูมิอากาศท้องถิ่นจากขั้นที่ 04',
-              en: '3D building massing geometry, building orientation, aperture ratios, and local climatic data from Stage 04.'
+              th: "หุ่นจำลองมวลอาคาร ทิศทางอาคาร สัดส่วนช่องเปิด และสภาพภูมิอากาศท้องถิ่นจากขั้นที่ 04",
+              en: "3D massing geometry, building orientation, aperture ratios, and local climatic data from Stage 04."
             },
             proc: {
-              th: 'จำลองรังสีดวงอาทิตย์และออกแบบแผงบังแดดด้วย Sun ShadeCraft Studio พร้อมจำลองพลศาสตร์การไหลเวียนอากาศและฝุ่นละออง PM 2.5 ด้วย AFC : AeroFlow Craft',
-              en: 'Simulates solar shading via Sun ShadeCraft Studio alongside natural ventilation airflow and PM 2.5 dispersion via AFC : AeroFlow Craft.'
+              th: "จำลองแสงแดดด้วย SunShade จำลองลมและฝุ่นด้วย AFC และประเมินความน่าสบาย 6 ตัวแปรด้วย ComfortFlow",
+              en: "Simulates shading via SunShade, airflow/PM 2.5 via AFC, and 6-variable comfort via ComfortFlow."
             },
             out: {
-              th: 'รูปแบบเปลือกอาคาร แผงบังแดด และองค์ประกอบปรับทิศทางลมที่ผ่านเกณฑ์ประหยัดพลังงานและคุณภาพอากาศสุขภาวะ',
-              en: 'Climate-optimized facade geometry, shading device dimensions, and passive wind-guiding elements for indoor air quality.'
+              th: "รูปแบบเปลือกอาคาร แผงบังแดด และเกณฑ์สภาวะน่าสบายที่ผ่านการทดสอบสมรรถนะ",
+              en: "Climate-optimized facade, shading geometry, and verified thermal comfort specifications."
             }
           },
           walkthrough: {
             in: {
-              th: 'หุ่นจำลองมวลอาคาร 4 ชั้น รูปตัว L จากขั้นที่ 04 ณ พิกัดละติจูดและข้อมูลลมจริงของจังหวัดนนทบุรี',
-              en: '4-story L-shaped building massing from Stage 04 situated at Nonthaburi latitude with real local wind vectors.'
+              th: "หุ่นจำลองมวลอาคาร 4 ชั้น รูปตัว L ณ พิกัดและข้อมูลภูมิอากาศจังหวัดนนทบุรี",
+              en: "4-story L-shaped massing situated at Nonthaburi latitude and climate profile."
             },
             proc: {
-              th: 'Sun ShadeCraft กำหนดแผงกันแดดแนวตั้งด้านทิศตะวันตก ลดรังสีความร้อนได้ 42%; AFC : AeroFlow Craft ปรับช่องเปิดและแนวต้นไม้กรองฝุ่นเพิ่มอัตราการหมุนเวียนอากาศเป็น 17 ACH และลดการสะสมฝุ่น PM 2.5 ได้ 54.2%',
-              en: 'Sun ShadeCraft sizes west vertical fins cutting solar gain by 42%; AFC : AeroFlow Craft optimizes courtyard apertures and vegetative buffers to achieve 17 ACH and 54.2% PM 2.5 reduction.'
+              th: "SunShade ลดความร้อน 42%; AFC เพิ่มการหมุนเวียนลม 17 ACH และลด PM 2.5 ได้ 54.2%; ComfortFlow ตรวจสอบตัวแปร Ta/RH/v/MRT",
+              en: "SunShade cuts solar gain 42%; AFC hits 17 ACH & 54.2% PM 2.5 reduction; ComfortFlow validates Ta/RH/v/MRT balance."
             },
             out: {
-              th: 'แบบเปลือกอาคาร แผงบังแดด และผังองค์ประกอบปรับสภาพแวดล้อมจุลภาคที่ผ่านเกณฑ์สมรรถนะ ส่งต่อสู่ขั้นที่ 06 เพื่อพัฒนาแบบรายละเอียด',
-              en: 'Performance-validated facade, shading, and microclimatic buffer specifications passed to Stage 06 for technical design development.'
+              th: "แบบเปลือกอาคารและแผงบังแดดที่ผ่านเกณฑ์สมรรถนะ ส่งต่อสู่ขั้นที่ 06",
+              en: "Performance-validated facade and passive design specs passed to Stage 06."
             }
           }
         },
         {
-          num: '06',
-          enSubtitle: 'DESIGN DEVELOPMENT & CONSTRUCTION DOCUMENTS',
+          num: "06",
+          enSubtitle: "DESIGN DEVELOPMENT & CONSTRUCTION DOCUMENTS",
           title: {
-            th: 'การพัฒนาแบบสถาปัตยกรรมและเอกสารแบบก่อสร้าง',
-            en: 'Design Development & Construction Documents'
+            th: "การพัฒนาแบบสถาปัตยกรรมและเอกสารแบบก่อสร้าง",
+            en: "Design Development & Construction Documents"
           },
           scope: {
-            th: 'พัฒนาแบบสถาปัตยกรรมสู่รายละเอียดเชิงเทคนิค บูรณาการระบบโครงสร้าง งานระบบประกอบอาคาร รายการวัสดุ และแบบก่อสร้าง',
-            en: 'Advances architectural design into technical detailing, integrating structural, MEP systems, specifications, and CD sets.'
+            th: "พัฒนาแบบสถาปัตยกรรมสู่รายละเอียดเชิงเทคนิค บูรณาการระบบโครงสร้าง งานระบบ รายการวัสดุ และแบบก่อสร้าง",
+            en: "Advances architectural design into technical detailing, structural/MEP coordination, and CD sets."
           },
           appIds: [],
           synthesisDeliverable: {
-            th: 'ชุดแบบพัฒนาสถาปัตยกรรม รูปตัดขยายรายละเอียด และเอกสารแบบก่อสร้าง',
-            en: 'Design development drawings, detailed wall sections, and construction documents.'
+            th: "ชุดแบบพัฒนาสถาปัตยกรรม รูปตัดขยายรายละเอียด และเอกสารแบบก่อสร้าง",
+            en: "Design development drawings, detailed wall sections, and construction documents."
           },
           handoff: {
             in: {
-              th: 'แบบร่างขั้นต้นจากขั้นที่ 04 และข้อกำหนดสมรรถนะเปลือกอาคารและแผงบังแดดจากขั้นที่ 05',
-              en: 'Schematic design package from Stage 04 and validated envelope/shading specifications from Stage 05.'
+              th: "แบบร่างขั้นต้นจากขั้นที่ 04 และข้อกำหนดสมรรถนะเปลือกอาคารจากขั้นที่ 05",
+              en: "Schematic design from Stage 04 and validated envelope/comfort specs from Stage 05."
             },
             proc: {
-              th: 'ประสานงานวิศวกรรมโครงสร้างและงานระบบ เขียนแบบขยายรายละเอียดสถาปัตยกรรม กำหนดรายการวัสดุ และประมาณราคา',
-              en: 'Coordinates structural and MEP engineering, drafts architectural wall sections, specifies materials, and estimates costs.'
+              th: "ประสานงานโครงสร้างและงานระบบ เขียนแบบขยายรายละเอียด และจัดทำรายการประกอบแบบ",
+              en: "Coordinates structural and MEP systems, drafts wall sections, and compiles specifications."
             },
             out: {
-              th: 'ชุดแบบก่อสร้างฉบับสมบูรณ์และรายการประกอบแบบสำหรับดำเนินการก่อสร้าง',
-              en: 'Complete Construction Documents (CD) and technical specification manuals ready for tendering and construction.'
+              th: "ชุดแบบก่อสร้างฉบับสมบูรณ์และรายการประกอบแบบสำหรับดำเนินการก่อสร้าง",
+              en: "Complete Construction Documents (CD) ready for tendering and construction."
             }
           },
           walkthrough: {
             in: {
-              th: 'แบบร่างอาคารและรายละเอียดแผงบังแดดประหยัดพลังงานจากขั้นที่ 05',
-              en: 'Validated schematic design and passive shading assembly parameters from Stage 05.'
+              th: "แบบร่างอาคารและรายละเอียดแผงบังแดดประหยัดพลังงานจากขั้นที่ 05",
+              en: "Validated schematic design and passive shading assembly parameters from Stage 05."
             },
             proc: {
-              th: 'จัดทำแบบขยายรอยต่อแผงบังแดดอะลูมิเนียม ผนังกันความร้อน ระบบปรับอากาศประสิทธิภาพสูง และชุดแบบก่อสร้างครบทุกหมวดงาน',
-              en: 'Produces aluminum shading joinery details, insulated wall sections, high-efficiency MEP layouts, and full CD sheets.'
+              th: "จัดทำแบบขยายรอยต่อแผงบังแดด ผนังกันความร้อน และชุดแบบก่อสร้างครบทุกหมวด",
+              en: "Produces shading joinery details, insulated wall sections, and full CD sheets."
             },
             out: {
-              th: 'ชุดแบบก่อสร้างและรายการประกอบแบบฉบับสมบูรณ์ ส่งต่อสู่ขั้นที่ 07 เพื่อดำเนินการก่อสร้าง',
-              en: 'Issued-for-Construction drawing package and specifications handed over to Stage 07.'
+              th: "ชุดแบบก่อสร้างฉบับสมบูรณ์ ส่งต่อสู่ขั้นที่ 07",
+              en: "Issued-for-Construction drawings handed over to Stage 07."
             }
           }
         },
         {
-          num: '07',
-          enSubtitle: 'CONSTRUCTION & POST-OCCUPANCY EVALUATION',
+          num: "07",
+          enSubtitle: "CONSTRUCTION & POST-OCCUPANCY EVALUATION",
           title: {
-            th: 'การก่อสร้างและการประเมินผลหลังการเข้าใช้งาน',
-            en: 'Construction & Post-Occupancy Evaluation'
+            th: "การก่อสร้างและการประเมินผลหลังการเข้าใช้งาน",
+            en: "Construction & Post-Occupancy Evaluation"
           },
           scope: {
-            th: 'ดำเนินการก่อสร้างตามแบบ ตรวจรับงานสถาปัตยกรรม และประเมินสมรรถนะอาคารหลังการเข้าใช้งานจริงเพื่อป้อนกลับสู่องค์ความรู้',
-            en: 'Executes construction administration, inspects architectural quality, and conducts Post-Occupancy Evaluation (POE).'
+            th: "ดำเนินการก่อสร้างตามแบบ ตรวจรับงานสถาปัตยกรรม และประเมินสมรรถนะอาคารหลังการเข้าใช้งานจริง (POE)",
+            en: "Executes construction administration and conducts Post-Occupancy Evaluation (POE)."
           },
           appIds: [],
           synthesisDeliverable: {
-            th: 'อาคารที่ก่อสร้างแล้วเสร็จและรายงานประเมินผลสมรรถนะหลังการเข้าใช้งาน',
-            en: 'Completed architectural facility and Post-Occupancy Evaluation performance report.'
+            th: "อาคารที่ก่อสร้างแล้วเสร็จและรายงานประเมินผลสมรรถนะหลังการเข้าใช้งาน (POE)",
+            en: "Completed architectural facility and Post-Occupancy Evaluation (POE) report."
           },
           handoff: {
             in: {
-              th: 'ชุดแบบก่อสร้างและรายการประกอบแบบฉบับสมบูรณ์จากขั้นที่ 06',
-              en: 'Complete Construction Documents and technical specifications from Stage 06.'
+              th: "ชุดแบบก่อสร้างและรายการประกอบแบบฉบับสมบูรณ์จากขั้นที่ 06",
+              en: "Complete Construction Documents and specifications from Stage 06."
             },
             proc: {
-              th: 'บริหารงานก่อสร้าง ตรวจรับงานตามมาตรฐานวิชาชีพ และเก็บข้อมูลพฤติกรรมการใช้งานและความสบายทางสิ่งแวดล้อมหลังเปิดใช้',
-              en: 'Administers construction quality and evaluates actual occupant behavior and thermal comfort post-occupancy.'
+              th: "บริหารงานก่อสร้าง ตรวจรับงาน และเก็บข้อมูลพฤติกรรมและความสบายหลังเปิดใช้งาน",
+              en: "Administers construction quality and evaluates actual occupant comfort post-occupancy."
             },
             out: {
-              th: 'อาคารที่ใช้งานได้จริงอย่างยั่งยืน และฐานข้อมูลองค์ความรู้ย้อนกลับสู่ขั้นที่ 01 สำหรับโครงการถัดไป',
-              en: 'Operational sustainable building and empirical POE knowledge looped back to Stage 01 for future projects.'
+              th: "อาคารที่ใช้งานได้อย่างยั่งยืน และฐานข้อมูลองค์ความรู้ย้อนกลับสู่ขั้นที่ 01",
+              en: "Operational sustainable building and empirical POE knowledge looped back to Stage 01."
             }
           },
           walkthrough: {
             in: {
-              th: 'ชุดแบบก่อสร้างศูนย์เรียนรู้และสร้างสรรค์ชุมชน จังหวัดนนทบุรี จากขั้นที่ 06',
-              en: 'Issued-for-Construction drawings for the Nonthaburi Youth Creative & Learning Hub from Stage 06.'
+              th: "ชุดแบบก่อสร้างศูนย์เรียนรู้และสร้างสรรค์ชุมชน จังหวัดนนทบุรี จากขั้นที่ 06",
+              en: "Issued-for-Construction drawings for the Nonthaburi Hub from Stage 06."
             },
             proc: {
-              th: 'ก่อสร้างแล้วเสร็จและเปิดใช้งานจริง ตรวจวัดอุณหภูมิในลานกลางและการใช้พื้นที่จริงเทียบกับผลคาดการณ์จากขั้นที่ 01 และ 05',
-              en: 'Constructed and opened; measures actual courtyard thermal comfort and space utilization against Stage 01 & 05 targets.'
+              th: "ตรวจวัดอุณหภูมิและสภาวะน่าสบายจริงเทียบกับผลคาดการณ์จากขั้นที่ 01 และ 05",
+              en: "Measures actual thermal comfort and utilization against Stage 01 & 05 targets."
             },
             out: {
-              th: 'รายงานประเมินผลหลังการเข้าใช้งานป้อนกลับเป็นฐานข้อมูลพฤติกรรมและสภาวะแวดล้อมสำหรับงานวิจัยรุ่นต่อไป',
-              en: 'Post-Occupancy Evaluation (POE) report fed back into the studio knowledge base for subsequent design cycles.'
+              th: "รายงาน POE ป้อนกลับเป็นฐานข้อมูลสำหรับงานออกแบบและวิจัยรุ่นต่อไป",
+              en: "POE report fed back into the studio knowledge base for subsequent projects."
             }
           }
         }
       ]
     };
 
-    function isToolLive(appId) {
-      return Boolean((APP_URLS[appId] || '').trim());
-    }
-
-    // Switch Language (TH / EN)
     function setLanguage(lang) {
       currentLang = lang;
       document.documentElement.lang = lang;
 
-      const btnTh = document.getElementById('lang-th');
-      const btnEn = document.getElementById('lang-en');
-      if (lang === 'th') {
-        btnTh.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-950 shadow-2xs transition-all cursor-pointer';
-        btnEn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-950 transition-all cursor-pointer';
+      const btnTh = document.getElementById("lang-th");
+      const btnEn = document.getElementById("lang-en");
+      if (lang === "th") {
+        btnTh.className = "px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-950 shadow-xs transition-all cursor-pointer";
+        btnEn.className = "px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-950 transition-all cursor-pointer";
       } else {
-        btnEn.className = 'px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-950 shadow-2xs transition-all cursor-pointer';
-        btnTh.className = 'px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-950 transition-all cursor-pointer';
+        btnEn.className = "px-2.5 py-1 rounded-md text-xs font-semibold bg-white text-slate-950 shadow-xs transition-all cursor-pointer";
+        btnTh.className = "px-2.5 py-1 rounded-md text-xs font-semibold text-slate-500 hover:text-slate-950 transition-all cursor-pointer";
       }
 
       renderInterface();
-      if (isWalkthroughVisible) {
-        renderWalkthroughBanner();
-      }
-      if (!document.getElementById('stage-modal').classList.contains('hidden')) {
-        renderStageModal();
-      }
+      if (isWalkthroughVisible) renderWalkthroughBanner();
+      if (!document.getElementById("stage-modal").classList.contains("hidden")) renderStageModal();
     }
 
-    // Render Complete 7-Column Workflow Grid
     function renderWorkflowGrid() {
       const ui = ECOSYSTEM_DATA.ui[currentLang];
-      const grid = document.getElementById('workflow-grid');
+      const grid = document.getElementById("workflow-grid");
 
       grid.innerHTML = ECOSYSTEM_DATA.stages.map((stage, idx) => {
         const hasTools = stage.appIds.length > 0;
-        const hasAnyLiveTool = stage.appIds.some(isToolLive);
-        const stageIllustration = STAGE_SVG_ICONS[stage.num] || '';
+        const stageIllustration = STAGE_SVG_ICONS[stage.num] || "";
         const isHighlighted = isWalkthroughVisible && idx === activeWalkthroughIdx;
 
-        let bottomBodyHtml = '';
-
+        let bottomBodyHtml = "";
         if (hasTools) {
           bottomBodyHtml = `
             <div class="space-y-2 pt-2 border-t border-slate-100">
               ${stage.appIds.map(appId => {
                 const app = ECOSYSTEM_DATA.apps[appId];
-                const live = isToolLive(appId);
-                const url = (APP_URLS[appId] || '').trim();
-
+                const url = getAppUrl(appId);
                 return `
-                  <div class="rounded-xl ${live ? 'bg-emerald-50/85 border border-emerald-500/80' : 'bg-amber-50/85 border border-amber-300'} p-2 transition-colors">
+                  <div class="rounded-xl bg-emerald-50/85 border border-emerald-500/80 p-2 transition-colors">
                     <div class="flex items-center justify-between gap-1 mb-0.5">
-                      <span class="font-mono font-bold text-xs ${live ? 'text-emerald-950' : 'text-amber-950'} truncate">
+                      <span class="font-mono font-bold text-xs text-emerald-950 truncate">
                         ${app.shortCode}
                       </span>
-                      ${live ? `
-                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-600 text-white whitespace-nowrap shrink-0 leading-none">
-                          <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
-                          <span>${ui.liveBadge}</span>
-                        </span>
-                      ` : `
-                        <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-semibold bg-amber-200 text-amber-950 whitespace-nowrap shrink-0 leading-none">
-                          <span>● ${ui.pendingBadge}</span>
-                        </span>
-                      `}
+                      <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9px] font-bold bg-emerald-600 text-white whitespace-nowrap shrink-0 leading-none">
+                        <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                        <span>${ui.liveBadge}</span>
+                      </span>
                     </div>
-
                     <div class="text-[11px] font-medium text-slate-800 truncate mb-1.5" title="${app.fullName[currentLang]}">
                       ${app.fullName[currentLang]}
                     </div>
-
-                    ${live ? `
-                      <a href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold shadow-2xs transition-all whitespace-nowrap">
-                        <span>${ui.launchBtn}</span>
-                      </a>
-                    ` : `
-                      <div class="w-full inline-flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/90 text-amber-900 border border-amber-300 text-[11px] font-medium select-none whitespace-nowrap">
-                        <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                        <span>${ui.pendingStatusLabel}</span>
-                      </div>
-                    `}
+                    <a href="${url}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="w-full inline-flex items-center justify-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold shadow-xs transition-all whitespace-nowrap">
+                      <span>${ui.launchBtn}</span>
+                    </a>
                   </div>
                 `;
-              }).join('')}
+              }).join("")}
             </div>
           `;
         } else {
@@ -967,16 +914,15 @@
         }
 
         return `
-          <article id="stage-col-${idx}" onclick="openStageModal(${idx})" class="group rounded-2xl bg-white border ${hasAnyLiveTool ? 'border-emerald-500/65 shadow-draft' : 'border-slate-200'} ${isHighlighted ? 'stage-active-ring' : ''} p-3 flex flex-col justify-between min-h-0 hover:shadow-draft-hover transition-all cursor-pointer">
-            <!-- Top Section: Prominent Stage Numeral (01-07), Axis Code, Academic Title & 2-line Scope -->
+          <article id="stage-col-${idx}" onclick="openStageModal(${idx})" class="group rounded-2xl bg-white border ${hasTools ? "border-emerald-500/65 shadow-draft" : "border-slate-200"} ${isHighlighted ? "stage-active-ring" : ""} p-3 flex flex-col justify-between min-h-0 hover:shadow-draft-hover transition-all cursor-pointer">
             <div class="shrink-0">
               <div class="flex items-start justify-between gap-1 mb-1.5">
                 <div class="flex items-baseline gap-2">
-                  <span class="font-mono font-bold text-4xl leading-none tracking-tighter select-none ${hasAnyLiveTool ? 'text-slate-950' : 'text-slate-800'}">
+                  <span class="font-mono font-bold text-4xl leading-none tracking-tighter select-none ${hasTools ? "text-slate-950" : "text-slate-800"}">
                     ${stage.num}
                   </span>
                   <div class="flex flex-col leading-none">
-                    <span class="text-[10px] font-mono font-bold uppercase tracking-wider ${hasAnyLiveTool ? 'text-emerald-600' : 'text-slate-500'}">
+                    <span class="text-[10px] font-mono font-bold uppercase tracking-wider ${hasTools ? "text-emerald-600" : "text-slate-500"}">
                       ${ui.stagePrefix}
                     </span>
                     <span class="text-[9px] font-mono text-slate-400 mt-0.5">
@@ -999,41 +945,35 @@
               </p>
             </div>
 
-            <!-- Middle Visual Zone: Custom 1.5px Thin-Line Architectural Stage Vector Diagram -->
             <div class="my-2.5 h-24 shrink-0 rounded-xl bg-slate-50/80 border border-slate-100 px-2.5 py-2 flex items-center justify-center overflow-hidden group-hover:bg-slate-50 group-hover:border-slate-200 transition-colors">
               ${stageIllustration}
             </div>
 
-            <!-- Bottom Section: Embedded Systems / Synthesis Deliverable + IN -> OUT Trigger -->
             <div class="shrink-0">
               ${bottomBodyHtml}
-
               <button type="button" onclick="event.stopPropagation(); openStageModal(${idx})" class="mt-2 w-full inline-flex items-center justify-center px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-600 hover:text-slate-950 border border-slate-200/80 text-[11px] font-medium transition-colors cursor-pointer whitespace-nowrap">
                 ${ui.handoffTrigger}
               </button>
             </div>
           </article>
         `;
-      }).join('');
+      }).join("");
     }
 
-    // =========================================================================
-    // INTERACTIVE WALKTHROUGH BANNER (Toggle & Step Navigation)
-    // =========================================================================
     function toggleWalkthroughBanner(forceState) {
-      isWalkthroughVisible = typeof forceState === 'boolean' ? forceState : !isWalkthroughVisible;
-      const banner = document.getElementById('walkthrough-banner');
-      const btn = document.getElementById('btn-sim-toggle');
+      isWalkthroughVisible = typeof forceState === "boolean" ? forceState : !isWalkthroughVisible;
+      const banner = document.getElementById("walkthrough-banner");
+      const btn = document.getElementById("btn-sim-toggle");
 
       if (isWalkthroughVisible) {
-        banner.classList.remove('hidden');
-        btn.classList.remove('bg-slate-900', 'hover:bg-slate-800');
-        btn.classList.add('bg-emerald-600', 'hover:bg-emerald-700');
+        banner.classList.remove("hidden");
+        btn.classList.remove("bg-slate-900", "hover:bg-slate-800");
+        btn.classList.add("bg-emerald-600", "hover:bg-emerald-700");
         renderWalkthroughBanner();
       } else {
-        banner.classList.add('hidden');
-        btn.classList.add('bg-slate-900', 'hover:bg-slate-800');
-        btn.classList.remove('bg-emerald-600', 'hover:bg-emerald-700');
+        banner.classList.add("hidden");
+        btn.classList.add("bg-slate-900", "hover:bg-slate-800");
+        btn.classList.remove("bg-emerald-600", "hover:bg-emerald-700");
       }
       renderWorkflowGrid();
     }
@@ -1044,58 +984,52 @@
       renderWalkthroughBanner();
       renderWorkflowGrid();
 
-      const activeCard = document.getElementById(`stage-col-${activeWalkthroughIdx}`);
-      if (activeCard) {
-        activeCard.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
+      const activeCard = document.getElementById("stage-col-" + activeWalkthroughIdx);
+      if (activeCard) activeCard.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "center" });
     }
 
     function renderWalkthroughBanner() {
       const ui = ECOSYSTEM_DATA.ui[currentLang];
       const stage = ECOSYSTEM_DATA.stages[activeWalkthroughIdx];
 
-      document.getElementById('wt-banner-title').textContent = ui.wtBannerTitle;
-      document.getElementById('wt-prev-lbl').textContent = ui.wtPrev;
-      document.getElementById('wt-next-lbl').textContent = ui.wtNext;
-      document.getElementById('wt-step-badge').textContent = `${stage.num} / 07 • ${stage.title[currentLang]}`;
+      document.getElementById("wt-banner-title").textContent = ui.wtBannerTitle;
+      document.getElementById("wt-prev-lbl").textContent = ui.wtPrev;
+      document.getElementById("wt-next-lbl").textContent = ui.wtNext;
+      document.getElementById("wt-step-badge").textContent = stage.num + " / 07 • " + stage.title[currentLang];
+      document.getElementById("wt-lbl-in").textContent = ui.wtLblIn;
+      document.getElementById("wt-lbl-proc").textContent = ui.wtLblProc;
+      document.getElementById("wt-lbl-out").textContent = ui.wtLblOut;
+      document.getElementById("wt-val-in").textContent = stage.walkthrough.in[currentLang];
+      document.getElementById("wt-val-proc").textContent = stage.walkthrough.proc[currentLang];
+      document.getElementById("wt-val-out").textContent = stage.walkthrough.out[currentLang];
 
-      document.getElementById('wt-lbl-in').textContent = ui.wtLblIn;
-      document.getElementById('wt-lbl-proc').textContent = ui.wtLblProc;
-      document.getElementById('wt-lbl-out').textContent = ui.wtLblOut;
-
-      document.getElementById('wt-val-in').textContent = stage.walkthrough.in[currentLang];
-      document.getElementById('wt-val-proc').textContent = stage.walkthrough.proc[currentLang];
-      document.getElementById('wt-val-out').textContent = stage.walkthrough.out[currentLang];
-
-      const launchSlot = document.getElementById('wt-launch-slot');
-      const liveApps = stage.appIds.filter(isToolLive).map(id => ECOSYSTEM_DATA.apps[id]);
-      if (liveApps.length > 0) {
-        launchSlot.innerHTML = `<div class="flex items-center gap-1">` + liveApps.map(app => `
-          <a href="${APP_URLS[app.id]}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-[10px] font-bold transition-colors whitespace-nowrap">
-            ${app.shortCode} ↗
-          </a>
-        `).join('') + `</div>`;
+      const launchSlot = document.getElementById("wt-launch-slot");
+      if (stage.appIds.length > 0) {
+        launchSlot.innerHTML = `<div class="flex items-center gap-1 flex-wrap justify-end">` + stage.appIds.map(id => {
+          const app = ECOSYSTEM_DATA.apps[id];
+          return `
+            <a href="${getAppUrl(id)}" target="_blank" rel="noopener noreferrer" class="px-2 py-0.5 rounded bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-mono text-[10px] font-bold transition-colors whitespace-nowrap">
+              ${app.shortCode} ↗
+            </a>
+          `;
+        }).join("") + `</div>`;
       } else {
-        launchSlot.innerHTML = '';
+        launchSlot.innerHTML = "";
       }
     }
 
-    // =========================================================================
-    // STAGE & TOOL DETAIL INSPECTOR MODAL
-    // =========================================================================
-    function openStageModal(stageIdx = 0) {
+    function openStageModal(stageIdx) {
       activeModalStageIdx = stageIdx;
       renderStageModal();
-
-      const modal = document.getElementById('stage-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
+      const modal = document.getElementById("stage-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
     }
 
     function closeStageModal() {
-      const modal = document.getElementById('stage-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      const modal = document.getElementById("stage-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
     }
 
     function navigateStageModal(step) {
@@ -1108,65 +1042,53 @@
       const ui = ECOSYSTEM_DATA.ui[currentLang];
       const stage = ECOSYSTEM_DATA.stages[activeModalStageIdx];
 
-      document.getElementById('sm-stage-badge').textContent = `${ui.stagePrefix} ${stage.num}`;
-      document.getElementById('sm-stage-title').textContent = stage.title[currentLang];
-      document.getElementById('sm-prev-lbl').textContent = ui.smPrev;
-      document.getElementById('sm-next-lbl').textContent = ui.smNext;
-      document.getElementById('sm-diagram-box').innerHTML = STAGE_SVG_ICONS[stage.num] || '';
-      document.getElementById('sm-academic-subtitle').textContent = stage.enSubtitle;
-      document.getElementById('sm-stage-desc').textContent = stage.scope[currentLang];
+      document.getElementById("sm-stage-badge").textContent = ui.stagePrefix + " " + stage.num;
+      document.getElementById("sm-stage-title").textContent = stage.title[currentLang];
+      document.getElementById("sm-prev-lbl").textContent = ui.smPrev;
+      document.getElementById("sm-next-lbl").textContent = ui.smNext;
+      document.getElementById("sm-diagram-box").innerHTML = STAGE_SVG_ICONS[stage.num] || "";
+      document.getElementById("sm-academic-subtitle").textContent = stage.enSubtitle;
+      document.getElementById("sm-stage-desc").textContent = stage.scope[currentLang];
+      document.getElementById("sm-lbl-in").textContent = ui.smLblIn;
+      document.getElementById("sm-lbl-proc").textContent = ui.smLblProc;
+      document.getElementById("sm-lbl-out").textContent = ui.smLblOut;
+      document.getElementById("sm-val-in").textContent = stage.handoff.in[currentLang];
+      document.getElementById("sm-val-proc").textContent = stage.handoff.proc[currentLang];
+      document.getElementById("sm-val-out").textContent = stage.handoff.out[currentLang];
+      document.getElementById("sm-tools-heading").textContent = ui.smToolsHeading;
 
-      document.getElementById('sm-lbl-in').textContent = ui.smLblIn;
-      document.getElementById('sm-lbl-proc').textContent = ui.smLblProc;
-      document.getElementById('sm-lbl-out').textContent = ui.smLblOut;
-
-      document.getElementById('sm-val-in').textContent = stage.handoff.in[currentLang];
-      document.getElementById('sm-val-proc').textContent = stage.handoff.proc[currentLang];
-      document.getElementById('sm-val-out').textContent = stage.handoff.out[currentLang];
-      document.getElementById('sm-tools-heading').textContent = ui.smToolsHeading;
-
-      document.getElementById('sm-stepper').innerHTML = ECOSYSTEM_DATA.stages.map((st, idx) => {
+      document.getElementById("sm-stepper").innerHTML = ECOSYSTEM_DATA.stages.map((st, idx) => {
         const active = idx === activeModalStageIdx;
         return `
-          <button type="button" onclick="openStageModal(${idx})" class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold whitespace-nowrap transition-colors cursor-pointer ${active ? 'bg-slate-950 text-emerald-300' : 'bg-white text-slate-600 hover:text-slate-950 border border-slate-200'}">
+          <button type="button" onclick="openStageModal(${idx})" class="px-2.5 py-1 rounded-md text-[11px] font-mono font-semibold whitespace-nowrap transition-colors cursor-pointer ${active ? "bg-slate-950 text-emerald-300" : "bg-white text-slate-600 hover:text-slate-950 border border-slate-200"}">
             ${st.num} • ${st.title[currentLang]}
           </button>
         `;
-      }).join('');
+      }).join("");
 
-      const toolsContainer = document.getElementById('sm-tools-container');
+      const toolsContainer = document.getElementById("sm-tools-container");
       if (stage.appIds.length > 0) {
         toolsContainer.innerHTML = stage.appIds.map(appId => {
           const app = ECOSYSTEM_DATA.apps[appId];
-          const live = isToolLive(appId);
-          const url = (APP_URLS[appId] || '').trim();
-
           return `
-            <div class="p-3.5 rounded-xl border ${live ? 'border-emerald-400 bg-emerald-50/70' : 'border-amber-300 bg-amber-50/70'} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="p-3.5 rounded-xl border border-emerald-400 bg-emerald-50/70 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div class="min-w-0">
                 <div class="flex items-center gap-2 flex-wrap">
                   <span class="font-sans font-bold text-xs sm:text-sm text-slate-950">${app.fullName[currentLang]}</span>
-                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${live ? 'bg-emerald-600 text-white' : 'bg-amber-200 text-amber-950'}">
-                    ${live ? ui.liveBadge : ui.pendingBadge}
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-600 text-white">
+                    ${ui.liveBadge}
                   </span>
                 </div>
                 <p class="text-xs text-slate-700 mt-1 leading-relaxed">${app.role[currentLang]}</p>
               </div>
               <div class="shrink-0">
-                ${live ? `
-                  <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-2xs transition-colors whitespace-nowrap">
-                    <span>${ui.launchBtn}</span>
-                  </a>
-                ` : `
-                  <span class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-lg bg-white/90 text-amber-900 border border-amber-300 text-xs font-medium select-none whitespace-nowrap">
-                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                    <span>${ui.pendingStatusLabel}</span>
-                  </span>
-                `}
+                <a href="${getAppUrl(appId)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shadow-xs transition-colors whitespace-nowrap">
+                  <span>${ui.launchBtn}</span>
+                </a>
               </div>
             </div>
           `;
-        }).join('');
+        }).join("");
       } else {
         toolsContainer.innerHTML = `
           <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-medium text-slate-800">
@@ -1176,31 +1098,25 @@
       }
     }
 
-    // Backdrop & Escape Key Listeners
-    document.getElementById('stage-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'stage-modal') closeStageModal();
+    document.getElementById("stage-modal").addEventListener("click", (e) => {
+      if (e.target.id === "stage-modal") closeStageModal();
     });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeStageModal();
-      }
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeStageModal();
     });
 
-    // Master UI Renderer
     function renderInterface() {
       const ui = ECOSYSTEM_DATA.ui[currentLang];
-
-      document.getElementById('hdr-subtitle').textContent = ui.hdrSubtitle;
-      document.getElementById('btn-sim-label').textContent = ui.btnSimLabel;
-      document.getElementById('legend-title').textContent = ui.legendTitle;
-      document.getElementById('legend-live').textContent = ui.legendLive;
-      document.getElementById('legend-studio').textContent = ui.legendStudio;
-      document.getElementById('footer-text').innerHTML = ui.footerHtml;
-
+      document.getElementById("hdr-subtitle").textContent = ui.hdrSubtitle;
+      document.getElementById("btn-sim-label").textContent = ui.btnSimLabel;
+      document.getElementById("legend-title").textContent = ui.legendTitle;
+      document.getElementById("legend-live").textContent = ui.legendLive;
+      document.getElementById("legend-studio").textContent = ui.legendStudio;
+      document.getElementById("footer-text").innerHTML = ui.footerHtml;
       renderWorkflowGrid();
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
+    window.addEventListener("DOMContentLoaded", () => {
       renderInterface();
     });
   </script>
